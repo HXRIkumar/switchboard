@@ -441,6 +441,8 @@ class Generator:
             g("paid_with_gift_card", self.delivered(pick(), ordinary(1), self.rng.uniform(5, 12), gift_card_amount=40.0))
         for _ in range(2):
             g("paid_with_pay_in_4", self.delivered(pick(), ordinary(2), self.rng.uniform(5, 12), payment="pay_in_4"))
+        for _ in range(2):  # first instalment already taken: only a specialist can cancel
+            g("placed_pay_in_4", self.pre_ship(pick(), ordinary(2), "placed", self.rng.uniform(1, 6), payment="pay_in_4"))
         for _ in range(3):  # past the 14-day damage reporting limit, still inside the return window
             g("delivered_16d", self.delivered(pick(), ordinary(), self.rng.uniform(16, 19)))
         for _ in range(3):  # delivered Nov 15 or later by a Basecamp member: holiday extension
