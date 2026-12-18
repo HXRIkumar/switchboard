@@ -21,7 +21,8 @@ def test_unknown_email_is_not_a_known_customer(helpdesk):
 
 def test_ticket_creation_is_idempotent(helpdesk):
     first, second = new_ticket(helpdesk, "t-1"), new_ticket(helpdesk, "t-1")
-    assert first["ticket_id"] == second["ticket_id"] and second["idempotent_replay"]
+    assert first["ticket_id"] == second["ticket_id"]
+    assert second["idempotent_replay"]
 
 
 def test_escalation_moves_the_ticket_to_a_queue_with_a_deadline(helpdesk):
@@ -29,10 +30,12 @@ def test_escalation_moves_the_ticket_to_a_queue_with_a_deadline(helpdesk):
     result = helpdesk.escalate_ticket(ticket_id, queue="safety", priority="urgent", reason_code="RECALL", summary=SUMMARY)
     assert result["status"] == "pending_specialist"
     # The frozen clock is Monday 10:00 Eastern, so an urgent case is due at 11:00.
-    assert result["sla_due_at"] == "2026-12-14T16:00:00+00:00" and result["specialists_available_now"]
+    assert result["sla_due_at"] == "2026-12-14T16:00:00+00:00"
+    assert result["specialists_available_now"]
     queue = helpdesk.list_queue("safety")
     assert [t["id"] for t in queue] == [ticket_id]
-    assert queue[0]["escalation"]["summary"] == SUMMARY and "escalated" in queue[0]["tags"]
+    assert queue[0]["escalation"]["summary"] == SUMMARY
+    assert "escalated" in queue[0]["tags"]
 
 
 def test_escalation_needs_a_real_summary_and_a_known_queue(helpdesk):
@@ -49,7 +52,9 @@ def test_a_ticket_cannot_be_escalated_twice(helpdesk):
     ticket_id = new_ticket(helpdesk)["ticket_id"]
     helpdesk.escalate_ticket(ticket_id, queue="general", priority="normal", reason_code="REFUND_REQUEST", summary=SUMMARY, idempotency_key="e-1")
     # A retry of the same call is a replay, not a second escalation.
-    assert helpdesk.escalate_ticket(ticket_id, queue="general", priority="normal", reason_code="REFUND_REQUEST", summary=SUMMARY, idempotency_key="e-1")["idempotent_replay"]
+    assert helpdesk.escalate_ticket(
+        ticket_id, queue="general", priority="normal", reason_code="REFUND_REQUEST", summary=SUMMARY, idempotency_key="e-1"
+    )["idempotent_replay"]
     with pytest.raises(Conflict) as err:
         helpdesk.escalate_ticket(ticket_id, queue="general", priority="normal", reason_code="REFUND_REQUEST", summary=SUMMARY + " Again.")
     assert err.value.code == "ALREADY_ESCALATED"
@@ -67,9 +72,12 @@ def test_assistant_cannot_close_a_ticket_that_is_with_a_specialist(helpdesk):
 def test_specialist_decision_solves_the_ticket_and_replies(helpdesk):
     ticket_id = new_ticket(helpdesk)["ticket_id"]
     helpdesk.escalate_ticket(ticket_id, queue="safety", priority="urgent", reason_code="RECALL", summary=SUMMARY)
-    helpdesk.record_decision(ticket_id, specialist="Morgan Ellis", decision="Full refund approved", reply="Your refund is on its way.", role="specialist")
+    helpdesk.record_decision(
+        ticket_id, specialist="Morgan Ellis", decision="Full refund approved", reply="Your refund is on its way.", role="specialist"
+    )
     ticket = helpdesk.get_ticket(ticket_id)
-    assert ticket["status"] == "solved" and ticket["messages"][-1]["author"] == "specialist"
+    assert ticket["status"] == "solved"
+    assert ticket["messages"][-1]["author"] == "specialist"
     assert helpdesk.list_queue() == []
 
 

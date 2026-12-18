@@ -12,8 +12,16 @@ from __future__ import annotations
 class DomainError(Exception):
     http_status = 422
 
-    def __init__(self, code: str, message: str, *, next_step: str | None = None, retryable: bool = False,
-                 requires_specialist: bool = False, details: dict | None = None) -> None:
+    def __init__(
+        self,
+        code: str,
+        message: str,
+        *,
+        next_step: str | None = None,
+        retryable: bool = False,
+        requires_specialist: bool = False,
+        details: dict | None = None,
+    ) -> None:
         super().__init__(message)
         self.code = code
         self.message = message
