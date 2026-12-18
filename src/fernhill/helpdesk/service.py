@@ -109,10 +109,13 @@ class HelpdeskService:
         """What the helpdesk knows about a customer: contact record, specialist notes, recent tickets."""
         email = email.strip().lower()
         row = self.db.one("SELECT doc FROM contacts WHERE email = ?", email)
-        tickets = [json.loads(r["doc"]) for r in self.db.all("SELECT doc FROM tickets WHERE email = ? ORDER BY updated_at DESC LIMIT ?", email, recent)]
+        tickets = [
+            json.loads(r["doc"]) for r in self.db.all("SELECT doc FROM tickets WHERE email = ? ORDER BY updated_at DESC LIMIT ?", email, recent)
+        ]
         notes = [json.loads(r["doc"]) for r in self.db.all("SELECT doc FROM notes WHERE email = ? ORDER BY created_at DESC", email)]
         counts = self.db.one(
-            "SELECT COUNT(*) AS total, SUM(status IN ('open', 'pending_customer', 'pending_specialist')) AS open FROM tickets WHERE email = ?", email)
+            "SELECT COUNT(*) AS total, SUM(status IN ('open', 'pending_customer', 'pending_specialist')) AS open FROM tickets WHERE email = ?", email
+        )
         return {
             "known_customer": row is not None,
             "contact": json.loads(row["doc"]) if row else None,
@@ -125,9 +128,16 @@ class HelpdeskService:
     @staticmethod
     def _summary(ticket: dict) -> dict:
         return {
-            "ticket_id": ticket["id"], "subject": ticket["subject"], "status": ticket["status"], "priority": ticket["priority"],
-            "tags": ticket["tags"], "order_id": ticket.get("order_id"), "created_at": ticket["created_at"],
-            "updated_at": ticket["updated_at"], "queue": ticket.get("queue"), "resolution": ticket.get("resolution"),
+            "ticket_id": ticket["id"],
+            "subject": ticket["subject"],
+            "status": ticket["status"],
+            "priority": ticket["priority"],
+            "tags": ticket["tags"],
+            "order_id": ticket.get("order_id"),
+            "created_at": ticket["created_at"],
+            "updated_at": ticket["updated_at"],
+            "queue": ticket.get("queue"),
+            "resolution": ticket.get("resolution"),
         }
 
     def get_ticket(self, ticket_id: str) -> dict:
@@ -135,25 +145,47 @@ class HelpdeskService:
 
     def list_queue(self, queue: str | None = None) -> list[dict]:
         rows = self.db.all(
-            "SELECT doc FROM tickets WHERE status = 'pending_specialist' AND (? IS NULL OR queue = ?) ORDER BY updated_at", queue, queue)
+            "SELECT doc FROM tickets WHERE status = 'pending_specialist' AND (? IS NULL OR queue = ?) ORDER BY updated_at", queue, queue
+        )
         tickets = [json.loads(r["doc"]) for r in rows]
         tickets.sort(key=lambda t: (t["priority"] != "urgent", t["escalation"]["sla_due_at"]))
         return tickets
 
     # ---- writes ----------------------------------------------------------------------
 
-    def create_ticket(self, email: str, subject: str, message: str, *, channel: str = "chat", order_id: str | None = None,
-                      tags: list[str] | None = None, idempotency_key: str | None = None) -> dict:
+    def create_ticket(
+        self,
+        email: str,
+        subject: str,
+        message: str,
+        *,
+        channel: str = "chat",
+        order_id: str | None = None,
+        tags: list[str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> dict:
         email = email.strip().lower()
         request = {"email": email, "subject": subject, "message": message, "channel": channel, "order_id": order_id}
 
         def apply() -> dict:
             current = _iso(now())
             ticket = {
-                "id": f"T-{self._next('ticket')}", "email": email, "order_id": order_id, "subject": subject[:140], "channel": channel,
-                "status": "open", "priority": "normal", "tags": sorted(set(tags or [])), "assignee": "assistant", "queue": None,
-                "created_at": current, "updated_at": current, "escalation": None, "resolution": None,
-                "messages": [{"author": "customer", "ts": current, "body": message}], "internal_notes": [],
+                "id": f"T-{self._next('ticket')}",
+                "email": email,
+                "order_id": order_id,
+                "subject": subject[:140],
+                "channel": channel,
+                "status": "open",
+                "priority": "normal",
+                "tags": sorted(set(tags or [])),
+                "assignee": "assistant",
+                "queue": None,
+                "created_at": current,
+                "updated_at": current,
+                "escalation": None,
+                "resolution": None,
+                "messages": [{"author": "customer", "ts": current, "body": message}],
+                "internal_notes": [],
             }
             self.db.conn.execute("INSERT INTO tickets VALUES (?, ?, ?, ?, ?, ?)", (ticket["id"], email, "open", None, current, json.dumps(ticket)))
             self.db.audit("assistant", "create_ticket", ticket["id"], {"subject": ticket["subject"]})
@@ -184,11 +216,21 @@ class HelpdeskService:
 
         return self.db.idempotent(idempotency_key, "add_internal_note", {"ticket_id": ticket_id, "body": body, "author": author}, apply)
 
-    def update_ticket(self, ticket_id: str, *, status: str | None = None, priority: str | None = None,
-                      add_tags: list[str] | None = None, idempotency_key: str | None = None) -> dict:
+    def update_ticket(
+        self,
+        ticket_id: str,
+        *,
+        status: str | None = None,
+        priority: str | None = None,
+        add_tags: list[str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> dict:
         if status and status not in {"open", "pending_customer", "solved"}:
-            raise DomainError("INVALID_STATUS", "status must be open, pending_customer or solved.",
-                              next_step="To hand a ticket to a person, use escalate_ticket instead.")
+            raise DomainError(
+                "INVALID_STATUS",
+                "status must be open, pending_customer or solved.",
+                next_step="To hand a ticket to a person, use escalate_ticket instead.",
+            )
         if priority and priority not in PRIORITIES:
             raise DomainError("INVALID_PRIORITY", "priority must be normal or urgent.")
 
@@ -202,37 +244,67 @@ class HelpdeskService:
             self._save(ticket)
             return self._summary(ticket)
 
-        return self.db.idempotent(idempotency_key, "update_ticket", {"ticket_id": ticket_id, "status": status, "priority": priority, "add_tags": add_tags}, apply)
+        return self.db.idempotent(
+            idempotency_key, "update_ticket", {"ticket_id": ticket_id, "status": status, "priority": priority, "add_tags": add_tags}, apply
+        )
 
-    def escalate_ticket(self, ticket_id: str, *, queue: str, priority: str, reason_code: str, summary: str,
-                        recommended_action: str | None = None, facts: dict | None = None, idempotency_key: str | None = None) -> dict:
+    def escalate_ticket(
+        self,
+        ticket_id: str,
+        *,
+        queue: str,
+        priority: str,
+        reason_code: str,
+        summary: str,
+        recommended_action: str | None = None,
+        facts: dict | None = None,
+        idempotency_key: str | None = None,
+    ) -> dict:
         """Hand a ticket to a specialist queue with everything the specialist needs to act."""
         if queue not in QUEUES:
             raise DomainError("UNKNOWN_QUEUE", f"Unknown queue '{queue}'.", next_step=f"Use one of: {', '.join(QUEUES)}.")
         if priority not in PRIORITIES:
             raise DomainError("INVALID_PRIORITY", "priority must be normal or urgent.")
         if len(summary.strip()) < 40:
-            raise DomainError("SUMMARY_TOO_SHORT", "The summary must tell the specialist what the customer wants, what was checked, and what is needed.",
-                              next_step="Write two to five sentences.")
+            raise DomainError(
+                "SUMMARY_TOO_SHORT",
+                "The summary must tell the specialist what the customer wants, what was checked, and what is needed.",
+                next_step="Write two to five sentences.",
+            )
         request = {"ticket_id": ticket_id, "queue": queue, "priority": priority, "reason_code": reason_code, "summary": summary}
 
         def apply() -> dict:
             ticket = self._ticket(ticket_id)
             if ticket["status"] == "pending_specialist":
-                raise Conflict("ALREADY_ESCALATED", f"Ticket {ticket['id']} is already with the {ticket['queue']} queue.",
-                               next_step="Add an internal note with any new information instead.")
+                raise Conflict(
+                    "ALREADY_ESCALATED",
+                    f"Ticket {ticket['id']} is already with the {ticket['queue']} queue.",
+                    next_step="Add an internal note with any new information instead.",
+                )
             current = now()
             ticket.update(status="pending_specialist", queue=queue, priority=priority, assignee=f"queue:{queue}")
             ticket["escalation"] = {
-                "escalated_at": _iso(current), "queue": queue, "priority": priority, "reason_code": reason_code, "summary": summary.strip(),
-                "recommended_action": recommended_action, "facts": facts or {}, "sla_due_at": _iso(sla_due(current, priority)),
+                "escalated_at": _iso(current),
+                "queue": queue,
+                "priority": priority,
+                "reason_code": reason_code,
+                "summary": summary.strip(),
+                "recommended_action": recommended_action,
+                "facts": facts or {},
+                "sla_due_at": _iso(sla_due(current, priority)),
                 "decision": None,
             }
             ticket["tags"] = sorted(set(ticket["tags"]) | {"escalated", reason_code.lower()})
             self._save(ticket)
             self.db.audit("assistant", "escalate_ticket", ticket["id"], {"queue": queue, "priority": priority, "reason_code": reason_code})
-            return {"ticket_id": ticket["id"], "status": ticket["status"], "queue": queue, "priority": priority,
-                    "sla_due_at": ticket["escalation"]["sla_due_at"], "specialists_available_now": next_opening(current) == current}
+            return {
+                "ticket_id": ticket["id"],
+                "status": ticket["status"],
+                "queue": queue,
+                "priority": priority,
+                "sla_due_at": ticket["escalation"]["sla_due_at"],
+                "specialists_available_now": next_opening(current) == current,
+            }
 
         return self.db.idempotent(idempotency_key, "escalate_ticket", request, apply)
 

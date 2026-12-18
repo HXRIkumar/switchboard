@@ -13,7 +13,7 @@ arithmetic.
 from __future__ import annotations
 
 import json
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 from fernhill.clock import business_days_between, now
 from fernhill.db import Database, load_seed
@@ -73,8 +73,9 @@ class CommerceService:
     def _order(self, order_id: str) -> dict:
         row = self.db.one("SELECT doc FROM orders WHERE id = ?", order_id.strip().upper())
         if row is None:
-            raise NotFound("ORDER_NOT_FOUND", f"No order with id {order_id}.",
-                           next_step="Ask the customer to check the order number; it looks like FH-123456.")
+            raise NotFound(
+                "ORDER_NOT_FOUND", f"No order with id {order_id}.", next_step="Ask the customer to check the order number; it looks like FH-123456."
+            )
         return json.loads(row["doc"])
 
     def _save_order(self, order: dict) -> None:
@@ -153,11 +154,30 @@ class CommerceService:
 
     def _order_view(self, order: dict) -> dict:
         current = now()
-        view = {k: order[k] for k in (
-            "id", "placed_at", "status", "items", "subtotal", "promo_code", "discount", "shipping_method",
-            "shipping_cost", "freight_surcharge", "tax", "duties_collected", "duties_due_on_delivery", "total",
-            "shipping_address", "returns", "points_earned", "points_posted", "cancelled_at",
-        )}
+        view = {
+            k: order[k]
+            for k in (
+                "id",
+                "placed_at",
+                "status",
+                "items",
+                "subtotal",
+                "promo_code",
+                "discount",
+                "shipping_method",
+                "shipping_cost",
+                "freight_surcharge",
+                "tax",
+                "duties_collected",
+                "duties_due_on_delivery",
+                "total",
+                "shipping_address",
+                "returns",
+                "points_earned",
+                "points_posted",
+                "cancelled_at",
+            )
+        }
         view["payment"] = {k: order["payment"][k] for k in ("method", "card_last4", "gift_card_amount", "captured", "dispute_open")}
         view["shipments"] = [self._shipment_view(s, order, current) for s in order["shipments"]]
         view["hours_since_placed"] = round((current - _dt(order["placed_at"])).total_seconds() / 3600, 1)
@@ -204,8 +224,13 @@ class CommerceService:
             "shipments": [self._shipment_view(s, order, current) for s in order["shipments"]],
             "items_not_yet_shipped": pending if order["status"] not in {"cancelled"} else [],
             "backorder": [
-                {"item": i["name"], "estimated_ship_date": i["estimated_ship_date"], "original_estimated_ship_date": i["original_estimated_ship_date"]}
-                for i in order["items"] if i["backordered"]
+                {
+                    "item": i["name"],
+                    "estimated_ship_date": i["estimated_ship_date"],
+                    "original_estimated_ship_date": i["original_estimated_ship_date"],
+                }
+                for i in order["items"]
+                if i["backordered"]
             ],
             "as_of": _iso(current),
         }
@@ -251,9 +276,9 @@ class CommerceService:
 
     def _return_window_end(self, delivered_at: datetime, tier: str) -> tuple[datetime, bool]:
         end = delivered_at + timedelta(days=RETURN_WINDOW_DAYS[tier])
-        season_start = datetime(delivered_at.year, 11, 15, tzinfo=timezone.utc)
-        season_end = datetime(delivered_at.year, 12, 24, 23, 59, 59, tzinfo=timezone.utc)
-        holiday_end = datetime(delivered_at.year + 1, 1, 31, 23, 59, 59, tzinfo=timezone.utc)
+        season_start = datetime(delivered_at.year, 11, 15, tzinfo=UTC)
+        season_end = datetime(delivered_at.year, 12, 24, 23, 59, 59, tzinfo=UTC)
+        holiday_end = datetime(delivered_at.year + 1, 1, 31, 23, 59, 59, tzinfo=UTC)
         if season_start <= delivered_at <= season_end and holiday_end > end:
             return holiday_end, True
         return end, False
@@ -261,9 +286,18 @@ class CommerceService:
     def _return_verdict(self, order: dict, line: dict, tier: str, current: datetime) -> dict:
         product = self._product(line["sku"])
         verdict = {
-            "sku": line["sku"], "item": line["name"], "unit_price": line["unit_price"], "eligible": False,
-            "assistant_can_open": False, "reason_code": None, "reason": None, "window_ends": None,
-            "holiday_extension": False, "return_fee": None, "ships_by_freight": product["oversized"], "conditions": [],
+            "sku": line["sku"],
+            "item": line["name"],
+            "unit_price": line["unit_price"],
+            "eligible": False,
+            "assistant_can_open": False,
+            "reason_code": None,
+            "reason": None,
+            "window_ends": None,
+            "holiday_extension": False,
+            "return_fee": None,
+            "ships_by_freight": product["oversized"],
+            "conditions": [],
         }
 
         def no(code: str, reason: str) -> dict:
@@ -271,7 +305,10 @@ class CommerceService:
             return verdict
 
         if order["payment"]["dispute_open"]:
-            return no("PAYMENT_DISPUTE_OPEN", "A payment dispute is open on this order, so support cannot process a return. The payments team handles it through a specialist.")
+            return no(
+                "PAYMENT_DISPUTE_OPEN",
+                "A payment dispute is open on this order, so support cannot process a return. The payments team handles it through a specialist.",
+            )
         shipment = next((s for s in order["shipments"] if line["sku"] in s["skus"]), None)
         if shipment is None or not shipment["delivered_at"]:
             return no("NOT_DELIVERED", "The item has not been delivered yet, so a return cannot be opened.")
@@ -279,11 +316,15 @@ class CommerceService:
         if active:
             return no("ALREADY_RETURNED", f"A return already exists for this item ({active['rma']}, status {active['status']}).")
         if line["final_sale"] or product["final_sale"]:
-            return no("FINAL_SALE", "The item is final sale and cannot be returned unless it arrived damaged, defective, or was not the item ordered.")
+            return no(
+                "FINAL_SALE", "The item is final sale and cannot be returned unless it arrived damaged, defective, or was not the item ordered."
+            )
         end, extended = self._return_window_end(_dt(shipment["delivered_at"]), tier)
         verdict.update(window_ends=end.date().isoformat(), holiday_extension=extended, return_window_days=RETURN_WINDOW_DAYS[tier], tier=tier)
         if current > end:
-            return no("WINDOW_CLOSED", f"The {RETURN_WINDOW_DAYS[tier]}-day return window for {tier.title()} members closed on {end.date().isoformat()}.")
+            return no(
+                "WINDOW_CLOSED", f"The {RETURN_WINDOW_DAYS[tier]}-day return window for {tier.title()} members closed on {end.date().isoformat()}."
+            )
         verdict["eligible"] = True
         verdict["return_fee"] = FREIGHT_RETURN_FEE if product["oversized"] else 0.0 if tier == "summit" else LABEL_FEE
         verdict["conditions"].append("Item must be unused, with original tags and packaging.")
@@ -295,7 +336,10 @@ class CommerceService:
             verdict["conditions"].append("Footwear must not have been worn outdoors.")
         verdict["needs_customer_confirmation"] = product["opened_not_returnable"] or product["used_not_returnable"]
         if line["unit_price"] > ASSISTANT_RETURN_LIMIT:
-            verdict.update(reason_code="REQUIRES_SPECIALIST", reason=f"Items priced above ${ASSISTANT_RETURN_LIMIT:.0f} are reviewed by a specialist before a return is opened.")
+            verdict.update(
+                reason_code="REQUIRES_SPECIALIST",
+                reason=f"Items priced above ${ASSISTANT_RETURN_LIMIT:.0f} are reviewed by a specialist before a return is opened.",
+            )
         else:
             verdict["assistant_can_open"] = True
         return verdict
@@ -313,9 +357,18 @@ class CommerceService:
             "as_of": _iso(current),
         }
 
-    def create_return_request(self, order_id: str, skus: list[str], reason: str, *, role: str = "assistant",
-                              requester_email: str | None = None, billing_postal_code: str | None = None,
-                              customer_confirmed_condition: bool = False, idempotency_key: str | None = None) -> dict:
+    def create_return_request(
+        self,
+        order_id: str,
+        skus: list[str],
+        reason: str,
+        *,
+        role: str = "assistant",
+        requester_email: str | None = None,
+        billing_postal_code: str | None = None,
+        customer_confirmed_condition: bool = False,
+        idempotency_key: str | None = None,
+    ) -> dict:
         request = {"order_id": order_id, "skus": sorted(skus), "reason": reason, "confirmed": customer_confirmed_condition}
 
         def apply() -> dict:
@@ -326,19 +379,33 @@ class CommerceService:
             lines = {line["sku"]: line for line in order["items"]}
             unknown = [s for s in skus if s not in lines]
             if unknown or not skus:
-                raise DomainError("ITEM_NOT_ON_ORDER", f"These SKUs are not on order {order['id']}: {', '.join(unknown) or '(none given)'}.",
-                                  next_step="Use the SKUs listed on the order.")
+                raise DomainError(
+                    "ITEM_NOT_ON_ORDER",
+                    f"These SKUs are not on order {order['id']}: {', '.join(unknown) or '(none given)'}.",
+                    next_step="Use the SKUs listed on the order.",
+                )
             verdicts = [self._return_verdict(order, lines[s], tier, current) for s in skus]
             for v in verdicts:
                 if not v["eligible"]:
-                    raise DomainError(v["reason_code"], f"{v['item']}: {v['reason']}", requires_specialist=v["reason_code"] == "PAYMENT_DISPUTE_OPEN",
-                                      next_step="Explain the policy. If the customer reports damage, a defect or a wrong item, hand the case to a specialist.")
+                    raise DomainError(
+                        v["reason_code"],
+                        f"{v['item']}: {v['reason']}",
+                        requires_specialist=v["reason_code"] == "PAYMENT_DISPUTE_OPEN",
+                        next_step="Explain the policy. If the customer reports damage, a defect or a wrong item, hand the case to a specialist.",
+                    )
                 if role == "assistant" and not v["assistant_can_open"]:
-                    raise Forbidden("REQUIRES_SPECIALIST", f"{v['item']}: {v['reason']}", requires_specialist=True,
-                                    next_step="Hand the case to a specialist with the order number and item.")
+                    raise Forbidden(
+                        "REQUIRES_SPECIALIST",
+                        f"{v['item']}: {v['reason']}",
+                        requires_specialist=True,
+                        next_step="Hand the case to a specialist with the order number and item.",
+                    )
                 if v.get("needs_customer_confirmation") and not customer_confirmed_condition:
-                    raise DomainError("CONFIRMATION_REQUIRED", f"{v['item']} can only be returned unopened and unused.",
-                                      next_step="Ask the customer to confirm the item is unopened and unused, then call again with customer_confirmed_condition=true.")
+                    raise DomainError(
+                        "CONFIRMATION_REQUIRED",
+                        f"{v['item']} can only be returned unopened and unused.",
+                        next_step="Ask the customer to confirm the item is unopened and unused, then call again with customer_confirmed_condition=true.",
+                    )
             rma = {
                 "rma": f"RMA-{self._next('rma')}",
                 "skus": sorted(skus),
@@ -349,7 +416,9 @@ class CommerceService:
                 # One label covers every parcel item; each freight item carries its own fee.
                 "label_fee": round(
                     sum(v["return_fee"] for v in verdicts if v["ships_by_freight"])
-                    + max((v["return_fee"] for v in verdicts if not v["ships_by_freight"]), default=0.0), 2),
+                    + max((v["return_fee"] for v in verdicts if not v["ships_by_freight"]), default=0.0),
+                    2,
+                ),
                 "created_by": role,
             }
             order["returns"].append(rma)
@@ -366,8 +435,16 @@ class CommerceService:
 
     # ---- order changes ---------------------------------------------------------------
 
-    def update_shipping_address(self, order_id: str, address: dict, *, role: str = "assistant", requester_email: str | None = None,
-                                billing_postal_code: str | None = None, idempotency_key: str | None = None) -> dict:
+    def update_shipping_address(
+        self,
+        order_id: str,
+        address: dict,
+        *,
+        role: str = "assistant",
+        requester_email: str | None = None,
+        billing_postal_code: str | None = None,
+        idempotency_key: str | None = None,
+    ) -> dict:
         new = {field: (address.get(field) or None) for field in ADDRESS_FIELDS}
         new["country"] = (new["country"] or "US").upper()
         request = {"order_id": order_id, "address": new}
@@ -377,28 +454,44 @@ class CommerceService:
             self.authorise(order, requester_email, billing_postal_code)
             missing = [f for f in ("line1", "city", "postal_code") if not new[f]]
             if missing:
-                raise DomainError("ADDRESS_INCOMPLETE", f"The address is missing: {', '.join(missing)}.", next_step="Ask the customer for the missing parts.")
+                raise DomainError(
+                    "ADDRESS_INCOMPLETE", f"The address is missing: {', '.join(missing)}.", next_step="Ask the customer for the missing parts."
+                )
             if order["status"] not in {"placed", "processing"}:
                 shipped = order["status"] == "shipped"
                 raise DomainError(
-                    "ADDRESS_LOCKED", f"The order is {order['status']}; the address can only be changed while it is placed or processing.",
+                    "ADDRESS_LOCKED",
+                    f"The order is {order['status']}; the address can only be changed while it is placed or processing.",
                     requires_specialist=shipped,
-                    next_step="A specialist can ask the carrier to intercept the parcel for $12; it is not guaranteed." if shipped else "The address can no longer be changed.",
+                    next_step="A specialist can ask the carrier to intercept the parcel for $12; it is not guaranteed."
+                    if shipped
+                    else "The address can no longer be changed.",
                 )
             old = order["shipping_address"]
             if new["country"] != old["country"]:
-                raise DomainError("COUNTRY_CHANGE_NOT_ALLOWED", "The destination country cannot be changed on an existing order.",
-                                  next_step="The order has to be cancelled and placed again for the new country.")
+                raise DomainError(
+                    "COUNTRY_CHANGE_NOT_ALLOWED",
+                    "The destination country cannot be changed on an existing order.",
+                    next_step="The order has to be cancelled and placed again for the new country.",
+                )
             products = [self._product(line["sku"]) for line in order["items"]]
             remote = new["country"] == "US" and (new["state"] or "").upper() in NON_CONTIGUOUS
             if order["shipping_method"] == "overnight" and (remote or _is_po_box(new)):
-                raise DomainError("OVERNIGHT_NOT_AVAILABLE", "Overnight orders cannot ship to a PO box, Alaska, Hawaii or a US territory.",
-                                  next_step="Offer a street address in the contiguous US, or cancelling and reordering with Standard shipping.")
+                raise DomainError(
+                    "OVERNIGHT_NOT_AVAILABLE",
+                    "Overnight orders cannot ship to a PO box, Alaska, Hawaii or a US territory.",
+                    next_step="Offer a street address in the contiguous US, or cancelling and reordering with Standard shipping.",
+                )
             if _is_po_box(new) and any(p["oversized"] for p in products):
-                raise DomainError("OVERSIZED_TO_PO_BOX", "Oversized items cannot ship to PO boxes or military addresses.", next_step="Ask for a street address.")
+                raise DomainError(
+                    "OVERSIZED_TO_PO_BOX", "Oversized items cannot ship to PO boxes or military addresses.", next_step="Ask for a street address."
+                )
             if remote and any(p["ground_only"] for p in products):
-                raise DomainError("GROUND_ONLY_ITEM", "This order contains an item that ships by ground within the contiguous US only.",
-                                  next_step="Ask for an address in the contiguous US.")
+                raise DomainError(
+                    "GROUND_ONLY_ITEM",
+                    "This order contains an item that ships by ground within the contiguous US only.",
+                    next_step="Ask for an address in the contiguous US.",
+                )
             order["shipping_address"] = new
             self._save_order(order)
             self.db.audit(role, "update_shipping_address", order["id"], {"from": old, "to": new})
@@ -406,8 +499,16 @@ class CommerceService:
 
         return self.db.idempotent(idempotency_key, "update_shipping_address", request, apply)
 
-    def cancel_order(self, order_id: str, reason: str, *, role: str = "assistant", requester_email: str | None = None,
-                     billing_postal_code: str | None = None, idempotency_key: str | None = None) -> dict:
+    def cancel_order(
+        self,
+        order_id: str,
+        reason: str,
+        *,
+        role: str = "assistant",
+        requester_email: str | None = None,
+        billing_postal_code: str | None = None,
+        idempotency_key: str | None = None,
+    ) -> dict:
         request = {"order_id": order_id, "reason": reason}
 
         def apply() -> dict:
@@ -417,14 +518,25 @@ class CommerceService:
             if status == "cancelled":
                 raise Conflict("ALREADY_CANCELLED", f"Order {order['id']} was already cancelled on {order['cancelled_at']}.")
             if status == "processing" and role != "specialist":
-                raise Forbidden("REQUIRES_SPECIALIST", "The order is with the warehouse. A specialist can ask for it to be pulled; this usually works but is not guaranteed.",
-                                requires_specialist=True, next_step="Hand the request to a specialist as urgent, since the order may ship soon.")
+                raise Forbidden(
+                    "REQUIRES_SPECIALIST",
+                    "The order is with the warehouse. A specialist can ask for it to be pulled; this usually works but is not guaranteed.",
+                    requires_specialist=True,
+                    next_step="Hand the request to a specialist as urgent, since the order may ship soon.",
+                )
             if status not in {"placed", "backordered", "processing"}:
-                raise DomainError("NOT_CANCELLABLE", f"The order is {status} and can no longer be cancelled.",
-                                  next_step="The customer can refuse delivery or return it under the normal return policy.")
+                raise DomainError(
+                    "NOT_CANCELLABLE",
+                    f"The order is {status} and can no longer be cancelled.",
+                    next_step="The customer can refuse delivery or return it under the normal return policy.",
+                )
             if order["payment"]["method"] == "pay_in_4" and role != "specialist":
-                raise Forbidden("REQUIRES_SPECIALIST", "This order was paid with Pay in 4 and the first instalment has been taken, so a specialist cancels it and reverses the instalment.",
-                                requires_specialist=True, next_step="Hand the request to a specialist.")
+                raise Forbidden(
+                    "REQUIRES_SPECIALIST",
+                    "This order was paid with Pay in 4 and the first instalment has been taken, so a specialist cancels it and reverses the instalment.",
+                    requires_specialist=True,
+                    next_step="Hand the request to a specialist.",
+                )
             order["status"] = "cancelled"
             order["cancelled_at"] = _iso(now())
             self._save_order(order)
@@ -450,10 +562,19 @@ class CommerceService:
             order = self._order(order_id)
             refunded = sum(r["amount"] for r in order.get("refunds", []))
             if amount <= 0 or round(refunded + amount, 2) > order["total"]:
-                raise DomainError("REFUND_EXCEEDS_TOTAL", f"A refund of ${amount:.2f} would exceed the order total (${order['total']:.2f}, ${refunded:.2f} already refunded).")
+                raise DomainError(
+                    "REFUND_EXCEEDS_TOTAL",
+                    f"A refund of ${amount:.2f} would exceed the order total (${order['total']:.2f}, ${refunded:.2f} already refunded).",
+                )
             if order["payment"]["dispute_open"]:
                 raise DomainError("PAYMENT_DISPUTE_OPEN", "The order is frozen while a payment dispute is open.")
-            refund = {"id": f"RF-{self._next('refund')}", "amount": round(amount, 2), "reason": reason, "approved_by": approved_by, "created_at": _iso(now())}
+            refund = {
+                "id": f"RF-{self._next('refund')}",
+                "amount": round(amount, 2),
+                "reason": reason,
+                "approved_by": approved_by,
+                "created_at": _iso(now()),
+            }
             order.setdefault("refunds", []).append(refund)
             self._save_order(order)
             self.db.audit(f"specialist:{approved_by}", "issue_refund", order["id"], refund)

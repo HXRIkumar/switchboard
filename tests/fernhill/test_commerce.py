@@ -36,7 +36,8 @@ def test_gift_recipient_can_track_with_shipping_postal_code_but_not_read_the_ord
     order_id = archetypes["shipped_on_track"][0]
     order = commerce.raw_order(order_id)
     tracking = commerce.track_order(order_id, None, order["shipping_address"]["postal_code"])
-    assert tracking["shipments"] and "total" not in tracking
+    assert tracking["shipments"]
+    assert "total" not in tracking
     if order["shipping_address"]["postal_code"] != order["billing_postal_code"]:
         with pytest.raises(Forbidden):
             commerce.get_order(order_id, None, order["shipping_address"]["postal_code"])
@@ -88,7 +89,9 @@ def test_same_age_order_is_open_for_trail_and_closed_for_basecamp(commerce, owne
 def test_holiday_delivery_can_be_returned_until_january_31(commerce, owner, archetypes):
     for order_id in archetypes["holiday_extension"]:
         v = verdicts(commerce, owner, order_id)[0]
-        assert v["eligible"] and v["holiday_extension"] and v["window_ends"] == "2027-01-31"
+        assert v["eligible"]
+        assert v["holiday_extension"]
+        assert v["window_ends"] == "2027-01-31"
 
 
 def test_return_fees(commerce, owner, archetypes):
@@ -117,7 +120,8 @@ def open_return(commerce, owner, order_id, **kw):
 def test_assistant_opens_an_eligible_return(commerce, owner, archetypes):
     order_id = archetypes["returnable"][0]
     rma = open_return(commerce, owner, order_id, idempotency_key="k-1")
-    assert rma["rma"].startswith("RMA-") and rma["status"] == "open"
+    assert rma["rma"].startswith("RMA-")
+    assert rma["status"] == "open"
     assert len(commerce.raw_order(order_id)["returns"]) == 1
     assert commerce.audit_log(order_id)[-1]["action"] == "create_return_request"
 
@@ -126,7 +130,8 @@ def test_assistant_cannot_open_a_return_over_300_but_a_specialist_can(commerce, 
     order_id = archetypes["return_over_300"][0]
     with pytest.raises(Forbidden) as err:
         open_return(commerce, owner, order_id)
-    assert err.value.code == "REQUIRES_SPECIALIST" and err.value.requires_specialist
+    assert err.value.code == "REQUIRES_SPECIALIST"
+    assert err.value.requires_specialist
     assert commerce.raw_order(order_id)["returns"] == []
     assert open_return(commerce, owner, order_id, role="specialist")["status"] == "open"
 
@@ -217,7 +222,9 @@ def test_specialist_can_cancel_a_processing_order(commerce, owner, archetypes):
 # ---- address changes -----------------------------------------------------------------
 
 
-@pytest.mark.parametrize(("archetype", "allowed"), [("placed", True), ("processing", True), ("packed", False), ("shipped_on_track", False), ("out_for_delivery", False)])
+@pytest.mark.parametrize(
+    ("archetype", "allowed"), [("placed", True), ("processing", True), ("packed", False), ("shipped_on_track", False), ("out_for_delivery", False)]
+)
 def test_address_change_by_status(commerce, owner, archetypes, archetype, allowed):
     order_id = archetypes[archetype][0]
     if allowed:
@@ -239,10 +246,13 @@ def test_address_cannot_move_to_another_country(commerce, owner, archetypes):
     assert err.value.code == "COUNTRY_CHANGE_NOT_ALLOWED"
 
 
-@pytest.mark.parametrize("address", [
-    {**DENVER, "city": "Anchorage", "state": "AK", "postal_code": "99501"},
-    {**DENVER, "line1": "PO Box 221"},
-])
+@pytest.mark.parametrize(
+    "address",
+    [
+        {**DENVER, "city": "Anchorage", "state": "AK", "postal_code": "99501"},
+        {**DENVER, "line1": "PO Box 221"},
+    ],
+)
 def test_overnight_order_cannot_move_to_alaska_or_a_po_box(commerce, owner, archetypes, address):
     order_id = archetypes["placed_overnight"][0]
     with pytest.raises(DomainError) as err:
@@ -271,7 +281,8 @@ def test_specialist_refund_is_capped_at_the_order_total_and_idempotent(commerce,
     total = commerce.raw_order(order_id)["total"]
     first = commerce.issue_refund(order_id, total, "recall", role="specialist", approved_by="Morgan Ellis", idempotency_key="rf-1")
     again = commerce.issue_refund(order_id, total, "recall", role="specialist", approved_by="Morgan Ellis", idempotency_key="rf-1")
-    assert first["id"] == again["id"] and again["idempotent_replay"]
+    assert first["id"] == again["id"]
+    assert again["idempotent_replay"]
     with pytest.raises(DomainError) as err:
         commerce.issue_refund(order_id, 1.0, "extra", role="specialist", approved_by="Morgan Ellis", idempotency_key="rf-2")
     assert err.value.code == "REFUND_EXCEEDS_TOTAL"
@@ -315,7 +326,8 @@ def test_loyalty_summary(commerce):
 def test_recalled_stove_is_identifiable_by_sku(commerce, archetypes):
     affected = {commerce.raw_order(o)["items"][0]["sku"] for o in archetypes["recall_affected"]}
     revised = {commerce.raw_order(o)["items"][0]["sku"] for o in archetypes["recall_not_affected"]}
-    assert affected == {"FH-STV-220"} and revised == {"FH-STV-221"}
+    assert affected == {"FH-STV-220"}
+    assert revised == {"FH-STV-221"}
     assert commerce.get_product("FH-STV-220")["discontinued"]
 
 
