@@ -1,0 +1,198 @@
+[
+ {
+  "id": "N-301",
+  "customer_id": "C-1040",
+  "author": "Dana Whitfield",
+  "created_at": "2026-02-02T15:00:00+00:00",
+  "body": "Prefers email follow-up; do not phone."
+ },
+ {
+  "id": "N-302",
+  "customer_id": "C-1114",
+  "author": "Priya Raman",
+  "created_at": "2026-07-17T15:00:00+00:00",
+  "body": "Had a damaged-item claim earlier this year; replacement was sent."
+ },
+ {
+  "id": "N-303",
+  "customer_id": "C-1018",
+  "author": "Priya Raman",
+  "created_at": "2026-03-13T15:00:00+00:00",
+  "body": "Deaf customer: written channels only."
+ },
+ {
+  "id": "N-304",
+  "customer_id": "C-1072",
+  "author": "Dana Whitfield",
+  "created_at": "2026-06-08T15:00:00+00:00",
+  "body": "Orders gifts for family in another state; double-check the shipping address."
+ },
+ {
+  "id": "N-305",
+  "customer_id": "C-1051",
+  "author": "Morgan Ellis",
+  "created_at": "2026-07-22T15:00:00+00:00",
+  "body": "Was promised a call back in a past case and did not get one. Be careful with commitments."
+ },
+ {
+  "id": "N-306",
+  "customer_id": "C-1136",
+  "author": "Luis Ortega",
+  "created_at": "2026-07-15T15:00:00+00:00",
+  "body": "Guides trips professionally; knows the gear well, skip the basics."
+ },
+ {
+  "id": "N-307",
+  "customer_id": "C-1023",
+  "author": "Dana Whitfield",
+  "created_at": "2026-08-23T15:00:00+00:00",
+  "body": "Second lost-parcel claim in six months; carrier claims need a lead's sign-off."
+ },
+ {
+  "id": "N-308",
+  "customer_id": "C-1062",
+  "author": "Luis Ortega",
+  "created_at": "2025-12-30T15:00:00+00:00",
+  "body": "Writes in Spanish; reply in Spanish."
+ },
+ {
+  "id": "N-309",
+  "customer_id": "C-1022",
+  "author": "Priya Raman",
+  "created_at": "2026-06-27T15:00:00+00:00",
+  "body": "Prefers email follow-up; do not phone."
+ },
+ {
+  "id": "N-310",
+  "customer_id": "C-1103",
+  "author": "Dana Whitfield",
+  "created_at": "2026-11-15T15:00:00+00:00",
+  "body": "Had a damaged-item claim earlier this year; replacement was sent."
+ },
+ {
+  "id": "N-311",
+  "customer_id": "C-1135",
+  "author": "Luis Ortega",
+  "created_at": "2026-10-27T15:00:00+00:00",
+  "body": "Deaf customer: written channels only."
+ },
+ {
+  "id": "N-312",
+  "customer_id": "C-1092",
+  "author": "Morgan Ellis",
+  "created_at": "2026-01-04T15:00:00+00:00",
+  "body": "Orders gifts for family in another state; double-check the shipping address."
+ },
+ {
+  "id": "N-313",
+  "customer_id": "C-1086",
+  "author": "Priya Raman",
+  "created_at": "2026-02-12T15:00:00+00:00",
+  "body": "Was promised a call back in a past case and did not get one. Be careful with commitments."
+ },
+ {
+  "id": "N-314",
+  "customer_id": "C-1107",
+  "author": "Dana Whitfield",
+  "created_at": "2026-09-20T15:00:00+00:00",
+  "body": "Guides trips professionally; knows the gear well, skip the basics."
+ },
+ {
+  "id": "N-315",
+  "customer_id": "C-1158",
+  "author": "Luis Ortega",
+  "created_at": "2026-05-30T15:00:00+00:00",
+  "body": "Second lost-parcel claim in six months; carrier claims need a lead's sign-off."
+ },
+ {
+  "id": "N-316",
+  "customer_id": "C-1011",
+  "author": "Morgan Ellis",
+  "created_at": "2026-08-05T15:00:00+00:00",
+  "body": "Writes in Spanish; reply in Spanish."
+ },
+ {
+  "id": "N-317",
+  "customer_id": "C-1100",
+  "author": "Dana Whitfield",
+  "created_at": "2025-11-16T15:00:00+00:00",
+  "body": "Prefers email follow-up; do not phone."
+ },
+ {
+  "id": "N-318",
+  "customer_id": "C-1003",
+  "author": "Dana Whitfield",
+  "created_at": "2026-01-14T15:00:00+00:00",
+  "body": "Had a damaged-item claim earlier this year; replacement was sent."
+ },
+ {
+  "id": "N-319",
+  "customer_id": "C-1096",
+  "author": "Priya Raman",
+  "created_at": "2026-08-08T15:00:00+00:00",
+  "body": "Deaf customer: written channels only."
+ },
+ {
+  "id": "N-320",
+  "customer_id": "C-1150",
+  "author": "Morgan Ellis",
+  "created_at": "2026-02-28T15:00:00+00:00",
+  "body": "Orders gifts for family in another state; double-check the shipping address."
+ },
+ {
+  "id": "N-321",
+  "customer_id": "C-1035",
+  "author": "Morgan Ellis",
+  "created_at": "2026-02-03T15:00:00+00:00",
+  "body": "Was promised a call back in a past case and did not get one. Be careful with commitments."
+ },
+ {
+  "id": "N-322",
+  "customer_id": "C-1065",
+  "author": "Luis Ortega",
+  "created_at": "2026-03-16T15:00:00+00:00",
+  "body": "Guides trips professionally; knows the gear well, skip the basics."
+ },
+ {
+  "id": "N-323",
+  "customer_id": "C-1142",
+  "author": "Priya Raman",
+  "created_at": "2026-03-12T15:00:00+00:00",
+  "body": "Second lost-parcel claim in six months; carrier claims need a lead's sign-off."
+ },
+ {
+  "id": "N-324",
+  "customer_id": "C-1149",
+  "author": "Dana Whitfield",
+  "created_at": "2026-02-09T15:00:00+00:00",
+  "body": "Writes in Spanish; reply in Spanish."
+ },
+ {
+  "id": "N-325",
+  "customer_id": "C-1078",
+  "author": "Luis Ortega",
+  "created_at": "2026-04-03T15:00:00+00:00",
+  "body": "Prefers email follow-up; do not phone."
+ },
+ {
+  "id": "N-326",
+  "customer_id": "C-1048",
+  "author": "Morgan Ellis",
+  "created_at": "2026-06-03T15:00:00+00:00",
+  "body": "Had a damaged-item claim earlier this year; replacement was sent."
+ },
+ {
+  "id": "N-327",
+  "customer_id": "C-1028",
+  "author": "Dana Whitfield",
+  "created_at": "2026-07-11T15:00:00+00:00",
+  "body": "Deaf customer: written channels only."
+ },
+ {
+  "id": "N-328",
+  "customer_id": "C-1063",
+  "author": "Dana Whitfield",
+  "created_at": "2026-11-10T15:00:00+00:00",
+  "body": "Orders gifts for family in another state; double-check the shipping address."
+ }
+]
