@@ -52,6 +52,9 @@ a specialist.
 - `backordered`: can be cancelled at any time before it ships. The virtual assistant can do
   this.
 
+Orders paid with Pay in 4 are the exception at every status: the first instalment has already
+been taken, so a specialist cancels the order and reverses the instalment.
+
 ## Changing items, sizes or quantities
 
 Items cannot be added, removed or swapped after an order is placed. To change an item, cancel
