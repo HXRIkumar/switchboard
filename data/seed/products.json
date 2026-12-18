@@ -1,0 +1,1872 @@
+[
+ {
+  "sku": "FH-JKT-101",
+  "name": "Stormline 3L Rain Shell",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "jackets",
+  "list_price": 229.0,
+  "price": 229.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 0.9,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "colours": [
+   "Slate",
+   "Moss",
+   "Ember"
+  ],
+  "description": "Three-layer waterproof shell with pit zips and a helmet-compatible hood. Regular fit."
+ },
+ {
+  "sku": "FH-JKT-102",
+  "name": "Cinder Down Hoody",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "jackets",
+  "list_price": 219.0,
+  "price": 219.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": 249.0,
+  "price_changed_on": "2026-12-10",
+  "weight_lb": 0.8,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "colours": [
+   "Black",
+   "Rust",
+   "Glacier"
+  ],
+  "description": "800-fill responsibly sourced down hoody that packs into its own pocket. Slim fit."
+ },
+ {
+  "sku": "FH-JKT-103",
+  "name": "Highpass Expedition Parka",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "jackets",
+  "list_price": 449.0,
+  "price": 449.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 2.6,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "colours": [
+   "Black",
+   "Deep Teal"
+  ],
+  "description": "Box-baffled 850-fill parka rated for sustained cold. Relaxed fit, two-way zip."
+ },
+ {
+  "sku": "FH-JKT-104",
+  "name": "Drift Windbreaker",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "jackets",
+  "list_price": 89.0,
+  "price": 89.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 0.3,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "colours": [
+   "Fog",
+   "Marigold",
+   "Ink"
+  ],
+  "description": "Featherweight wind shell with a water-repellent finish. Regular fit."
+ },
+ {
+  "sku": "FH-JKT-105",
+  "name": "Tarn Softshell Jacket",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "jackets",
+  "list_price": 159.0,
+  "price": 159.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 1.1,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "colours": [
+   "Charcoal",
+   "Olive"
+  ],
+  "description": "Stretch-woven softshell for cool, dry days on the move. Regular fit."
+ },
+ {
+  "sku": "HD-JKT-201",
+  "name": "Halden Fjord Insulated Jacket",
+  "brand": "Halden",
+  "fernhill_brand": false,
+  "category": "jackets",
+  "list_price": 319.0,
+  "price": 319.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 1.4,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "colours": [
+   "Navy",
+   "Stone"
+  ],
+  "description": "Synthetic-insulated jacket that keeps warming when wet. Regular fit."
+ },
+ {
+  "sku": "FH-JKT-106",
+  "name": "Stormline 3L Rain Shell, 2025 colours",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "jackets",
+  "list_price": 229.0,
+  "price": 103.05,
+  "clearance_pct": 55,
+  "final_sale": true,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 0.9,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "colours": [
+   "Plum"
+  ],
+  "description": "Last season's colour of the Stormline shell. Clearance, final sale."
+ },
+ {
+  "sku": "FH-MID-110",
+  "name": "Lowland Grid Fleece",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "layers",
+  "list_price": 99.0,
+  "price": 99.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 0.7,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "colours": [
+   "Heather Grey",
+   "Pine",
+   "Clay"
+  ],
+  "description": "Grid-backed fleece pullover that breathes on climbs. Slim fit."
+ },
+ {
+  "sku": "FH-MID-111",
+  "name": "Kestrel Merino Half-Zip",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "layers",
+  "list_price": 119.0,
+  "price": 119.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 0.5,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "colours": [
+   "Black",
+   "Oat",
+   "Lake"
+  ],
+  "description": "Midweight merino half-zip for layering. Slim fit."
+ },
+ {
+  "sku": "FH-BSE-120",
+  "name": "Merino 200 Base Layer Top",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "base-layers",
+  "list_price": 79.0,
+  "price": 79.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": true,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 0.4,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "colours": [
+   "Black",
+   "Heather Blue"
+  ],
+  "description": "200 gsm merino crew. Not returnable once the packaging has been opened."
+ },
+ {
+  "sku": "FH-BSE-121",
+  "name": "Merino 200 Base Layer Bottom",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "base-layers",
+  "list_price": 75.0,
+  "price": 75.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": true,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 0.4,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "colours": [
+   "Black"
+  ],
+  "description": "200 gsm merino leggings. Not returnable once the packaging has been opened."
+ },
+ {
+  "sku": "FH-SOX-125",
+  "name": "Trail Crew Merino Socks, 3-pack",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "base-layers",
+  "list_price": 39.0,
+  "price": 39.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": true,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 0.3,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "colours": [
+   "Assorted"
+  ],
+  "description": "Cushioned merino-blend hiking socks. Not returnable once the packaging has been opened."
+ },
+ {
+  "sku": "FH-PNT-130",
+  "name": "Switchback Trek Pants",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "pants",
+  "list_price": 109.0,
+  "price": 109.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 0.8,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "colours": [
+   "Graphite",
+   "Khaki"
+  ],
+  "description": "Stretch nylon hiking trousers with zipped thigh pockets. Regular fit."
+ },
+ {
+  "sku": "FH-PNT-131",
+  "name": "Stormline Rain Pants",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "pants",
+  "list_price": 139.0,
+  "price": 139.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 0.7,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "colours": [
+   "Black"
+  ],
+  "description": "Full side-zip waterproof overtrousers that go on over boots."
+ },
+ {
+  "sku": "TS-PNT-230",
+  "name": "Tessel Alpine Softshell Pants",
+  "brand": "Tessel",
+  "fernhill_brand": false,
+  "category": "pants",
+  "list_price": 189.0,
+  "price": 189.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 1.0,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "colours": [
+   "Black",
+   "Steel"
+  ],
+  "description": "Reinforced softshell trousers for scrambling and ski touring."
+ },
+ {
+  "sku": "FH-BT-140",
+  "name": "Ridgewalker Leather Hiking Boot",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "footwear",
+  "list_price": 239.0,
+  "price": 239.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 3.1,
+  "sizes": [
+   "7",
+   "8",
+   "8.5",
+   "9",
+   "9.5",
+   "10",
+   "10.5",
+   "11",
+   "12"
+  ],
+  "colours": [
+   "Chestnut",
+   "Dark Earth"
+  ],
+  "description": "Full-grain leather boot with a resoleable sole. Runs half a size small."
+ },
+ {
+  "sku": "FH-BT-141",
+  "name": "Ridgewalker Mid Waterproof Boot",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "footwear",
+  "list_price": 189.0,
+  "price": 189.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 2.6,
+  "sizes": [
+   "7",
+   "8",
+   "8.5",
+   "9",
+   "9.5",
+   "10",
+   "10.5",
+   "11",
+   "12"
+  ],
+  "colours": [
+   "Granite",
+   "Forest"
+  ],
+  "description": "Mid-height waterproof boot for three-season trails. Runs half a size small."
+ },
+ {
+  "sku": "FH-SH-142",
+  "name": "Fleetfoot Trail Runner",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "footwear",
+  "list_price": 139.0,
+  "price": 139.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 1.3,
+  "sizes": [
+   "7",
+   "8",
+   "8.5",
+   "9",
+   "9.5",
+   "10",
+   "10.5",
+   "11",
+   "12"
+  ],
+  "colours": [
+   "Citrus",
+   "Shadow",
+   "Tide"
+  ],
+  "description": "Rock-plated trail running shoe. True to size."
+ },
+ {
+  "sku": "RB-BT-240",
+  "name": "Ridgeback Glacier Mountaineering Boot",
+  "brand": "Ridgeback",
+  "fernhill_brand": false,
+  "category": "footwear",
+  "list_price": 529.0,
+  "price": 529.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 4.4,
+  "sizes": [
+   "7",
+   "8",
+   "8.5",
+   "9",
+   "9.5",
+   "10",
+   "10.5",
+   "11",
+   "12"
+  ],
+  "colours": [
+   "Orange/Black"
+  ],
+  "description": "Insulated, crampon-compatible mountaineering boot for winter ascents."
+ },
+ {
+  "sku": "FH-SD-143",
+  "name": "Creekside Sandal",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "footwear",
+  "list_price": 69.0,
+  "price": 48.3,
+  "clearance_pct": 30,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 1.0,
+  "sizes": [
+   "7",
+   "8",
+   "8.5",
+   "9",
+   "9.5",
+   "10",
+   "10.5",
+   "11",
+   "12"
+  ],
+  "colours": [
+   "Sand",
+   "Black"
+  ],
+  "description": "Strapped water sandal with a grippy outsole. Reduced, still returnable."
+ },
+ {
+  "sku": "FH-PK-150",
+  "name": "Waypoint 24 Daypack",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "packs",
+  "list_price": 99.0,
+  "price": 99.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 1.6,
+  "sizes": [
+   "One size"
+  ],
+  "colours": [
+   "Slate",
+   "Rust",
+   "Spruce"
+  ],
+  "description": "24-litre daypack with a ventilated back panel and hydration sleeve."
+ },
+ {
+  "sku": "FH-PK-151",
+  "name": "Longhaul 55 Backpack",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "packs",
+  "list_price": 259.0,
+  "price": 259.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 3.9,
+  "sizes": [
+   "One size"
+  ],
+  "colours": [
+   "Spruce",
+   "Black"
+  ],
+  "description": "55-litre backpacking pack with an adjustable torso length."
+ },
+ {
+  "sku": "FH-PK-152",
+  "name": "Longhaul 70 Expedition Pack",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "packs",
+  "list_price": 319.0,
+  "price": 319.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 4.6,
+  "sizes": [
+   "One size"
+  ],
+  "colours": [
+   "Black"
+  ],
+  "description": "70-litre load hauler with a removable lid that becomes a summit pack."
+ },
+ {
+  "sku": "FH-PK-153",
+  "name": "Sidekick Hip Pack",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "packs",
+  "list_price": 45.0,
+  "price": 45.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 0.5,
+  "sizes": [
+   "One size"
+  ],
+  "colours": [
+   "Marigold",
+   "Ink",
+   "Fog"
+  ],
+  "description": "3-litre hip pack with a bottle sleeve."
+ },
+ {
+  "sku": "FH-DB-154",
+  "name": "Drybag Set, 5/10/20 L",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "packs",
+  "list_price": 42.0,
+  "price": 42.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 0.6,
+  "sizes": [
+   "One size"
+  ],
+  "colours": [
+   "Assorted"
+  ],
+  "description": "Three roll-top dry bags in graduated sizes."
+ },
+ {
+  "sku": "FH-TNT-160",
+  "name": "Skyline 2 Backpacking Tent",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "tents",
+  "list_price": 379.0,
+  "price": 379.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 3.4,
+  "sizes": [
+   "One size"
+  ],
+  "colours": [
+   "Sage"
+  ],
+  "description": "Two-person, two-door freestanding tent with a 3 lb 6 oz trail weight."
+ },
+ {
+  "sku": "FH-TNT-161",
+  "name": "Skyline 3 Backpacking Tent",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "tents",
+  "list_price": 459.0,
+  "price": 459.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 4.3,
+  "sizes": [
+   "One size"
+  ],
+  "colours": [
+   "Sage"
+  ],
+  "description": "Three-person version of the Skyline with two vestibules."
+ },
+ {
+  "sku": "FH-TNT-162",
+  "name": "Homestead 6 Family Tent",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "tents",
+  "list_price": 549.0,
+  "price": 549.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": true,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 24.0,
+  "sizes": [
+   "One size"
+  ],
+  "colours": [
+   "Sand/Grey"
+  ],
+  "description": "Six-person standing-height cabin tent. Ships by freight."
+ },
+ {
+  "sku": "FH-TRP-163",
+  "name": "Canopy Tarp 10 x 10",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "tents",
+  "list_price": 119.0,
+  "price": 119.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 1.9,
+  "sizes": [
+   "One size"
+  ],
+  "colours": [
+   "Olive"
+  ],
+  "description": "Silnylon tarp with eight reinforced tie-out points."
+ },
+ {
+  "sku": "FH-FTP-164",
+  "name": "Skyline 2 Footprint",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "tents",
+  "list_price": 49.0,
+  "price": 49.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 0.5,
+  "sizes": [
+   "One size"
+  ],
+  "colours": [
+   "Grey"
+  ],
+  "description": "Fitted groundsheet for the Skyline 2."
+ },
+ {
+  "sku": "FH-SLP-170",
+  "name": "Nightfall 20 Down Sleeping Bag",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "sleep",
+  "list_price": 329.0,
+  "price": 329.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 2.1,
+  "sizes": [
+   "One size"
+  ],
+  "colours": [
+   "Midnight"
+  ],
+  "description": "Comfort rating 30°F, limit rating 20°F (ISO 23537). 800-fill down."
+ },
+ {
+  "sku": "FH-SLP-171",
+  "name": "Nightfall 0 Down Sleeping Bag",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "sleep",
+  "list_price": 469.0,
+  "price": 469.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 3.0,
+  "sizes": [
+   "One size"
+  ],
+  "colours": [
+   "Midnight"
+  ],
+  "description": "Comfort rating 12°F, limit rating 0°F (ISO 23537). 850-fill down with a draft collar."
+ },
+ {
+  "sku": "FH-SLP-172",
+  "name": "Campfire 35 Synthetic Sleeping Bag",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "sleep",
+  "list_price": 129.0,
+  "price": 129.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 2.8,
+  "sizes": [
+   "One size"
+  ],
+  "colours": [
+   "Rust",
+   "Pine"
+  ],
+  "description": "Comfort rating 43°F, limit rating 35°F (ISO 23537). Roomy rectangular cut."
+ },
+ {
+  "sku": "FH-PAD-173",
+  "name": "Cloudrest Insulated Sleeping Pad",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "sleep",
+  "list_price": 169.0,
+  "price": 169.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 1.1,
+  "sizes": [
+   "One size"
+  ],
+  "colours": [
+   "Amber"
+  ],
+  "description": "Inflatable pad with an R-value of 4.2. Includes pump sack."
+ },
+ {
+  "sku": "FH-PLW-174",
+  "name": "Packable Camp Pillow",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "sleep",
+  "list_price": 35.0,
+  "price": 35.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 0.3,
+  "sizes": [
+   "One size"
+  ],
+  "colours": [
+   "Grey"
+  ],
+  "description": "Compressible foam-fill pillow with a washable cover."
+ },
+ {
+  "sku": "FH-STV-220",
+  "name": "Emberlight 2-Burner Camp Stove",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "cooking",
+  "list_price": 149.0,
+  "price": 149.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": true,
+  "ground_only": false,
+  "discontinued": true,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 9.5,
+  "sizes": [
+   "One size"
+  ],
+  "colours": [
+   "Graphite"
+  ],
+  "description": "Two-burner propane camp stove. Sold March to August 2026; superseded by FH-STV-221."
+ },
+ {
+  "sku": "FH-STV-221",
+  "name": "Emberlight 2-Burner Camp Stove, revised",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "cooking",
+  "list_price": 159.0,
+  "price": 159.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": true,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 9.6,
+  "sizes": [
+   "One size"
+  ],
+  "colours": [
+   "Graphite"
+  ],
+  "description": "Two-burner propane camp stove with the revised regulator fitting."
+ },
+ {
+  "sku": "FH-STV-222",
+  "name": "Pocketflame Backpacking Stove",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "cooking",
+  "list_price": 59.0,
+  "price": 59.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": true,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 0.2,
+  "sizes": [
+   "One size"
+  ],
+  "colours": [
+   "Titanium"
+  ],
+  "description": "2.6 oz canister stove that boils a litre in about three and a half minutes."
+ },
+ {
+  "sku": "FH-FUL-223",
+  "name": "Isobutane Fuel Canister, 230 g",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "cooking",
+  "list_price": 7.5,
+  "price": 7.5,
+  "clearance_pct": 0,
+  "final_sale": true,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": true,
+  "ground_only": true,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 0.8,
+  "sizes": [
+   "One size"
+  ],
+  "colours": [
+   "n/a"
+  ],
+  "description": "Four-season fuel blend. Final sale; ships by ground within the contiguous US only."
+ },
+ {
+  "sku": "FH-CKW-224",
+  "name": "Trailhead Cookset for Two",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "cooking",
+  "list_price": 79.0,
+  "price": 79.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 1.4,
+  "sizes": [
+   "One size"
+  ],
+  "colours": [
+   "Anodised Grey"
+  ],
+  "description": "Nesting pot, pan, two bowls and two insulated mugs."
+ },
+ {
+  "sku": "FH-FD-225",
+  "name": "Freeze-Dried Meal Sampler, 6 pouches",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "cooking",
+  "list_price": 54.0,
+  "price": 54.0,
+  "clearance_pct": 0,
+  "final_sale": true,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 1.7,
+  "sizes": [
+   "One size"
+  ],
+  "colours": [
+   "n/a"
+  ],
+  "description": "Six two-serving dinners. Final sale."
+ },
+ {
+  "sku": "FH-WTR-226",
+  "name": "Clearstream Squeeze Water Filter",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "cooking",
+  "list_price": 44.0,
+  "price": 44.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 0.2,
+  "sizes": [
+   "One size"
+  ],
+  "colours": [
+   "Blue"
+  ],
+  "description": "0.1 micron hollow-fibre filter with a one-litre soft flask."
+ },
+ {
+  "sku": "FH-WTR-227",
+  "name": "Water Treatment Tablets, 30-pack",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "cooking",
+  "list_price": 12.0,
+  "price": 12.0,
+  "clearance_pct": 0,
+  "final_sale": true,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 0.1,
+  "sizes": [
+   "One size"
+  ],
+  "colours": [
+   "n/a"
+  ],
+  "description": "Chlorine dioxide tablets. Final sale."
+ },
+ {
+  "sku": "LP-LGT-250",
+  "name": "Lumen & Pine Beacon 450 Headlamp",
+  "brand": "Lumen & Pine",
+  "fernhill_brand": false,
+  "category": "lighting",
+  "list_price": 59.0,
+  "price": 59.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 0.2,
+  "sizes": [
+   "One size"
+  ],
+  "colours": [
+   "Black",
+   "Coral"
+  ],
+  "description": "450-lumen rechargeable headlamp with a red night-vision mode."
+ },
+ {
+  "sku": "LP-LGT-251",
+  "name": "Lumen & Pine Hearth Lantern",
+  "brand": "Lumen & Pine",
+  "fernhill_brand": false,
+  "category": "lighting",
+  "list_price": 49.0,
+  "price": 49.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 0.6,
+  "sizes": [
+   "One size"
+  ],
+  "colours": [
+   "Brass"
+  ],
+  "description": "Warm-white rechargeable lantern that doubles as a power bank."
+ },
+ {
+  "sku": "CV-OPT-260",
+  "name": "Corvid 8x42 Binoculars",
+  "brand": "Corvid Optics",
+  "fernhill_brand": false,
+  "category": "optics",
+  "list_price": 349.0,
+  "price": 349.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 1.5,
+  "sizes": [
+   "One size"
+  ],
+  "colours": [
+   "Green"
+  ],
+  "description": "Waterproof, nitrogen-purged roof-prism binoculars."
+ },
+ {
+  "sku": "CV-OPT-261",
+  "name": "Corvid Compact 10x25 Binoculars",
+  "brand": "Corvid Optics",
+  "fernhill_brand": false,
+  "category": "optics",
+  "list_price": 129.0,
+  "price": 129.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 0.6,
+  "sizes": [
+   "One size"
+  ],
+  "colours": [
+   "Black"
+  ],
+  "description": "Pocketable binoculars for travel and trail."
+ },
+ {
+  "sku": "NW-GPS-270",
+  "name": "Northwall Pathfinder GPS Watch",
+  "brand": "Northwall",
+  "fernhill_brand": false,
+  "category": "electronics",
+  "list_price": 399.0,
+  "price": 399.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 0.2,
+  "sizes": [
+   "One size"
+  ],
+  "colours": [
+   "Graphite",
+   "Sand"
+  ],
+  "description": "Multi-band GPS watch with offline topo maps and 20 days of battery."
+ },
+ {
+  "sku": "FH-CLM-180",
+  "name": "Arete Climbing Harness",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "climbing",
+  "list_price": 79.0,
+  "price": 79.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": true,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 0.8,
+  "sizes": [
+   "One size"
+  ],
+  "colours": [
+   "Blue/Grey"
+  ],
+  "description": "All-round harness with four gear loops. Cannot be returned once used."
+ },
+ {
+  "sku": "FH-CLM-181",
+  "name": "Summit Helmet",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "climbing",
+  "list_price": 69.0,
+  "price": 69.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": true,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 0.7,
+  "sizes": [
+   "One size"
+  ],
+  "colours": [
+   "White",
+   "Orange"
+  ],
+  "description": "Hybrid foam and shell climbing helmet. Cannot be returned once used."
+ },
+ {
+  "sku": "FH-KNF-182",
+  "name": "Fieldcraft Folding Knife",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "tools",
+  "list_price": 64.0,
+  "price": 64.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": true,
+  "ground_only": true,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 0.3,
+  "sizes": [
+   "One size"
+  ],
+  "colours": [
+   "Walnut"
+  ],
+  "description": "Locking 3-inch blade. Contiguous US ground shipping only; buyers must be 18 or older."
+ },
+ {
+  "sku": "FH-BSP-183",
+  "name": "Bear Spray with Holster",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "tools",
+  "list_price": 49.0,
+  "price": 49.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": true,
+  "ground_only": true,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 0.9,
+  "sizes": [
+   "One size"
+  ],
+  "colours": [
+   "n/a"
+  ],
+  "description": "9.2 oz canister with a belt holster. Contiguous US ground shipping only."
+ },
+ {
+  "sku": "FH-POL-184",
+  "name": "Carbon Trekking Poles, pair",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "tools",
+  "list_price": 139.0,
+  "price": 139.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 0.9,
+  "sizes": [
+   "One size"
+  ],
+  "colours": [
+   "Black/Red"
+  ],
+  "description": "Three-section carbon poles with cork grips and flick locks."
+ },
+ {
+  "sku": "FH-KYK-190",
+  "name": "Tidewater 12 Touring Kayak",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "paddling",
+  "list_price": 899.0,
+  "price": 899.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": true,
+  "restricted_international": true,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 52.0,
+  "sizes": [
+   "One size"
+  ],
+  "colours": [
+   "Sunset",
+   "Seafoam"
+  ],
+  "description": "12-foot rotomoulded touring kayak with two sealed hatches. Ships by freight."
+ },
+ {
+  "sku": "FH-SUP-191",
+  "name": "Stillwater Inflatable Paddleboard",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "paddling",
+  "list_price": 549.0,
+  "price": 549.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": true,
+  "restricted_international": true,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 26.0,
+  "sizes": [
+   "One size"
+  ],
+  "colours": [
+   "Aqua"
+  ],
+  "description": "10 ft 6 in inflatable board with pump, paddle and bag. Ships by freight."
+ },
+ {
+  "sku": "FH-PFD-192",
+  "name": "Current Paddling Life Vest",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "paddling",
+  "list_price": 99.0,
+  "price": 99.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 1.4,
+  "sizes": [
+   "One size"
+  ],
+  "colours": [
+   "Red",
+   "Grey"
+  ],
+  "description": "Coast Guard approved Type III vest with a high back for kayak seats."
+ },
+ {
+  "sku": "FH-FRN-193",
+  "name": "Basecamp Folding Table",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "furniture",
+  "list_price": 129.0,
+  "price": 129.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": true,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 21.0,
+  "sizes": [
+   "One size"
+  ],
+  "colours": [
+   "Aluminium"
+  ],
+  "description": "Roll-top aluminium camp table that seats six. Ships by freight."
+ },
+ {
+  "sku": "FH-CHR-194",
+  "name": "Lowrider Camp Chair",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "furniture",
+  "list_price": 59.0,
+  "price": 59.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 2.2,
+  "sizes": [
+   "One size"
+  ],
+  "colours": [
+   "Pine",
+   "Rust"
+  ],
+  "description": "Packable low-slung chair with a 300 lb capacity."
+ },
+ {
+  "sku": "FH-HAT-200",
+  "name": "Wool Watch Cap",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "accessories",
+  "list_price": 29.0,
+  "price": 29.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 0.2,
+  "sizes": [
+   "One size"
+  ],
+  "colours": [
+   "Charcoal",
+   "Rust",
+   "Cream"
+  ],
+  "description": "Ribbed merino-blend beanie."
+ },
+ {
+  "sku": "FH-GLV-201",
+  "name": "Tundra Insulated Gloves",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "accessories",
+  "list_price": 65.0,
+  "price": 65.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 0.4,
+  "sizes": [
+   "One size"
+  ],
+  "colours": [
+   "Black"
+  ],
+  "description": "Waterproof insulated gloves with touchscreen fingertips."
+ },
+ {
+  "sku": "FH-BTL-202",
+  "name": "Insulated Bottle, 32 oz",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "accessories",
+  "list_price": 38.0,
+  "price": 38.0,
+  "clearance_pct": 0,
+  "final_sale": false,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 1.0,
+  "sizes": [
+   "One size"
+  ],
+  "colours": [
+   "Moss",
+   "Ember",
+   "Fog"
+  ],
+  "description": "Vacuum-insulated steel bottle that keeps drinks cold for 24 hours."
+ },
+ {
+  "sku": "FH-BTL-203",
+  "name": "Engraved Insulated Bottle, 32 oz",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "accessories",
+  "list_price": 48.0,
+  "price": 48.0,
+  "clearance_pct": 0,
+  "final_sale": true,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 1.0,
+  "sizes": [
+   "One size"
+  ],
+  "colours": [
+   "Moss",
+   "Fog"
+  ],
+  "description": "The 32 oz bottle with custom engraving. Personalised items are final sale."
+ },
+ {
+  "sku": "FH-GC-900",
+  "name": "Fernhill Digital Gift Card",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "gift-cards",
+  "list_price": 50.0,
+  "price": 50.0,
+  "clearance_pct": 0,
+  "final_sale": true,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 0.0,
+  "sizes": [
+   "One size"
+  ],
+  "colours": [
+   "n/a"
+  ],
+  "description": "Emailed within an hour. Never expires. Final sale."
+ },
+ {
+  "sku": "FH-JKT-107",
+  "name": "Cinder Down Vest, 2025",
+  "brand": "Fernhill",
+  "fernhill_brand": true,
+  "category": "jackets",
+  "list_price": 169.0,
+  "price": 67.6,
+  "clearance_pct": 60,
+  "final_sale": true,
+  "opened_not_returnable": false,
+  "used_not_returnable": false,
+  "oversized": false,
+  "restricted_international": false,
+  "ground_only": false,
+  "discontinued": false,
+  "previous_price": null,
+  "price_changed_on": null,
+  "weight_lb": 0.5,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "colours": [
+   "Mustard"
+  ],
+  "description": "Last season's down vest. Clearance, final sale."
+ }
+]

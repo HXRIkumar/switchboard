@@ -1,0 +1,3192 @@
+[
+ {
+  "id": "T-5001",
+  "customer_id": "C-1053",
+  "order_id": "FH-488902",
+  "subject": "Promo code did not apply",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "payments"
+  ],
+  "assignee": "Luis Ortega",
+  "created_at": "2026-12-11T13:35:43+00:00",
+  "updated_at": "2026-12-11T16:35:43+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-12-11T13:35:43+00:00",
+    "body": "Promo code did not apply Order FH-488902."
+   },
+   {
+    "author": "specialist",
+    "name": "Luis Ortega",
+    "ts": "2026-12-11T16:35:43+00:00",
+    "body": "Code had expired; explained policy."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5002",
+  "customer_id": "C-1147",
+  "order_id": "FH-482521",
+  "subject": "Promo code did not apply",
+  "channel": "email",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "payments"
+  ],
+  "assignee": "Priya Raman",
+  "created_at": "2025-06-08T22:24:24+00:00",
+  "updated_at": "2025-06-10T11:24:24+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2025-06-08T22:24:24+00:00",
+    "body": "Promo code did not apply Order FH-482521."
+   },
+   {
+    "author": "specialist",
+    "name": "Priya Raman",
+    "ts": "2025-06-10T11:24:24+00:00",
+    "body": "Code had expired; explained policy."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5003",
+  "customer_id": "C-1132",
+  "order_id": "FH-486087",
+  "subject": "Package marked delivered, not received",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "shipping"
+  ],
+  "assignee": "Morgan Ellis",
+  "created_at": "2026-07-05T21:59:51+00:00",
+  "updated_at": "2026-07-07T05:59:51+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-07-05T21:59:51+00:00",
+    "body": "Package marked delivered, not received Order FH-486087."
+   },
+   {
+    "author": "specialist",
+    "name": "Morgan Ellis",
+    "ts": "2026-07-07T05:59:51+00:00",
+    "body": "Carrier claim opened; replacement sent."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5004",
+  "customer_id": "C-1107",
+  "order_id": "FH-483547",
+  "subject": "Question about boot sizing",
+  "channel": "email",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "product"
+  ],
+  "assignee": "Morgan Ellis",
+  "created_at": "2025-10-03T11:17:59+00:00",
+  "updated_at": "2025-10-05T01:17:59+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2025-10-03T11:17:59+00:00",
+    "body": "Question about boot sizing Order FH-483547."
+   },
+   {
+    "author": "specialist",
+    "name": "Morgan Ellis",
+    "ts": "2025-10-05T01:17:59+00:00",
+    "body": "Recommended half a size up for Ridgewalker boots."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5005",
+  "customer_id": "C-1140",
+  "order_id": "FH-487174",
+  "subject": "Return label request",
+  "channel": "email",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "returns"
+  ],
+  "assignee": "Priya Raman",
+  "created_at": "2026-09-28T14:10:37+00:00",
+  "updated_at": "2026-09-30T01:10:37+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-09-28T14:10:37+00:00",
+    "body": "Return label request Order FH-487174."
+   },
+   {
+    "author": "specialist",
+    "name": "Priya Raman",
+    "ts": "2026-09-30T01:10:37+00:00",
+    "body": "Sent a prepaid return label; refund released after inspection."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5006",
+  "customer_id": "C-1086",
+  "order_id": "FH-481814",
+  "subject": "Question about boot sizing",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "product"
+  ],
+  "assignee": "Dana Whitfield",
+  "created_at": "2025-03-07T21:25:56+00:00",
+  "updated_at": "2025-03-08T21:25:56+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2025-03-07T21:25:56+00:00",
+    "body": "Question about boot sizing Order FH-481814."
+   },
+   {
+    "author": "specialist",
+    "name": "Dana Whitfield",
+    "ts": "2025-03-08T21:25:56+00:00",
+    "body": "Recommended half a size up for Ridgewalker boots."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5007",
+  "customer_id": "C-1080",
+  "order_id": "FH-482593",
+  "subject": "Warranty claim on zip",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "warranty"
+  ],
+  "assignee": "Luis Ortega",
+  "created_at": "2025-06-14T02:23:51+00:00",
+  "updated_at": "2025-06-14T16:23:51+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2025-06-14T02:23:51+00:00",
+    "body": "Warranty claim on zip Order FH-482593."
+   },
+   {
+    "author": "specialist",
+    "name": "Luis Ortega",
+    "ts": "2025-06-14T16:23:51+00:00",
+    "body": "Zip failure covered under warranty; jacket repaired."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5008",
+  "customer_id": "C-1035",
+  "order_id": "FH-485152",
+  "subject": "Package marked delivered, not received",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "shipping"
+  ],
+  "assignee": "Luis Ortega",
+  "created_at": "2026-04-06T03:07:29+00:00",
+  "updated_at": "2026-04-07T18:07:29+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-04-06T03:07:29+00:00",
+    "body": "Package marked delivered, not received Order FH-485152."
+   },
+   {
+    "author": "specialist",
+    "name": "Luis Ortega",
+    "ts": "2026-04-07T18:07:29+00:00",
+    "body": "Carrier claim opened; replacement sent."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5009",
+  "customer_id": "C-1057",
+  "order_id": "FH-485042",
+  "subject": "Wrong size, need exchange",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "returns"
+  ],
+  "assignee": "Luis Ortega",
+  "created_at": "2026-03-18T15:49:44+00:00",
+  "updated_at": "2026-03-19T13:49:44+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-03-18T15:49:44+00:00",
+    "body": "Wrong size, need exchange Order FH-485042."
+   },
+   {
+    "author": "specialist",
+    "name": "Luis Ortega",
+    "ts": "2026-03-19T13:49:44+00:00",
+    "body": "Processed the free size exchange."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5010",
+  "customer_id": "C-1052",
+  "order_id": "FH-483512",
+  "subject": "Wrong size, need exchange",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "returns"
+  ],
+  "assignee": "Luis Ortega",
+  "created_at": "2025-10-07T20:40:48+00:00",
+  "updated_at": "2025-10-09T08:40:48+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2025-10-07T20:40:48+00:00",
+    "body": "Wrong size, need exchange Order FH-483512."
+   },
+   {
+    "author": "specialist",
+    "name": "Luis Ortega",
+    "ts": "2025-10-09T08:40:48+00:00",
+    "body": "Processed the free size exchange."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5011",
+  "customer_id": "C-1126",
+  "order_id": "FH-486137",
+  "subject": "Return label request",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "returns"
+  ],
+  "assignee": "Priya Raman",
+  "created_at": "2026-07-11T05:45:18+00:00",
+  "updated_at": "2026-07-13T00:45:18+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-07-11T05:45:18+00:00",
+    "body": "Return label request Order FH-486137."
+   },
+   {
+    "author": "specialist",
+    "name": "Priya Raman",
+    "ts": "2026-07-13T00:45:18+00:00",
+    "body": "Sent a prepaid return label; refund released after inspection."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5012",
+  "customer_id": "C-1058",
+  "order_id": "FH-487154",
+  "subject": "Return label request",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "returns"
+  ],
+  "assignee": "Morgan Ellis",
+  "created_at": "2026-09-29T01:12:04+00:00",
+  "updated_at": "2026-10-01T00:12:04+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-09-29T01:12:04+00:00",
+    "body": "Return label request Order FH-487154."
+   },
+   {
+    "author": "specialist",
+    "name": "Morgan Ellis",
+    "ts": "2026-10-01T00:12:04+00:00",
+    "body": "Sent a prepaid return label; refund released after inspection."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5013",
+  "customer_id": "C-1041",
+  "order_id": "FH-486370",
+  "subject": "Warranty claim on zip",
+  "channel": "email",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "warranty"
+  ],
+  "assignee": "Morgan Ellis",
+  "created_at": "2026-07-10T23:00:38+00:00",
+  "updated_at": "2026-07-12T02:00:38+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-07-10T23:00:38+00:00",
+    "body": "Warranty claim on zip Order FH-486370."
+   },
+   {
+    "author": "specialist",
+    "name": "Morgan Ellis",
+    "ts": "2026-07-12T02:00:38+00:00",
+    "body": "Zip failure covered under warranty; jacket repaired."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5014",
+  "customer_id": "C-1020",
+  "order_id": "FH-481694",
+  "subject": "Question about boot sizing",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "product"
+  ],
+  "assignee": "Priya Raman",
+  "created_at": "2025-03-09T03:48:43+00:00",
+  "updated_at": "2025-03-09T08:48:43+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2025-03-09T03:48:43+00:00",
+    "body": "Question about boot sizing Order FH-481694."
+   },
+   {
+    "author": "specialist",
+    "name": "Priya Raman",
+    "ts": "2025-03-09T08:48:43+00:00",
+    "body": "Recommended half a size up for Ridgewalker boots."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5015",
+  "customer_id": "C-1056",
+  "order_id": "FH-487722",
+  "subject": "Package marked delivered, not received",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "shipping"
+  ],
+  "assignee": "Morgan Ellis",
+  "created_at": "2026-11-21T11:00:00+00:00",
+  "updated_at": "2026-11-21T18:00:00+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-11-21T11:00:00+00:00",
+    "body": "Package marked delivered, not received Order FH-487722."
+   },
+   {
+    "author": "specialist",
+    "name": "Morgan Ellis",
+    "ts": "2026-11-21T18:00:00+00:00",
+    "body": "Carrier claim opened; replacement sent."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5016",
+  "customer_id": "C-1122",
+  "order_id": "FH-487082",
+  "subject": "Wrong size, need exchange",
+  "channel": "email",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "returns"
+  ],
+  "assignee": "Dana Whitfield",
+  "created_at": "2026-09-22T19:59:54+00:00",
+  "updated_at": "2026-09-23T08:59:54+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-09-22T19:59:54+00:00",
+    "body": "Wrong size, need exchange Order FH-487082."
+   },
+   {
+    "author": "specialist",
+    "name": "Dana Whitfield",
+    "ts": "2026-09-23T08:59:54+00:00",
+    "body": "Processed the free size exchange."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5017",
+  "customer_id": "C-1095",
+  "order_id": "FH-483553",
+  "subject": "Question about boot sizing",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "product"
+  ],
+  "assignee": "Priya Raman",
+  "created_at": "2025-10-16T16:01:34+00:00",
+  "updated_at": "2025-10-17T19:01:34+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2025-10-16T16:01:34+00:00",
+    "body": "Question about boot sizing Order FH-483553."
+   },
+   {
+    "author": "specialist",
+    "name": "Priya Raman",
+    "ts": "2025-10-17T19:01:34+00:00",
+    "body": "Recommended half a size up for Ridgewalker boots."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5018",
+  "customer_id": "C-1159",
+  "order_id": "FH-481645",
+  "subject": "Where is my order?",
+  "channel": "email",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "shipping"
+  ],
+  "assignee": "Priya Raman",
+  "created_at": "2025-03-06T00:17:34+00:00",
+  "updated_at": "2025-03-06T04:17:34+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2025-03-06T00:17:34+00:00",
+    "body": "Where is my order? Order FH-481645."
+   },
+   {
+    "author": "specialist",
+    "name": "Priya Raman",
+    "ts": "2025-03-06T04:17:34+00:00",
+    "body": "Asked for a tracking update; parcel was in transit and arrived two days later."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5019",
+  "customer_id": "C-1072",
+  "order_id": "FH-487747",
+  "subject": "Warranty claim on zip",
+  "channel": "email",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "warranty"
+  ],
+  "assignee": "Dana Whitfield",
+  "created_at": "2026-11-27T16:11:38+00:00",
+  "updated_at": "2026-11-28T13:11:38+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-11-27T16:11:38+00:00",
+    "body": "Warranty claim on zip Order FH-487747."
+   },
+   {
+    "author": "specialist",
+    "name": "Dana Whitfield",
+    "ts": "2026-11-28T13:11:38+00:00",
+    "body": "Zip failure covered under warranty; jacket repaired."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5020",
+  "customer_id": "C-1114",
+  "order_id": "FH-481890",
+  "subject": "Package marked delivered, not received",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "shipping"
+  ],
+  "assignee": "Luis Ortega",
+  "created_at": "2025-03-14T13:22:08+00:00",
+  "updated_at": "2025-03-15T08:22:08+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2025-03-14T13:22:08+00:00",
+    "body": "Package marked delivered, not received Order FH-481890."
+   },
+   {
+    "author": "specialist",
+    "name": "Luis Ortega",
+    "ts": "2025-03-15T08:22:08+00:00",
+    "body": "Carrier claim opened; replacement sent."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5021",
+  "customer_id": "C-1087",
+  "order_id": "FH-485546",
+  "subject": "Return label request",
+  "channel": "email",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "returns"
+  ],
+  "assignee": "Priya Raman",
+  "created_at": "2026-05-12T06:15:01+00:00",
+  "updated_at": "2026-05-13T07:15:01+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-05-12T06:15:01+00:00",
+    "body": "Return label request Order FH-485546."
+   },
+   {
+    "author": "specialist",
+    "name": "Priya Raman",
+    "ts": "2026-05-13T07:15:01+00:00",
+    "body": "Sent a prepaid return label; refund released after inspection."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5022",
+  "customer_id": "C-1062",
+  "order_id": "FH-487645",
+  "subject": "Where is my order?",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "shipping"
+  ],
+  "assignee": "Priya Raman",
+  "created_at": "2026-11-17T04:11:47+00:00",
+  "updated_at": "2026-11-19T04:11:47+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-11-17T04:11:47+00:00",
+    "body": "Where is my order? Order FH-487645."
+   },
+   {
+    "author": "specialist",
+    "name": "Priya Raman",
+    "ts": "2026-11-19T04:11:47+00:00",
+    "body": "Asked for a tracking update; parcel was in transit and arrived two days later."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5023",
+  "customer_id": "C-1127",
+  "order_id": "FH-485288",
+  "subject": "Question about boot sizing",
+  "channel": "email",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "product"
+  ],
+  "assignee": "Priya Raman",
+  "created_at": "2026-04-30T03:21:12+00:00",
+  "updated_at": "2026-05-01T19:21:12+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-04-30T03:21:12+00:00",
+    "body": "Question about boot sizing Order FH-485288."
+   },
+   {
+    "author": "specialist",
+    "name": "Priya Raman",
+    "ts": "2026-05-01T19:21:12+00:00",
+    "body": "Recommended half a size up for Ridgewalker boots."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5024",
+  "customer_id": "C-1009",
+  "order_id": "FH-483846",
+  "subject": "Wrong size, need exchange",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "returns"
+  ],
+  "assignee": "Luis Ortega",
+  "created_at": "2025-11-11T05:24:55+00:00",
+  "updated_at": "2025-11-11T21:24:55+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2025-11-11T05:24:55+00:00",
+    "body": "Wrong size, need exchange Order FH-483846."
+   },
+   {
+    "author": "specialist",
+    "name": "Luis Ortega",
+    "ts": "2025-11-11T21:24:55+00:00",
+    "body": "Processed the free size exchange."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5025",
+  "customer_id": "C-1079",
+  "order_id": "FH-482495",
+  "subject": "Missing loyalty points",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "loyalty"
+  ],
+  "assignee": "Dana Whitfield",
+  "created_at": "2025-05-27T17:03:44+00:00",
+  "updated_at": "2025-05-28T00:03:44+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2025-05-27T17:03:44+00:00",
+    "body": "Missing loyalty points Order FH-482495."
+   },
+   {
+    "author": "specialist",
+    "name": "Dana Whitfield",
+    "ts": "2025-05-28T00:03:44+00:00",
+    "body": "Points posted after shipment; customer confirmed the balance."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5026",
+  "customer_id": "C-1148",
+  "order_id": "FH-481677",
+  "subject": "Change shipping address",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "orders"
+  ],
+  "assignee": "Luis Ortega",
+  "created_at": "2025-03-06T23:23:24+00:00",
+  "updated_at": "2025-03-08T08:23:24+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2025-03-06T23:23:24+00:00",
+    "body": "Change shipping address Order FH-481677."
+   },
+   {
+    "author": "specialist",
+    "name": "Luis Ortega",
+    "ts": "2025-03-08T08:23:24+00:00",
+    "body": "Address updated before the order was packed."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5027",
+  "customer_id": "C-1138",
+  "order_id": "FH-485919",
+  "subject": "Change shipping address",
+  "channel": "email",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "orders"
+  ],
+  "assignee": "Luis Ortega",
+  "created_at": "2026-06-15T00:29:34+00:00",
+  "updated_at": "2026-06-17T00:29:34+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-06-15T00:29:34+00:00",
+    "body": "Change shipping address Order FH-485919."
+   },
+   {
+    "author": "specialist",
+    "name": "Luis Ortega",
+    "ts": "2026-06-17T00:29:34+00:00",
+    "body": "Address updated before the order was packed."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5028",
+  "customer_id": "C-1012",
+  "order_id": "FH-482788",
+  "subject": "Warranty claim on zip",
+  "channel": "email",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "warranty"
+  ],
+  "assignee": "Morgan Ellis",
+  "created_at": "2025-07-03T18:46:09+00:00",
+  "updated_at": "2025-07-04T07:46:09+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2025-07-03T18:46:09+00:00",
+    "body": "Warranty claim on zip Order FH-482788."
+   },
+   {
+    "author": "specialist",
+    "name": "Morgan Ellis",
+    "ts": "2025-07-04T07:46:09+00:00",
+    "body": "Zip failure covered under warranty; jacket repaired."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5029",
+  "customer_id": "C-1138",
+  "order_id": "FH-482578",
+  "subject": "Package marked delivered, not received",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "shipping"
+  ],
+  "assignee": "Luis Ortega",
+  "created_at": "2025-06-12T21:51:03+00:00",
+  "updated_at": "2025-06-14T23:51:03+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2025-06-12T21:51:03+00:00",
+    "body": "Package marked delivered, not received Order FH-482578."
+   },
+   {
+    "author": "specialist",
+    "name": "Luis Ortega",
+    "ts": "2025-06-14T23:51:03+00:00",
+    "body": "Carrier claim opened; replacement sent."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5030",
+  "customer_id": "C-1020",
+  "order_id": "FH-485811",
+  "subject": "Missing loyalty points",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "loyalty"
+  ],
+  "assignee": "Dana Whitfield",
+  "created_at": "2026-06-04T05:54:43+00:00",
+  "updated_at": "2026-06-06T06:54:43+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-06-04T05:54:43+00:00",
+    "body": "Missing loyalty points Order FH-485811."
+   },
+   {
+    "author": "specialist",
+    "name": "Dana Whitfield",
+    "ts": "2026-06-06T06:54:43+00:00",
+    "body": "Points posted after shipment; customer confirmed the balance."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5031",
+  "customer_id": "C-1068",
+  "order_id": "FH-488219",
+  "subject": "Item arrived damaged",
+  "channel": "email",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "damage"
+  ],
+  "assignee": "Priya Raman",
+  "created_at": "2026-12-10T00:23:27+00:00",
+  "updated_at": "2026-12-11T12:23:27+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-12-10T00:23:27+00:00",
+    "body": "Item arrived damaged Order FH-488219."
+   },
+   {
+    "author": "specialist",
+    "name": "Priya Raman",
+    "ts": "2026-12-11T12:23:27+00:00",
+    "body": "Photos reviewed; replacement sent at no charge."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5032",
+  "customer_id": "C-1123",
+  "order_id": "FH-483506",
+  "subject": "Change shipping address",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "orders"
+  ],
+  "assignee": "Priya Raman",
+  "created_at": "2025-09-22T18:13:23+00:00",
+  "updated_at": "2025-09-23T22:13:23+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2025-09-22T18:13:23+00:00",
+    "body": "Change shipping address Order FH-483506."
+   },
+   {
+    "author": "specialist",
+    "name": "Priya Raman",
+    "ts": "2025-09-23T22:13:23+00:00",
+    "body": "Address updated before the order was packed."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5033",
+  "customer_id": "C-1102",
+  "order_id": "FH-482405",
+  "subject": "Missing loyalty points",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "loyalty"
+  ],
+  "assignee": "Dana Whitfield",
+  "created_at": "2025-05-18T04:56:56+00:00",
+  "updated_at": "2025-05-19T22:56:56+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2025-05-18T04:56:56+00:00",
+    "body": "Missing loyalty points Order FH-482405."
+   },
+   {
+    "author": "specialist",
+    "name": "Dana Whitfield",
+    "ts": "2025-05-19T22:56:56+00:00",
+    "body": "Points posted after shipment; customer confirmed the balance."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5034",
+  "customer_id": "C-1079",
+  "order_id": "FH-488253",
+  "subject": "Question about boot sizing",
+  "channel": "email",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "product"
+  ],
+  "assignee": "Morgan Ellis",
+  "created_at": "2026-12-02T06:28:47+00:00",
+  "updated_at": "2026-12-02T13:28:47+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-12-02T06:28:47+00:00",
+    "body": "Question about boot sizing Order FH-488253."
+   },
+   {
+    "author": "specialist",
+    "name": "Morgan Ellis",
+    "ts": "2026-12-02T13:28:47+00:00",
+    "body": "Recommended half a size up for Ridgewalker boots."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5035",
+  "customer_id": "C-1109",
+  "order_id": "FH-481986",
+  "subject": "Where is my order?",
+  "channel": "email",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "shipping"
+  ],
+  "assignee": "Priya Raman",
+  "created_at": "2025-03-31T17:23:01+00:00",
+  "updated_at": "2025-04-02T15:23:01+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2025-03-31T17:23:01+00:00",
+    "body": "Where is my order? Order FH-481986."
+   },
+   {
+    "author": "specialist",
+    "name": "Priya Raman",
+    "ts": "2025-04-02T15:23:01+00:00",
+    "body": "Asked for a tracking update; parcel was in transit and arrived two days later."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5036",
+  "customer_id": "C-1015",
+  "order_id": "FH-483214",
+  "subject": "Item arrived damaged",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "damage"
+  ],
+  "assignee": "Morgan Ellis",
+  "created_at": "2025-08-24T19:57:29+00:00",
+  "updated_at": "2025-08-26T18:57:29+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2025-08-24T19:57:29+00:00",
+    "body": "Item arrived damaged Order FH-483214."
+   },
+   {
+    "author": "specialist",
+    "name": "Morgan Ellis",
+    "ts": "2025-08-26T18:57:29+00:00",
+    "body": "Photos reviewed; replacement sent at no charge."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5037",
+  "customer_id": "C-1055",
+  "order_id": "FH-488074",
+  "subject": "Missing loyalty points",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "loyalty"
+  ],
+  "assignee": "Morgan Ellis",
+  "created_at": "2026-12-09T09:00:00+00:00",
+  "updated_at": "2026-12-11T11:00:00+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-12-09T09:00:00+00:00",
+    "body": "Missing loyalty points Order FH-488074."
+   },
+   {
+    "author": "specialist",
+    "name": "Morgan Ellis",
+    "ts": "2026-12-11T11:00:00+00:00",
+    "body": "Points posted after shipment; customer confirmed the balance."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5038",
+  "customer_id": "C-1052",
+  "order_id": "FH-485449",
+  "subject": "Warranty claim on zip",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "warranty"
+  ],
+  "assignee": "Dana Whitfield",
+  "created_at": "2026-04-27T08:43:24+00:00",
+  "updated_at": "2026-04-27T17:43:24+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-04-27T08:43:24+00:00",
+    "body": "Warranty claim on zip Order FH-485449."
+   },
+   {
+    "author": "specialist",
+    "name": "Dana Whitfield",
+    "ts": "2026-04-27T17:43:24+00:00",
+    "body": "Zip failure covered under warranty; jacket repaired."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5039",
+  "customer_id": "C-1144",
+  "order_id": "FH-485952",
+  "subject": "Package marked delivered, not received",
+  "channel": "email",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "shipping"
+  ],
+  "assignee": "Priya Raman",
+  "created_at": "2026-06-17T07:04:55+00:00",
+  "updated_at": "2026-06-18T10:04:55+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-06-17T07:04:55+00:00",
+    "body": "Package marked delivered, not received Order FH-485952."
+   },
+   {
+    "author": "specialist",
+    "name": "Priya Raman",
+    "ts": "2026-06-18T10:04:55+00:00",
+    "body": "Carrier claim opened; replacement sent."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5040",
+  "customer_id": "C-1136",
+  "order_id": "FH-487136",
+  "subject": "Where is my order?",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "shipping"
+  ],
+  "assignee": "Luis Ortega",
+  "created_at": "2026-09-28T15:43:45+00:00",
+  "updated_at": "2026-09-30T02:43:45+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-09-28T15:43:45+00:00",
+    "body": "Where is my order? Order FH-487136."
+   },
+   {
+    "author": "specialist",
+    "name": "Luis Ortega",
+    "ts": "2026-09-30T02:43:45+00:00",
+    "body": "Asked for a tracking update; parcel was in transit and arrived two days later."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5041",
+  "customer_id": "C-1098",
+  "order_id": "FH-482801",
+  "subject": "Item arrived damaged",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "damage"
+  ],
+  "assignee": "Morgan Ellis",
+  "created_at": "2025-07-15T03:35:37+00:00",
+  "updated_at": "2025-07-16T18:35:37+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2025-07-15T03:35:37+00:00",
+    "body": "Item arrived damaged Order FH-482801."
+   },
+   {
+    "author": "specialist",
+    "name": "Morgan Ellis",
+    "ts": "2025-07-16T18:35:37+00:00",
+    "body": "Photos reviewed; replacement sent at no charge."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5042",
+  "customer_id": "C-1059",
+  "order_id": "FH-485648",
+  "subject": "Promo code did not apply",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "payments"
+  ],
+  "assignee": "Dana Whitfield",
+  "created_at": "2026-05-20T08:00:00+00:00",
+  "updated_at": "2026-05-21T16:00:00+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-05-20T08:00:00+00:00",
+    "body": "Promo code did not apply Order FH-485648."
+   },
+   {
+    "author": "specialist",
+    "name": "Dana Whitfield",
+    "ts": "2026-05-21T16:00:00+00:00",
+    "body": "Code had expired; explained policy."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5043",
+  "customer_id": "C-1054",
+  "order_id": "FH-482648",
+  "subject": "Package marked delivered, not received",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "shipping"
+  ],
+  "assignee": "Dana Whitfield",
+  "created_at": "2025-06-25T22:42:58+00:00",
+  "updated_at": "2025-06-26T01:42:58+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2025-06-25T22:42:58+00:00",
+    "body": "Package marked delivered, not received Order FH-482648."
+   },
+   {
+    "author": "specialist",
+    "name": "Dana Whitfield",
+    "ts": "2025-06-26T01:42:58+00:00",
+    "body": "Carrier claim opened; replacement sent."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5044",
+  "customer_id": "C-1131",
+  "order_id": "FH-485307",
+  "subject": "Where is my order?",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "shipping"
+  ],
+  "assignee": "Morgan Ellis",
+  "created_at": "2026-04-29T18:37:14+00:00",
+  "updated_at": "2026-04-30T16:37:14+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-04-29T18:37:14+00:00",
+    "body": "Where is my order? Order FH-485307."
+   },
+   {
+    "author": "specialist",
+    "name": "Morgan Ellis",
+    "ts": "2026-04-30T16:37:14+00:00",
+    "body": "Asked for a tracking update; parcel was in transit and arrived two days later."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5045",
+  "customer_id": "C-1012",
+  "order_id": "FH-483045",
+  "subject": "Where is my order?",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "shipping"
+  ],
+  "assignee": "Priya Raman",
+  "created_at": "2025-07-20T16:00:48+00:00",
+  "updated_at": "2025-07-21T20:00:48+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2025-07-20T16:00:48+00:00",
+    "body": "Where is my order? Order FH-483045."
+   },
+   {
+    "author": "specialist",
+    "name": "Priya Raman",
+    "ts": "2025-07-21T20:00:48+00:00",
+    "body": "Asked for a tracking update; parcel was in transit and arrived two days later."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5046",
+  "customer_id": "C-1138",
+  "order_id": "FH-485690",
+  "subject": "Package marked delivered, not received",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "shipping"
+  ],
+  "assignee": "Morgan Ellis",
+  "created_at": "2026-06-02T21:39:51+00:00",
+  "updated_at": "2026-06-04T13:39:51+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-06-02T21:39:51+00:00",
+    "body": "Package marked delivered, not received Order FH-485690."
+   },
+   {
+    "author": "specialist",
+    "name": "Morgan Ellis",
+    "ts": "2026-06-04T13:39:51+00:00",
+    "body": "Carrier claim opened; replacement sent."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5047",
+  "customer_id": "C-1021",
+  "order_id": "FH-484639",
+  "subject": "Where is my order?",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "shipping"
+  ],
+  "assignee": "Luis Ortega",
+  "created_at": "2026-02-13T02:43:40+00:00",
+  "updated_at": "2026-02-14T14:43:40+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-02-13T02:43:40+00:00",
+    "body": "Where is my order? Order FH-484639."
+   },
+   {
+    "author": "specialist",
+    "name": "Luis Ortega",
+    "ts": "2026-02-14T14:43:40+00:00",
+    "body": "Asked for a tracking update; parcel was in transit and arrived two days later."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5048",
+  "customer_id": "C-1125",
+  "order_id": "FH-484405",
+  "subject": "Promo code did not apply",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "payments"
+  ],
+  "assignee": "Dana Whitfield",
+  "created_at": "2026-01-14T05:54:58+00:00",
+  "updated_at": "2026-01-15T15:54:58+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-01-14T05:54:58+00:00",
+    "body": "Promo code did not apply Order FH-484405."
+   },
+   {
+    "author": "specialist",
+    "name": "Dana Whitfield",
+    "ts": "2026-01-15T15:54:58+00:00",
+    "body": "Code had expired; explained policy."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5049",
+  "customer_id": "C-1141",
+  "order_id": "FH-485276",
+  "subject": "Warranty claim on zip",
+  "channel": "email",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "warranty"
+  ],
+  "assignee": "Luis Ortega",
+  "created_at": "2026-04-22T01:19:22+00:00",
+  "updated_at": "2026-04-24T02:19:22+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-04-22T01:19:22+00:00",
+    "body": "Warranty claim on zip Order FH-485276."
+   },
+   {
+    "author": "specialist",
+    "name": "Luis Ortega",
+    "ts": "2026-04-24T02:19:22+00:00",
+    "body": "Zip failure covered under warranty; jacket repaired."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5050",
+  "customer_id": "C-1069",
+  "order_id": "FH-486273",
+  "subject": "Missing loyalty points",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "loyalty"
+  ],
+  "assignee": "Luis Ortega",
+  "created_at": "2026-07-20T20:21:50+00:00",
+  "updated_at": "2026-07-21T05:21:50+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-07-20T20:21:50+00:00",
+    "body": "Missing loyalty points Order FH-486273."
+   },
+   {
+    "author": "specialist",
+    "name": "Luis Ortega",
+    "ts": "2026-07-21T05:21:50+00:00",
+    "body": "Points posted after shipment; customer confirmed the balance."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5051",
+  "customer_id": "C-1064",
+  "order_id": "FH-486524",
+  "subject": "Question about boot sizing",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "product"
+  ],
+  "assignee": "Priya Raman",
+  "created_at": "2026-07-27T17:55:29+00:00",
+  "updated_at": "2026-07-28T08:55:29+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-07-27T17:55:29+00:00",
+    "body": "Question about boot sizing Order FH-486524."
+   },
+   {
+    "author": "specialist",
+    "name": "Priya Raman",
+    "ts": "2026-07-28T08:55:29+00:00",
+    "body": "Recommended half a size up for Ridgewalker boots."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5052",
+  "customer_id": "C-1026",
+  "order_id": "FH-481745",
+  "subject": "Question about boot sizing",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "product"
+  ],
+  "assignee": "Priya Raman",
+  "created_at": "2025-03-12T07:49:21+00:00",
+  "updated_at": "2025-03-13T02:49:21+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2025-03-12T07:49:21+00:00",
+    "body": "Question about boot sizing Order FH-481745."
+   },
+   {
+    "author": "specialist",
+    "name": "Priya Raman",
+    "ts": "2025-03-13T02:49:21+00:00",
+    "body": "Recommended half a size up for Ridgewalker boots."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5053",
+  "customer_id": "C-1106",
+  "order_id": "FH-487500",
+  "subject": "Change shipping address",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "orders"
+  ],
+  "assignee": "Luis Ortega",
+  "created_at": "2026-11-13T17:22:59+00:00",
+  "updated_at": "2026-11-15T00:22:59+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-11-13T17:22:59+00:00",
+    "body": "Change shipping address Order FH-487500."
+   },
+   {
+    "author": "specialist",
+    "name": "Luis Ortega",
+    "ts": "2026-11-15T00:22:59+00:00",
+    "body": "Address updated before the order was packed."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5054",
+  "customer_id": "C-1064",
+  "order_id": "FH-485157",
+  "subject": "Wrong size, need exchange",
+  "channel": "email",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "returns"
+  ],
+  "assignee": "Priya Raman",
+  "created_at": "2026-03-28T16:11:45+00:00",
+  "updated_at": "2026-03-30T06:11:45+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-03-28T16:11:45+00:00",
+    "body": "Wrong size, need exchange Order FH-485157."
+   },
+   {
+    "author": "specialist",
+    "name": "Priya Raman",
+    "ts": "2026-03-30T06:11:45+00:00",
+    "body": "Processed the free size exchange."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5055",
+  "customer_id": "C-1077",
+  "order_id": "FH-488379",
+  "subject": "Where is my order?",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "shipping"
+  ],
+  "assignee": "Dana Whitfield",
+  "created_at": "2026-12-12T13:18:59+00:00",
+  "updated_at": "2026-12-13T07:18:59+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-12-12T13:18:59+00:00",
+    "body": "Where is my order? Order FH-488379."
+   },
+   {
+    "author": "specialist",
+    "name": "Dana Whitfield",
+    "ts": "2026-12-13T07:18:59+00:00",
+    "body": "Asked for a tracking update; parcel was in transit and arrived two days later."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5056",
+  "customer_id": "C-1020",
+  "order_id": "FH-484752",
+  "subject": "Package marked delivered, not received",
+  "channel": "email",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "shipping"
+  ],
+  "assignee": "Morgan Ellis",
+  "created_at": "2026-02-10T07:37:44+00:00",
+  "updated_at": "2026-02-11T21:37:44+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-02-10T07:37:44+00:00",
+    "body": "Package marked delivered, not received Order FH-484752."
+   },
+   {
+    "author": "specialist",
+    "name": "Morgan Ellis",
+    "ts": "2026-02-11T21:37:44+00:00",
+    "body": "Carrier claim opened; replacement sent."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5057",
+  "customer_id": "C-1018",
+  "order_id": "FH-484912",
+  "subject": "Change shipping address",
+  "channel": "email",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "orders"
+  ],
+  "assignee": "Dana Whitfield",
+  "created_at": "2026-02-28T16:31:25+00:00",
+  "updated_at": "2026-03-01T16:31:25+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-02-28T16:31:25+00:00",
+    "body": "Change shipping address Order FH-484912."
+   },
+   {
+    "author": "specialist",
+    "name": "Dana Whitfield",
+    "ts": "2026-03-01T16:31:25+00:00",
+    "body": "Address updated before the order was packed."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5058",
+  "customer_id": "C-1086",
+  "order_id": "FH-489415",
+  "subject": "Wrong size, need exchange",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "returns"
+  ],
+  "assignee": "Priya Raman",
+  "created_at": "2026-12-10T15:00:00+00:00",
+  "updated_at": "2026-12-11T20:00:00+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-12-10T15:00:00+00:00",
+    "body": "Wrong size, need exchange Order FH-489415."
+   },
+   {
+    "author": "specialist",
+    "name": "Priya Raman",
+    "ts": "2026-12-11T20:00:00+00:00",
+    "body": "Processed the free size exchange."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5059",
+  "customer_id": "C-1101",
+  "order_id": "FH-487525",
+  "subject": "Return label request",
+  "channel": "email",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "returns"
+  ],
+  "assignee": "Dana Whitfield",
+  "created_at": "2026-11-10T03:02:22+00:00",
+  "updated_at": "2026-11-11T11:02:22+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-11-10T03:02:22+00:00",
+    "body": "Return label request Order FH-487525."
+   },
+   {
+    "author": "specialist",
+    "name": "Dana Whitfield",
+    "ts": "2026-11-11T11:02:22+00:00",
+    "body": "Sent a prepaid return label; refund released after inspection."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5060",
+  "customer_id": "C-1121",
+  "order_id": "FH-482518",
+  "subject": "Item arrived damaged",
+  "channel": "email",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "damage"
+  ],
+  "assignee": "Priya Raman",
+  "created_at": "2025-05-19T01:55:54+00:00",
+  "updated_at": "2025-05-20T07:55:54+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2025-05-19T01:55:54+00:00",
+    "body": "Item arrived damaged Order FH-482518."
+   },
+   {
+    "author": "specialist",
+    "name": "Priya Raman",
+    "ts": "2025-05-20T07:55:54+00:00",
+    "body": "Photos reviewed; replacement sent at no charge."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5061",
+  "customer_id": "C-1110",
+  "order_id": "FH-486700",
+  "subject": "Missing loyalty points",
+  "channel": "email",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "loyalty"
+  ],
+  "assignee": "Morgan Ellis",
+  "created_at": "2026-08-20T12:20:01+00:00",
+  "updated_at": "2026-08-22T06:20:01+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-08-20T12:20:01+00:00",
+    "body": "Missing loyalty points Order FH-486700."
+   },
+   {
+    "author": "specialist",
+    "name": "Morgan Ellis",
+    "ts": "2026-08-22T06:20:01+00:00",
+    "body": "Points posted after shipment; customer confirmed the balance."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5062",
+  "customer_id": "C-1129",
+  "order_id": "FH-481315",
+  "subject": "Missing loyalty points",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "loyalty"
+  ],
+  "assignee": "Priya Raman",
+  "created_at": "2025-01-23T23:25:40+00:00",
+  "updated_at": "2025-01-24T02:25:40+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2025-01-23T23:25:40+00:00",
+    "body": "Missing loyalty points Order FH-481315."
+   },
+   {
+    "author": "specialist",
+    "name": "Priya Raman",
+    "ts": "2025-01-24T02:25:40+00:00",
+    "body": "Points posted after shipment; customer confirmed the balance."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5063",
+  "customer_id": "C-1077",
+  "order_id": "FH-486300",
+  "subject": "Item arrived damaged",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "damage"
+  ],
+  "assignee": "Luis Ortega",
+  "created_at": "2026-07-16T12:51:13+00:00",
+  "updated_at": "2026-07-18T03:51:13+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-07-16T12:51:13+00:00",
+    "body": "Item arrived damaged Order FH-486300."
+   },
+   {
+    "author": "specialist",
+    "name": "Luis Ortega",
+    "ts": "2026-07-18T03:51:13+00:00",
+    "body": "Photos reviewed; replacement sent at no charge."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5064",
+  "customer_id": "C-1078",
+  "order_id": "FH-488748",
+  "subject": "Where is my order?",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "shipping"
+  ],
+  "assignee": "Luis Ortega",
+  "created_at": "2026-12-07T06:11:02+00:00",
+  "updated_at": "2026-12-08T11:11:02+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-12-07T06:11:02+00:00",
+    "body": "Where is my order? Order FH-488748."
+   },
+   {
+    "author": "specialist",
+    "name": "Luis Ortega",
+    "ts": "2026-12-08T11:11:02+00:00",
+    "body": "Asked for a tracking update; parcel was in transit and arrived two days later."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5065",
+  "customer_id": "C-1097",
+  "order_id": "FH-483438",
+  "subject": "Warranty claim on zip",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "warranty"
+  ],
+  "assignee": "Priya Raman",
+  "created_at": "2025-09-09T00:15:17+00:00",
+  "updated_at": "2025-09-10T02:15:17+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2025-09-09T00:15:17+00:00",
+    "body": "Warranty claim on zip Order FH-483438."
+   },
+   {
+    "author": "specialist",
+    "name": "Priya Raman",
+    "ts": "2025-09-10T02:15:17+00:00",
+    "body": "Zip failure covered under warranty; jacket repaired."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5066",
+  "customer_id": "C-1123",
+  "order_id": "FH-486226",
+  "subject": "Missing loyalty points",
+  "channel": "email",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "loyalty"
+  ],
+  "assignee": "Morgan Ellis",
+  "created_at": "2026-07-16T20:50:52+00:00",
+  "updated_at": "2026-07-16T23:50:52+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-07-16T20:50:52+00:00",
+    "body": "Missing loyalty points Order FH-486226."
+   },
+   {
+    "author": "specialist",
+    "name": "Morgan Ellis",
+    "ts": "2026-07-16T23:50:52+00:00",
+    "body": "Points posted after shipment; customer confirmed the balance."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5067",
+  "customer_id": "C-1041",
+  "order_id": "FH-483766",
+  "subject": "Warranty claim on zip",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "warranty"
+  ],
+  "assignee": "Luis Ortega",
+  "created_at": "2025-11-04T16:23:49+00:00",
+  "updated_at": "2025-11-05T12:23:49+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2025-11-04T16:23:49+00:00",
+    "body": "Warranty claim on zip Order FH-483766."
+   },
+   {
+    "author": "specialist",
+    "name": "Luis Ortega",
+    "ts": "2025-11-05T12:23:49+00:00",
+    "body": "Zip failure covered under warranty; jacket repaired."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5068",
+  "customer_id": "C-1153",
+  "order_id": "FH-486544",
+  "subject": "Package marked delivered, not received",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "shipping"
+  ],
+  "assignee": "Dana Whitfield",
+  "created_at": "2026-08-07T19:28:21+00:00",
+  "updated_at": "2026-08-09T19:28:21+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-08-07T19:28:21+00:00",
+    "body": "Package marked delivered, not received Order FH-486544."
+   },
+   {
+    "author": "specialist",
+    "name": "Dana Whitfield",
+    "ts": "2026-08-09T19:28:21+00:00",
+    "body": "Carrier claim opened; replacement sent."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5069",
+  "customer_id": "C-1020",
+  "order_id": "FH-483483",
+  "subject": "Return label request",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "returns"
+  ],
+  "assignee": "Luis Ortega",
+  "created_at": "2025-09-24T08:33:37+00:00",
+  "updated_at": "2025-09-25T08:33:37+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2025-09-24T08:33:37+00:00",
+    "body": "Return label request Order FH-483483."
+   },
+   {
+    "author": "specialist",
+    "name": "Luis Ortega",
+    "ts": "2025-09-25T08:33:37+00:00",
+    "body": "Sent a prepaid return label; refund released after inspection."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5070",
+  "customer_id": "C-1131",
+  "order_id": "FH-485351",
+  "subject": "Promo code did not apply",
+  "channel": "email",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "payments"
+  ],
+  "assignee": "Luis Ortega",
+  "created_at": "2026-04-26T13:41:02+00:00",
+  "updated_at": "2026-04-26T18:41:02+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-04-26T13:41:02+00:00",
+    "body": "Promo code did not apply Order FH-485351."
+   },
+   {
+    "author": "specialist",
+    "name": "Luis Ortega",
+    "ts": "2026-04-26T18:41:02+00:00",
+    "body": "Code had expired; explained policy."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5071",
+  "customer_id": "C-1070",
+  "order_id": "FH-487763",
+  "subject": "Wrong size, need exchange",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "returns"
+  ],
+  "assignee": "Priya Raman",
+  "created_at": "2026-11-29T11:04:22+00:00",
+  "updated_at": "2026-11-30T11:04:22+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-11-29T11:04:22+00:00",
+    "body": "Wrong size, need exchange Order FH-487763."
+   },
+   {
+    "author": "specialist",
+    "name": "Priya Raman",
+    "ts": "2026-11-30T11:04:22+00:00",
+    "body": "Processed the free size exchange."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5072",
+  "customer_id": "C-1006",
+  "order_id": "FH-484824",
+  "subject": "Missing loyalty points",
+  "channel": "email",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "loyalty"
+  ],
+  "assignee": "Morgan Ellis",
+  "created_at": "2026-02-10T12:02:16+00:00",
+  "updated_at": "2026-02-12T13:02:16+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-02-10T12:02:16+00:00",
+    "body": "Missing loyalty points Order FH-484824."
+   },
+   {
+    "author": "specialist",
+    "name": "Morgan Ellis",
+    "ts": "2026-02-12T13:02:16+00:00",
+    "body": "Points posted after shipment; customer confirmed the balance."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5073",
+  "customer_id": "C-1028",
+  "order_id": "FH-483113",
+  "subject": "Return label request",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "returns"
+  ],
+  "assignee": "Dana Whitfield",
+  "created_at": "2025-07-23T18:36:57+00:00",
+  "updated_at": "2025-07-24T19:36:57+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2025-07-23T18:36:57+00:00",
+    "body": "Return label request Order FH-483113."
+   },
+   {
+    "author": "specialist",
+    "name": "Dana Whitfield",
+    "ts": "2025-07-24T19:36:57+00:00",
+    "body": "Sent a prepaid return label; refund released after inspection."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5074",
+  "customer_id": "C-1102",
+  "order_id": "FH-487677",
+  "subject": "Return label request",
+  "channel": "email",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "returns"
+  ],
+  "assignee": "Morgan Ellis",
+  "created_at": "2026-11-08T07:56:40+00:00",
+  "updated_at": "2026-11-08T18:56:40+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-11-08T07:56:40+00:00",
+    "body": "Return label request Order FH-487677."
+   },
+   {
+    "author": "specialist",
+    "name": "Morgan Ellis",
+    "ts": "2026-11-08T18:56:40+00:00",
+    "body": "Sent a prepaid return label; refund released after inspection."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5075",
+  "customer_id": "C-1118",
+  "order_id": "FH-485085",
+  "subject": "Wrong size, need exchange",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "returns"
+  ],
+  "assignee": "Luis Ortega",
+  "created_at": "2026-03-15T18:47:20+00:00",
+  "updated_at": "2026-03-17T17:47:20+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-03-15T18:47:20+00:00",
+    "body": "Wrong size, need exchange Order FH-485085."
+   },
+   {
+    "author": "specialist",
+    "name": "Luis Ortega",
+    "ts": "2026-03-17T17:47:20+00:00",
+    "body": "Processed the free size exchange."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5076",
+  "customer_id": "C-1121",
+  "order_id": "FH-485558",
+  "subject": "Warranty claim on zip",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "warranty"
+  ],
+  "assignee": "Priya Raman",
+  "created_at": "2026-05-08T13:11:41+00:00",
+  "updated_at": "2026-05-09T20:11:41+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-05-08T13:11:41+00:00",
+    "body": "Warranty claim on zip Order FH-485558."
+   },
+   {
+    "author": "specialist",
+    "name": "Priya Raman",
+    "ts": "2026-05-09T20:11:41+00:00",
+    "body": "Zip failure covered under warranty; jacket repaired."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5077",
+  "customer_id": "C-1067",
+  "order_id": "FH-487539",
+  "subject": "Wrong size, need exchange",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "returns"
+  ],
+  "assignee": "Dana Whitfield",
+  "created_at": "2026-11-14T10:23:48+00:00",
+  "updated_at": "2026-11-14T18:23:48+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-11-14T10:23:48+00:00",
+    "body": "Wrong size, need exchange Order FH-487539."
+   },
+   {
+    "author": "specialist",
+    "name": "Dana Whitfield",
+    "ts": "2026-11-14T18:23:48+00:00",
+    "body": "Processed the free size exchange."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5078",
+  "customer_id": "C-1056",
+  "order_id": "FH-488727",
+  "subject": "Change shipping address",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "orders"
+  ],
+  "assignee": "Dana Whitfield",
+  "created_at": "2026-12-06T06:00:00+00:00",
+  "updated_at": "2026-12-06T11:00:00+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-12-06T06:00:00+00:00",
+    "body": "Change shipping address Order FH-488727."
+   },
+   {
+    "author": "specialist",
+    "name": "Dana Whitfield",
+    "ts": "2026-12-06T11:00:00+00:00",
+    "body": "Address updated before the order was packed."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5079",
+  "customer_id": "C-1089",
+  "order_id": "FH-481386",
+  "subject": "Warranty claim on zip",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "warranty"
+  ],
+  "assignee": "Priya Raman",
+  "created_at": "2025-02-05T15:53:41+00:00",
+  "updated_at": "2025-02-06T09:53:41+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2025-02-05T15:53:41+00:00",
+    "body": "Warranty claim on zip Order FH-481386."
+   },
+   {
+    "author": "specialist",
+    "name": "Priya Raman",
+    "ts": "2025-02-06T09:53:41+00:00",
+    "body": "Zip failure covered under warranty; jacket repaired."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5080",
+  "customer_id": "C-1071",
+  "order_id": "FH-486881",
+  "subject": "Return label request",
+  "channel": "email",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "returns"
+  ],
+  "assignee": "Priya Raman",
+  "created_at": "2026-09-05T21:38:07+00:00",
+  "updated_at": "2026-09-07T22:38:07+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-09-05T21:38:07+00:00",
+    "body": "Return label request Order FH-486881."
+   },
+   {
+    "author": "specialist",
+    "name": "Priya Raman",
+    "ts": "2026-09-07T22:38:07+00:00",
+    "body": "Sent a prepaid return label; refund released after inspection."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5081",
+  "customer_id": "C-1046",
+  "order_id": "FH-489103",
+  "subject": "Warranty claim on zip",
+  "channel": "email",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "warranty"
+  ],
+  "assignee": "Luis Ortega",
+  "created_at": "2026-12-12T14:34:06+00:00",
+  "updated_at": "2026-12-13T05:34:06+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-12-12T14:34:06+00:00",
+    "body": "Warranty claim on zip Order FH-489103."
+   },
+   {
+    "author": "specialist",
+    "name": "Luis Ortega",
+    "ts": "2026-12-13T05:34:06+00:00",
+    "body": "Zip failure covered under warranty; jacket repaired."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5082",
+  "customer_id": "C-1080",
+  "order_id": "FH-484855",
+  "subject": "Change shipping address",
+  "channel": "email",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "orders"
+  ],
+  "assignee": "Priya Raman",
+  "created_at": "2026-02-12T16:45:49+00:00",
+  "updated_at": "2026-02-13T06:45:49+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-02-12T16:45:49+00:00",
+    "body": "Change shipping address Order FH-484855."
+   },
+   {
+    "author": "specialist",
+    "name": "Priya Raman",
+    "ts": "2026-02-13T06:45:49+00:00",
+    "body": "Address updated before the order was packed."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5083",
+  "customer_id": "C-1058",
+  "order_id": "FH-484410",
+  "subject": "Item arrived damaged",
+  "channel": "email",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "damage"
+  ],
+  "assignee": "Morgan Ellis",
+  "created_at": "2026-01-18T17:29:49+00:00",
+  "updated_at": "2026-01-20T00:29:49+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-01-18T17:29:49+00:00",
+    "body": "Item arrived damaged Order FH-484410."
+   },
+   {
+    "author": "specialist",
+    "name": "Morgan Ellis",
+    "ts": "2026-01-20T00:29:49+00:00",
+    "body": "Photos reviewed; replacement sent at no charge."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5084",
+  "customer_id": "C-1062",
+  "order_id": "FH-487783",
+  "subject": "Promo code did not apply",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "payments"
+  ],
+  "assignee": "Luis Ortega",
+  "created_at": "2026-11-28T07:00:00+00:00",
+  "updated_at": "2026-11-28T13:00:00+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-11-28T07:00:00+00:00",
+    "body": "Promo code did not apply Order FH-487783."
+   },
+   {
+    "author": "specialist",
+    "name": "Luis Ortega",
+    "ts": "2026-11-28T13:00:00+00:00",
+    "body": "Code had expired; explained policy."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5085",
+  "customer_id": "C-1133",
+  "order_id": "FH-483756",
+  "subject": "Wrong size, need exchange",
+  "channel": "email",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "returns"
+  ],
+  "assignee": "Morgan Ellis",
+  "created_at": "2025-11-04T14:09:47+00:00",
+  "updated_at": "2025-11-05T13:09:47+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2025-11-04T14:09:47+00:00",
+    "body": "Wrong size, need exchange Order FH-483756."
+   },
+   {
+    "author": "specialist",
+    "name": "Morgan Ellis",
+    "ts": "2025-11-05T13:09:47+00:00",
+    "body": "Processed the free size exchange."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5086",
+  "customer_id": "C-1058",
+  "order_id": "FH-483163",
+  "subject": "Change shipping address",
+  "channel": "email",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "orders"
+  ],
+  "assignee": "Luis Ortega",
+  "created_at": "2025-07-29T17:42:08+00:00",
+  "updated_at": "2025-07-30T02:42:08+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2025-07-29T17:42:08+00:00",
+    "body": "Change shipping address Order FH-483163."
+   },
+   {
+    "author": "specialist",
+    "name": "Luis Ortega",
+    "ts": "2025-07-30T02:42:08+00:00",
+    "body": "Address updated before the order was packed."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5087",
+  "customer_id": "C-1133",
+  "order_id": "FH-484372",
+  "subject": "Item arrived damaged",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "damage"
+  ],
+  "assignee": "Morgan Ellis",
+  "created_at": "2026-01-01T03:34:16+00:00",
+  "updated_at": "2026-01-02T14:34:16+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-01-01T03:34:16+00:00",
+    "body": "Item arrived damaged Order FH-484372."
+   },
+   {
+    "author": "specialist",
+    "name": "Morgan Ellis",
+    "ts": "2026-01-02T14:34:16+00:00",
+    "body": "Photos reviewed; replacement sent at no charge."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5088",
+  "customer_id": "C-1068",
+  "order_id": "FH-483085",
+  "subject": "Return label request",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "returns"
+  ],
+  "assignee": "Luis Ortega",
+  "created_at": "2025-07-24T18:28:37+00:00",
+  "updated_at": "2025-07-26T12:28:37+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2025-07-24T18:28:37+00:00",
+    "body": "Return label request Order FH-483085."
+   },
+   {
+    "author": "specialist",
+    "name": "Luis Ortega",
+    "ts": "2025-07-26T12:28:37+00:00",
+    "body": "Sent a prepaid return label; refund released after inspection."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5089",
+  "customer_id": "C-1033",
+  "order_id": "FH-488507",
+  "subject": "Promo code did not apply",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "payments"
+  ],
+  "assignee": "Morgan Ellis",
+  "created_at": "2026-12-01T08:00:00+00:00",
+  "updated_at": "2026-12-02T02:00:00+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-12-01T08:00:00+00:00",
+    "body": "Promo code did not apply Order FH-488507."
+   },
+   {
+    "author": "specialist",
+    "name": "Morgan Ellis",
+    "ts": "2026-12-02T02:00:00+00:00",
+    "body": "Code had expired; explained policy."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5090",
+  "customer_id": "C-1138",
+  "order_id": "FH-482981",
+  "subject": "Return label request",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "returns"
+  ],
+  "assignee": "Luis Ortega",
+  "created_at": "2025-07-16T23:13:20+00:00",
+  "updated_at": "2025-07-17T21:13:20+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2025-07-16T23:13:20+00:00",
+    "body": "Return label request Order FH-482981."
+   },
+   {
+    "author": "specialist",
+    "name": "Luis Ortega",
+    "ts": "2025-07-17T21:13:20+00:00",
+    "body": "Sent a prepaid return label; refund released after inspection."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5091",
+  "customer_id": "C-1140",
+  "order_id": "FH-482810",
+  "subject": "Wrong size, need exchange",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "returns"
+  ],
+  "assignee": "Morgan Ellis",
+  "created_at": "2025-07-16T07:12:05+00:00",
+  "updated_at": "2025-07-17T20:12:05+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2025-07-16T07:12:05+00:00",
+    "body": "Wrong size, need exchange Order FH-482810."
+   },
+   {
+    "author": "specialist",
+    "name": "Morgan Ellis",
+    "ts": "2025-07-17T20:12:05+00:00",
+    "body": "Processed the free size exchange."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5092",
+  "customer_id": "C-1030",
+  "order_id": "FH-485654",
+  "subject": "Return label request",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "returns"
+  ],
+  "assignee": "Dana Whitfield",
+  "created_at": "2026-05-14T02:20:09+00:00",
+  "updated_at": "2026-05-14T22:20:09+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-05-14T02:20:09+00:00",
+    "body": "Return label request Order FH-485654."
+   },
+   {
+    "author": "specialist",
+    "name": "Dana Whitfield",
+    "ts": "2026-05-14T22:20:09+00:00",
+    "body": "Sent a prepaid return label; refund released after inspection."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5093",
+  "customer_id": "C-1097",
+  "order_id": "FH-488155",
+  "subject": "Wrong size, need exchange",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "returns"
+  ],
+  "assignee": "Dana Whitfield",
+  "created_at": "2026-11-29T23:08:18+00:00",
+  "updated_at": "2026-12-01T21:08:18+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-11-29T23:08:18+00:00",
+    "body": "Wrong size, need exchange Order FH-488155."
+   },
+   {
+    "author": "specialist",
+    "name": "Dana Whitfield",
+    "ts": "2026-12-01T21:08:18+00:00",
+    "body": "Processed the free size exchange."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5094",
+  "customer_id": "C-1012",
+  "order_id": "FH-484878",
+  "subject": "Return label request",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "returns"
+  ],
+  "assignee": "Dana Whitfield",
+  "created_at": "2026-02-09T19:22:07+00:00",
+  "updated_at": "2026-02-11T17:22:07+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-02-09T19:22:07+00:00",
+    "body": "Return label request Order FH-484878."
+   },
+   {
+    "author": "specialist",
+    "name": "Dana Whitfield",
+    "ts": "2026-02-11T17:22:07+00:00",
+    "body": "Sent a prepaid return label; refund released after inspection."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5095",
+  "customer_id": "C-1048",
+  "order_id": "FH-484127",
+  "subject": "Change shipping address",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "orders"
+  ],
+  "assignee": "Luis Ortega",
+  "created_at": "2025-11-30T23:25:44+00:00",
+  "updated_at": "2025-12-01T13:25:44+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2025-11-30T23:25:44+00:00",
+    "body": "Change shipping address Order FH-484127."
+   },
+   {
+    "author": "specialist",
+    "name": "Luis Ortega",
+    "ts": "2025-12-01T13:25:44+00:00",
+    "body": "Address updated before the order was packed."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5096",
+  "customer_id": "C-1052",
+  "order_id": "FH-489122",
+  "subject": "Promo code did not apply",
+  "channel": "email",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "payments"
+  ],
+  "assignee": "Morgan Ellis",
+  "created_at": "2026-12-06T14:44:24+00:00",
+  "updated_at": "2026-12-07T18:44:24+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-12-06T14:44:24+00:00",
+    "body": "Promo code did not apply Order FH-489122."
+   },
+   {
+    "author": "specialist",
+    "name": "Morgan Ellis",
+    "ts": "2026-12-07T18:44:24+00:00",
+    "body": "Code had expired; explained policy."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5097",
+  "customer_id": "C-1080",
+  "order_id": "FH-487109",
+  "subject": "Warranty claim on zip",
+  "channel": "email",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "warranty"
+  ],
+  "assignee": "Luis Ortega",
+  "created_at": "2026-10-06T02:12:06+00:00",
+  "updated_at": "2026-10-07T04:12:06+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-10-06T02:12:06+00:00",
+    "body": "Warranty claim on zip Order FH-487109."
+   },
+   {
+    "author": "specialist",
+    "name": "Luis Ortega",
+    "ts": "2026-10-07T04:12:06+00:00",
+    "body": "Zip failure covered under warranty; jacket repaired."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5098",
+  "customer_id": "C-1145",
+  "order_id": "FH-481931",
+  "subject": "Return label request",
+  "channel": "email",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "returns"
+  ],
+  "assignee": "Dana Whitfield",
+  "created_at": "2025-03-27T11:53:57+00:00",
+  "updated_at": "2025-03-28T11:53:57+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2025-03-27T11:53:57+00:00",
+    "body": "Return label request Order FH-481931."
+   },
+   {
+    "author": "specialist",
+    "name": "Dana Whitfield",
+    "ts": "2025-03-28T11:53:57+00:00",
+    "body": "Sent a prepaid return label; refund released after inspection."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5099",
+  "customer_id": "C-1009",
+  "order_id": "FH-483902",
+  "subject": "Missing loyalty points",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "loyalty"
+  ],
+  "assignee": "Morgan Ellis",
+  "created_at": "2025-11-17T03:26:53+00:00",
+  "updated_at": "2025-11-18T06:26:53+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2025-11-17T03:26:53+00:00",
+    "body": "Missing loyalty points Order FH-483902."
+   },
+   {
+    "author": "specialist",
+    "name": "Morgan Ellis",
+    "ts": "2025-11-18T06:26:53+00:00",
+    "body": "Points posted after shipment; customer confirmed the balance."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5100",
+  "customer_id": "C-1126",
+  "order_id": "FH-486432",
+  "subject": "Change shipping address",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "orders"
+  ],
+  "assignee": "Priya Raman",
+  "created_at": "2026-08-02T18:49:56+00:00",
+  "updated_at": "2026-08-03T22:49:56+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-08-02T18:49:56+00:00",
+    "body": "Change shipping address Order FH-486432."
+   },
+   {
+    "author": "specialist",
+    "name": "Priya Raman",
+    "ts": "2026-08-03T22:49:56+00:00",
+    "body": "Address updated before the order was packed."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5101",
+  "customer_id": "C-1043",
+  "order_id": "FH-488475",
+  "subject": "Missing loyalty points",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "loyalty"
+  ],
+  "assignee": "Morgan Ellis",
+  "created_at": "2026-11-21T15:00:00+00:00",
+  "updated_at": "2026-11-21T21:00:00+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-11-21T15:00:00+00:00",
+    "body": "Missing loyalty points Order FH-488475."
+   },
+   {
+    "author": "specialist",
+    "name": "Morgan Ellis",
+    "ts": "2026-11-21T21:00:00+00:00",
+    "body": "Points posted after shipment; customer confirmed the balance."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5102",
+  "customer_id": "C-1115",
+  "order_id": "FH-485120",
+  "subject": "Item arrived damaged",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "damage"
+  ],
+  "assignee": "Luis Ortega",
+  "created_at": "2026-03-23T19:04:55+00:00",
+  "updated_at": "2026-03-25T00:04:55+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-03-23T19:04:55+00:00",
+    "body": "Item arrived damaged Order FH-485120."
+   },
+   {
+    "author": "specialist",
+    "name": "Luis Ortega",
+    "ts": "2026-03-25T00:04:55+00:00",
+    "body": "Photos reviewed; replacement sent at no charge."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5103",
+  "customer_id": "C-1024",
+  "order_id": "FH-482725",
+  "subject": "Promo code did not apply",
+  "channel": "email",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "payments"
+  ],
+  "assignee": "Priya Raman",
+  "created_at": "2025-07-07T02:16:41+00:00",
+  "updated_at": "2025-07-07T21:16:41+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2025-07-07T02:16:41+00:00",
+    "body": "Promo code did not apply Order FH-482725."
+   },
+   {
+    "author": "specialist",
+    "name": "Priya Raman",
+    "ts": "2025-07-07T21:16:41+00:00",
+    "body": "Code had expired; explained policy."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5104",
+  "customer_id": "C-1063",
+  "order_id": "FH-486000",
+  "subject": "Warranty claim on zip",
+  "channel": "email",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "warranty"
+  ],
+  "assignee": "Priya Raman",
+  "created_at": "2026-06-23T01:16:40+00:00",
+  "updated_at": "2026-06-24T12:16:40+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-06-23T01:16:40+00:00",
+    "body": "Warranty claim on zip Order FH-486000."
+   },
+   {
+    "author": "specialist",
+    "name": "Priya Raman",
+    "ts": "2026-06-24T12:16:40+00:00",
+    "body": "Zip failure covered under warranty; jacket repaired."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5105",
+  "customer_id": "C-1067",
+  "order_id": "FH-481265",
+  "subject": "Package marked delivered, not received",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "shipping"
+  ],
+  "assignee": "Dana Whitfield",
+  "created_at": "2025-01-25T12:42:05+00:00",
+  "updated_at": "2025-01-26T10:42:05+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2025-01-25T12:42:05+00:00",
+    "body": "Package marked delivered, not received Order FH-481265."
+   },
+   {
+    "author": "specialist",
+    "name": "Dana Whitfield",
+    "ts": "2025-01-26T10:42:05+00:00",
+    "body": "Carrier claim opened; replacement sent."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5106",
+  "customer_id": "C-1160",
+  "order_id": "FH-486786",
+  "subject": "Wrong size, need exchange",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "returns"
+  ],
+  "assignee": "Morgan Ellis",
+  "created_at": "2026-08-29T17:58:25+00:00",
+  "updated_at": "2026-08-30T08:58:25+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-08-29T17:58:25+00:00",
+    "body": "Wrong size, need exchange Order FH-486786."
+   },
+   {
+    "author": "specialist",
+    "name": "Morgan Ellis",
+    "ts": "2026-08-30T08:58:25+00:00",
+    "body": "Processed the free size exchange."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5107",
+  "customer_id": "C-1038",
+  "order_id": "FH-485760",
+  "subject": "Warranty claim on zip",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "warranty"
+  ],
+  "assignee": "Morgan Ellis",
+  "created_at": "2026-05-21T01:26:43+00:00",
+  "updated_at": "2026-05-21T21:26:43+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-05-21T01:26:43+00:00",
+    "body": "Warranty claim on zip Order FH-485760."
+   },
+   {
+    "author": "specialist",
+    "name": "Morgan Ellis",
+    "ts": "2026-05-21T21:26:43+00:00",
+    "body": "Zip failure covered under warranty; jacket repaired."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5108",
+  "customer_id": "C-1057",
+  "order_id": "FH-488081",
+  "subject": "Change shipping address",
+  "channel": "email",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "orders"
+  ],
+  "assignee": "Luis Ortega",
+  "created_at": "2026-12-07T11:00:00+00:00",
+  "updated_at": "2026-12-09T07:00:00+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-12-07T11:00:00+00:00",
+    "body": "Change shipping address Order FH-488081."
+   },
+   {
+    "author": "specialist",
+    "name": "Luis Ortega",
+    "ts": "2026-12-09T07:00:00+00:00",
+    "body": "Address updated before the order was packed."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5109",
+  "customer_id": "C-1151",
+  "order_id": "FH-481468",
+  "subject": "Where is my order?",
+  "channel": "chat",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "shipping"
+  ],
+  "assignee": "Luis Ortega",
+  "created_at": "2025-02-11T02:28:49+00:00",
+  "updated_at": "2025-02-11T18:28:49+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2025-02-11T02:28:49+00:00",
+    "body": "Where is my order? Order FH-481468."
+   },
+   {
+    "author": "specialist",
+    "name": "Luis Ortega",
+    "ts": "2025-02-11T18:28:49+00:00",
+    "body": "Asked for a tracking update; parcel was in transit and arrived two days later."
+   }
+  ],
+  "internal_notes": []
+ },
+ {
+  "id": "T-5110",
+  "customer_id": "C-1048",
+  "order_id": "FH-489141",
+  "subject": "Item arrived damaged",
+  "channel": "email",
+  "status": "solved",
+  "priority": "normal",
+  "tags": [
+   "damage"
+  ],
+  "assignee": "Luis Ortega",
+  "created_at": "2026-12-10T23:56:16+00:00",
+  "updated_at": "2026-12-12T15:56:16+00:00",
+  "messages": [
+   {
+    "author": "customer",
+    "ts": "2026-12-10T23:56:16+00:00",
+    "body": "Item arrived damaged Order FH-489141."
+   },
+   {
+    "author": "specialist",
+    "name": "Luis Ortega",
+    "ts": "2026-12-12T15:56:16+00:00",
+    "body": "Photos reviewed; replacement sent at no charge."
+   }
+  ],
+  "internal_notes": []
+ }
+]
