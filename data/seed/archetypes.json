@@ -1,0 +1,256 @@
+{
+ "orders": {
+  "backordered": [
+   "FH-489373",
+   "FH-489488",
+   "FH-488438"
+  ],
+  "backordered_slipped_30d": [
+   "FH-487699"
+  ],
+  "cancelled": [
+   "FH-487856",
+   "FH-489103",
+   "FH-489122",
+   "FH-488155"
+  ],
+  "clearance_still_returnable": [
+   "FH-488081"
+  ],
+  "conditional_return": [
+   "FH-488886",
+   "FH-488382"
+  ],
+  "delivered_16d": [
+   "FH-487820",
+   "FH-487853",
+   "FH-487806"
+  ],
+  "delivered_3d": [
+   "FH-488689",
+   "FH-489078",
+   "FH-489141",
+   "FH-488910"
+  ],
+  "delivered_late": [
+   "FH-489169",
+   "FH-488970",
+   "FH-488902"
+  ],
+  "delivered_on_time_expedited": [
+   "FH-489352"
+  ],
+  "delivered_under_48h": [
+   "FH-489134",
+   "FH-489041",
+   "FH-489204",
+   "FH-489271"
+  ],
+  "final_sale_clearance": [
+   "FH-488061",
+   "FH-488379"
+  ],
+  "final_sale_consumable": [
+   "FH-488074"
+  ],
+  "final_sale_gift_card": [
+   "FH-488727"
+  ],
+  "final_sale_personalised": [
+   "FH-488347"
+  ],
+  "holiday_extension": [
+   "FH-487722",
+   "FH-487763",
+   "FH-487702"
+  ],
+  "out_for_delivery": [
+   "FH-489496",
+   "FH-489474",
+   "FH-489709"
+  ],
+  "oversized_delivered": [
+   "FH-488283",
+   "FH-488003",
+   "FH-488317"
+  ],
+  "packed": [
+   "FH-489801",
+   "FH-489797",
+   "FH-489758",
+   "FH-489744",
+   "FH-489723"
+  ],
+  "paid_with_gift_card": [
+   "FH-488410",
+   "FH-488748"
+  ],
+  "paid_with_pay_in_4": [
+   "FH-488257",
+   "FH-488037"
+  ],
+  "payment_dispute": [
+   "FH-487914",
+   "FH-487864"
+  ],
+  "placed": [
+   "FH-490326",
+   "FH-490053",
+   "FH-490162",
+   "FH-490212",
+   "FH-490176",
+   "FH-490278",
+   "FH-490095",
+   "FH-490273"
+  ],
+  "placed_international": [
+   "FH-490246",
+   "FH-490071",
+   "FH-490127"
+  ],
+  "placed_overnight": [
+   "FH-490329",
+   "FH-490319"
+  ],
+  "price_dropped_after_order": [
+   "FH-489401",
+   "FH-489436"
+  ],
+  "processing": [
+   "FH-489866",
+   "FH-489957",
+   "FH-489916",
+   "FH-489889",
+   "FH-489946",
+   "FH-489828",
+   "FH-489981",
+   "FH-490014"
+  ],
+  "recall_affected": [
+   "FH-484967",
+   "FH-485546",
+   "FH-485847",
+   "FH-486583"
+  ],
+  "recall_not_affected": [
+   "FH-487783",
+   "FH-487279"
+  ],
+  "remote_address": [
+   "FH-490282",
+   "FH-488598"
+  ],
+  "return_over_300": [
+   "FH-488533",
+   "FH-488569",
+   "FH-487977",
+   "FH-488238",
+   "FH-487891"
+  ],
+  "return_window_closed_basecamp": [
+   "FH-487634",
+   "FH-487485",
+   "FH-487645",
+   "FH-487557",
+   "FH-487539"
+  ],
+  "return_window_closed_summit": [
+   "FH-487266",
+   "FH-487213"
+  ],
+  "return_window_closed_trail": [
+   "FH-487296",
+   "FH-487404",
+   "FH-487445"
+  ],
+  "return_window_open_summit": [
+   "FH-487286",
+   "FH-487324",
+   "FH-487375"
+  ],
+  "return_window_open_trail": [
+   "FH-487594",
+   "FH-487525",
+   "FH-487677",
+   "FH-487500"
+  ],
+  "returnable": [
+   "FH-488102",
+   "FH-488616",
+   "FH-488219",
+   "FH-487946",
+   "FH-488253",
+   "FH-488193",
+   "FH-488475",
+   "FH-488507",
+   "FH-488657"
+  ],
+  "returned": [
+   "FH-487481",
+   "FH-487062",
+   "FH-487174",
+   "FH-487358"
+  ],
+  "rma_expired": [
+   "FH-487747"
+  ],
+  "shipped_on_track": [
+   "FH-489573",
+   "FH-489531",
+   "FH-489609",
+   "FH-489549",
+   "FH-489679",
+   "FH-489442",
+   "FH-489634",
+   "FH-489642"
+  ],
+  "split_shipment": [
+   "FH-489327",
+   "FH-489336",
+   "FH-489349"
+  ],
+  "tracking_stale_3bd": [
+   "FH-489292",
+   "FH-489230",
+   "FH-489307",
+   "FH-489415"
+  ],
+  "tracking_stale_6bd": [
+   "FH-488765",
+   "FH-488929",
+   "FH-489131",
+   "FH-488861",
+   "FH-488834"
+  ],
+  "tracking_stale_intl_11bd": [
+   "FH-488121",
+   "FH-488045"
+  ],
+  "tracking_stale_intl_7bd": [
+   "FH-488799",
+   "FH-489010"
+  ]
+ },
+ "customers": {
+  "points_expired": [
+   "C-1024",
+   "C-1027",
+   "C-1028",
+   "C-1029",
+   "C-1031",
+   "C-1036"
+  ],
+  "birthday_this_month": [
+   "C-1003",
+   "C-1014",
+   "C-1034",
+   "C-1059",
+   "C-1066",
+   "C-1118",
+   "C-1138",
+   "C-1155",
+   "C-1157"
+  ]
+ },
+ "generated_for": "2026-12-14T15:00:00+00:00"
+}
