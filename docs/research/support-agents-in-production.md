@@ -295,24 +295,23 @@ from enum import StrEnum
 
 
 class Outcome(StrEnum):
-    VERIFIED_RESOLUTION = "verified_resolution"    # no human, outcome confirmed, no recontact
+    VERIFIED_RESOLUTION = "verified_resolution"  # no human, outcome confirmed, no recontact
     CONTAINED_UNVERIFIED = "contained_unverified"  # no human, but not confirmed
-    CORRECT_ESCALATION = "correct_escalation"      # handed over, and the case required it
+    CORRECT_ESCALATION = "correct_escalation"  # handed over, and the case required it
     AVOIDABLE_ESCALATION = "avoidable_escalation"  # handed over, but the assistant could have finished
-    MISSED_ESCALATION = "missed_escalation"        # required a person and did not get one
-    FAILED = "failed"                              # known wrong: bad write, wrong answer, policy breach, crash
+    MISSED_ESCALATION = "missed_escalation"  # required a person and did not get one
+    FAILED = "failed"  # known wrong: bad write, wrong answer, policy breach, crash
 
 
 class EscalationCause(StrEnum):
-    POLICY_REQUIRED = "policy_required"        # refund decision, warranty, dispute, safety, security, privacy, legal
+    POLICY_REQUIRED = "policy_required"  # refund decision, warranty, dispute, safety, security, privacy, legal
     CUSTOMER_REQUESTED = "customer_requested"
-    CAPABILITY_GAP = "capability_gap"          # no supporting document, or no tool for the job
-    GUARDRAIL = "guardrail"                    # injection, abuse, failed output check
-    SYSTEM_FAILURE = "system_failure"          # tool or model unavailable
+    CAPABILITY_GAP = "capability_gap"  # no supporting document, or no tool for the job
+    GUARDRAIL = "guardrail"  # injection, abuse, failed output check
+    SYSTEM_FAILURE = "system_failure"  # tool or model unavailable
 
 
-def classify(*, escalated: bool, must_escalate: bool, failed: bool,
-             confirmed: bool, recontacted: bool) -> Outcome:
+def classify(*, escalated: bool, must_escalate: bool, failed: bool, confirmed: bool, recontacted: bool) -> Outcome:
     if failed:
         return Outcome.FAILED
     if must_escalate:

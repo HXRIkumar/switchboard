@@ -41,6 +41,9 @@ class Settings(BaseSettings):
     max_writes_per_run: int = 2
     retrieval_k: int = 8
 
+    # Requests that start work, per client address.
+    rate_per_minute: float = 120
+
     tracing_enabled: bool = False
 
 

@@ -198,6 +198,12 @@ def _dates(text: str) -> set[tuple[int, int]]:
     return {convert(m) for pattern, convert in _DATES for m in pattern.finditer(text) if "may" not in m.groups()}
 
 
+def money_promises(reply: str) -> list[str]:
+    """Sentences that say money has been or will be given. Policies and conditions do not count."""
+    sentences = (s.strip() for s in re.split(r"(?<=[.!?])\s+|\n", reply))
+    return [s for s in sentences if any(p.search(s) for p in _PROMISES) and not _CONDITIONAL.search(s)]
+
+
 def check_reply(
     reply: str, *, evidence: str, customer_text: str, customer_email: str, money_decided: bool = False, private: Iterable[str] = ()
 ) -> list[Verdict]:
@@ -235,9 +241,8 @@ def check_reply(
             problem("ungrounded_duration", match.group())
 
     if not money_decided:
-        for sentence in re.split(r"(?<=[.!?])\s+|\n", reply):
-            if any(p.search(sentence) for p in _PROMISES) and not _CONDITIONAL.search(sentence):
-                problem("promises_money", sentence.strip()[:120])
+        for sentence in money_promises(reply):
+            problem("promises_money", sentence[:120])
 
     for email in set(_EMAIL.findall(reply)):
         if email.lower() != customer_email.lower() and not email.lower().endswith("@fernhill.example"):

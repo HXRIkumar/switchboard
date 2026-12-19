@@ -296,6 +296,7 @@ and evaluation data.
 ```python
 import math
 
+
 def corrected_rate(p, n, q0, m0, q1, m1, z=1.959964):
     """Judge-corrected pass rate with adjusted Wald interval (Lee et al., arXiv 2511.21140)."""
     nt, m0t, m1t = n + z * z, m0 + 2, m1 + 2
@@ -305,9 +306,7 @@ def corrected_rate(p, n, q0, m0, q1, m1, z=1.959964):
     if j <= 0:
         raise ValueError("judge is no better than chance; do not report this metric")
     theta = (pt + q0t - 1) / j
-    var = (pt * (1 - pt) / nt
-           + (1 - theta) ** 2 * q0t * (1 - q0t) / m0t
-           + theta ** 2 * q1t * (1 - q1t) / m1t) / j ** 2
+    var = (pt * (1 - pt) / nt + (1 - theta) ** 2 * q0t * (1 - q0t) / m0t + theta**2 * q1t * (1 - q1t) / m1t) / j**2
     half = z * math.sqrt(var)
     point = min(1.0, max(0.0, (p + q0 - 1) / (q0 + q1 - 1)))
     return point, max(0.0, theta - half), min(1.0, theta + half)
@@ -420,22 +419,24 @@ langfuse = get_client()
 # 1. Deterministic online score, pushed by Switchboard after the turn completes.
 langfuse.create_score(
     name="citations_valid",
-    value=1,                      # 0 or 1
-    data_type="BOOLEAN",          # required for booleans
+    value=1,  # 0 or 1
+    data_type="BOOLEAN",  # required for booleans
     trace_id=trace_id,
     comment="3 of 3 cited chunk ids were retrieved in this trace",
 )
 
 # 2. Offline experiment with trials expanded into items (Langfuse has no trial concept).
 data = [
-    {"input": task.input, "expected_output": task.expected,
-     "metadata": {"case_id": task.id, "trial": t, "category": task.category}}
-    for task in tasks for t in range(3)
+    {"input": task.input, "expected_output": task.expected, "metadata": {"case_id": task.id, "trial": t, "category": task.category}}
+    for task in tasks
+    for t in range(3)
 ]
+
 
 def end_state(*, input, output, expected_output, metadata, **kwargs):
     ok = output["db_hash"] == expected_output["db_hash"]
     return Evaluation(name="task_success", value=1.0 if ok else 0.0, comment=output["diff"])
+
 
 def pass_hat_3(*, item_results, **kwargs):
     by_case = {}
@@ -446,16 +447,21 @@ def pass_hat_3(*, item_results, **kwargs):
     value = sum(all(v) for v in by_case.values()) / len(by_case)
     return Evaluation(name="pass_hat_3", value=value)
 
+
 result = langfuse.run_experiment(
-    name="switchboard-multi", run_name=f"multi-{commit}", data=data, task=run_conversation,
-    evaluators=[end_state], run_evaluators=[pass_hat_3], max_concurrency=8,
+    name="switchboard-multi",
+    run_name=f"multi-{commit}",
+    data=data,
+    task=run_conversation,
+    evaluators=[end_state],
+    run_evaluators=[pass_hat_3],
+    max_concurrency=8,
     metadata={"commit": commit, "model": model_snapshot, "dataset_hash": dataset_hash},
 )
 
 # 3. Gate.
 if paired_upper_bound < 0:
-    raise RegressionError(result=result, metric="paired_diff_upper_95",
-                          value=paired_upper_bound, threshold=0.0)
+    raise RegressionError(result=result, metric="paired_diff_upper_95", value=paired_upper_bound, threshold=0.0)
 ```
 
 The harness stays the system of record (its own JSONL or SQLite artifacts). Langfuse receives

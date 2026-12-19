@@ -38,13 +38,18 @@ export function Evals() {
       <header className="sticky top-0 z-10 flex min-h-11 flex-wrap items-center gap-x-4 gap-y-1 border-b border-line bg-canvas px-5 py-1.5">
         <h1 className="font-medium">Evaluation</h1>
         <select aria-label="Evaluation run" value={run.id} onChange={(e) => pick(e.target.value)} className="h-7 rounded-md border border-line-strong bg-raised px-2">
-          {data.runs.map((r) => <option key={r.id} value={r.id}>{VARIANT[r.variant]}, {day(r.created_at)}</option>)}
+          {data.runs.map((r) => <option key={r.id} value={r.id}>{VARIANT[r.variant]}, {day(r.created_at)}, {r.n_cases} conversations</option>)}
         </select>
         <p className="label">{run.n_cases} conversations × {run.trials} · {run.agent_model} · judged by {run.judge_model ?? "nobody"} · <span className="num">{run.git_sha}</span></p>
         {run.mode !== "live" && <Tag tone="wait">{sentence(run.mode)} run: not a quality result</Tag>}
       </header>
       <div className="mx-auto max-w-5xl space-y-10 px-5 py-6">
         <Headline run={run} />
+        {run.by_split?.test && run.by_split.dev && (
+          <p className="-mt-6 text-soft">
+            Task success was {percent(run.by_split.test.value)} on the {run.by_split.test.n} conversations nothing was tuned on, and {percent(run.by_split.dev.value)} on the {run.by_split.dev.n} used during development.
+          </p>
+        )}
         <Comparison run={run} other={other} />
         <div className="grid gap-10 lg:grid-cols-2">
           <Categories run={run} />
@@ -118,7 +123,7 @@ function Categories({ run }: { run: EvalRun }) {
 function Retrieval({ result }: { result: RetrievalResult }) {
   return (
     <section>
-      <Title note={`Found in the top 1, 3 and 5, on ${result.queries} held-out questions`}>Finding the right policy</Title>
+      <Title note={`Found in the top 1, 3 and 5, on ${result.queries} labelled questions`}>Finding the right policy</Title>
       <table className="w-full"><thead><tr className="label border-b border-line text-right"><th className="py-1.5 text-left font-normal">Method</th><th className="w-12 font-normal">Top 1</th><th className="w-12 font-normal">Top 3</th><th className="w-12 font-normal">Top 5</th><th className="w-16 font-normal">Time</th></tr></thead>
         <tbody>{result.arms.map((a, n) => <tr key={a.name} className={cx("border-b border-line", n === result.arms.length - 1 ? "text-ink" : "text-soft")}><td className="py-1.5" title={a.note}>{a.name}</td>{[a.hit_1, a.hit_3, a.hit_5].map((v, i) => <td key={i} className="num text-right">{percent(v)}</td>)}<td className="num text-right">{ms(a.p50_ms)}</td></tr>)}</tbody></table>
     </section>

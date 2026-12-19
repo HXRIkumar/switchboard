@@ -242,16 +242,20 @@ Alternatives rejected:
 
 ```python
 # POST /approvals/{id}/decision   (role = specialist, taken from the token)
-row = approvals.decide(                       # one UPDATE:
-    approval_id, decision, by=specialist.id,  #   ... WHERE id = ? AND status = 'pending' AND version = ?
-    expected_version=body.expected_version)   # rowcount 0 -> 409 "already decided by X at T"
-resume(approval_id)                           # same function the reconciler calls
+row = approvals.decide(  # one UPDATE:
+    approval_id,
+    decision,
+    by=specialist.id,  #   ... WHERE id = ? AND status = 'pending' AND version = ?
+    expected_version=body.expected_version,
+)  # rowcount 0 -> 409 "already decided by X at T"
+resume(approval_id)  # same function the reconciler calls
+
 
 def resume(approval_id: str) -> None:
     cfg = {"configurable": {"thread_id": approval_id}}
     pending = approval_graph.get_state(cfg).interrupts
     if not pending:
-        return                                # already resumed
+        return  # already resumed
     ack = {"approval_id": approval_id, "decision_version": approvals.get(approval_id).version}
     approval_graph.invoke(Command(resume={pending[0].id: ack}), cfg, version="v2")
 ```
@@ -262,6 +266,7 @@ class ResumeAck(BaseModel):
     approval_id: str
     decision_version: int
 
+
 def wait(state: ApprovalState) -> dict:
     # Nothing before interrupt(): this body runs again on every resume attempt.
     ack = interrupt({"approval_id": state["approval_id"]}, response_schema=ResumeAck)
@@ -269,13 +274,14 @@ def wait(state: ApprovalState) -> dict:
         raise ValueError("resume delivered to the wrong approval thread")
     return {"decision_version": ack.decision_version}
 
+
 def load(state: ApprovalState) -> Command[Literal["revalidate", "notify", "fallback"]]:
-    row = approvals.get(state["approval_id"])          # the row decides, not the resume payload
+    row = approvals.get(state["approval_id"])  # the row decides, not the resume payload
     if row.status in ("approved", "edited"):
         return Command(goto="revalidate", update={"final_args": row.final_args, "final_reply": row.final_reply})
     if row.status == "rejected":
         return Command(goto="notify", update={"final_reply": row.final_reply})
-    return Command(goto="fallback")                     # expired, cancelled
+    return Command(goto="fallback")  # expired, cancelled
 ```
 
 Why the row and not the payload: test 3 (a second decision "succeeds" and does nothing), test 7
@@ -389,22 +395,24 @@ CREATE INDEX approvals_queue ON approval_requests (status, priority, sla_due_at)
 
 ```python
 class ProposedAction(BaseModel):
-    tool: Literal["issue_refund"]            # grows with the tier-2 tool list
-    args: dict                               # {"order_id": "...", "amount": 84.05, "reason": "..."}
-    computation: list[str]                   # ["item 92.00", "return label fee -7.95", "= 84.05"]
+    tool: Literal["issue_refund"]  # grows with the tier-2 tool list
+    args: dict  # {"order_id": "...", "amount": 84.05, "reason": "..."}
+    computation: list[str]  # ["item 92.00", "return label fee -7.95", "= 84.05"]
+
 
 class Evidence(BaseModel):
     type: Literal["policy", "tool_result", "customer_statement"]
-    ref: str                                 # chunk id, or tool call id, or message id
-    title: str                               # "Refunds > What is deducted"
-    excerpt: str                             # quoted text or a digest of the tool result
-    verified: bool                           # False for customer statements
+    ref: str  # chunk id, or tool call id, or message id
+    title: str  # "Refunds > What is deducted"
+    excerpt: str  # quoted text or a digest of the tool result
+    verified: bool  # False for customer statements
+
 
 class DecisionIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
     type: Literal["approve", "edit", "reject"]
-    final_args: dict | None = None           # required for edit; validated against editable_fields
-    final_reply: str                         # always present: helpdesk.record_decision needs a reply
+    final_args: dict | None = None  # required for edit; validated against editable_fields
+    final_reply: str  # always present: helpdesk.record_decision needs a reply
     reason_code: RejectReason | None = None  # required for edit and reject
     note: str | None = None
     expected_version: int
