@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import pytest
 
+from switchboard.evals.judge_check import agreement
 from switchboard.evals.metrics import bootstrap_ci, hit_at, paired_difference, pass_hat_k, precision_recall, reciprocal_rank, wilson
 
 
@@ -45,3 +46,11 @@ def test_wilson_matches_published_values():
 def test_precision_and_recall_are_undefined_without_cases():
     assert precision_recall([True, True, False, False], [True, False, True, False]) == (0.5, 0.5)
     assert precision_recall([False], [False]) == (None, None)
+
+
+def test_agreement_is_corrected_for_chance():
+    assert agreement([True, True, False, False], [True, True, False, False])["kappa"] == 1.0
+    assert agreement([True, False, True, False], [True, True, False, False])["kappa"] == 0.0
+    # Always answering yes agrees 90% of the time here and shows no judgement at all.
+    result = agreement([True] * 10, [True] * 9 + [False])
+    assert (result["agreement"], result["kappa"]) == (0.9, pytest.approx(0.0))
