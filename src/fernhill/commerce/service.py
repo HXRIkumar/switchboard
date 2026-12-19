@@ -26,6 +26,7 @@ FREIGHT_RETURN_FEE = 35.00
 RMA_VALID_DAYS = 14
 TIER_THRESHOLDS = [("basecamp", 0.0), ("trail", 300.0), ("summit", 1000.0)]
 NON_CONTIGUOUS = {"AK", "HI", "PR", "GU", "VI", "AS", "MP"}
+MAX_VERIFICATION_ATTEMPTS = 5
 ADDRESS_FIELDS = ("line1", "line2", "city", "state", "postal_code", "country")
 
 
@@ -35,6 +36,10 @@ def _dt(value: str) -> datetime:
 
 def _iso(value: datetime) -> str:
     return value.isoformat(timespec="seconds")
+
+
+def _postal(value: str) -> str:
+    return value.replace(" ", "").upper()
 
 
 def _is_po_box(address: dict) -> bool:
@@ -53,6 +58,7 @@ class CommerceService:
                 id TEXT PRIMARY KEY, customer_id TEXT NOT NULL, email TEXT NOT NULL, placed_at TEXT NOT NULL, doc TEXT NOT NULL);
             CREATE INDEX IF NOT EXISTS orders_by_email ON orders (email, placed_at);
             CREATE TABLE IF NOT EXISTS counters (name TEXT PRIMARY KEY, value INTEGER NOT NULL);
+            CREATE TABLE IF NOT EXISTS verification_failures (subject TEXT PRIMARY KEY, failures INTEGER NOT NULL);
             """
         )
         if seed and self.db.one("SELECT 1 FROM orders LIMIT 1") is None:
@@ -74,7 +80,7 @@ class CommerceService:
         row = self.db.one("SELECT doc FROM orders WHERE id = ?", order_id.strip().upper())
         if row is None:
             raise NotFound(
-                "ORDER_NOT_FOUND", f"No order with id {order_id}.", next_step="Ask the customer to check the order number; it looks like FH-123456."
+                "ORDER_NOT_FOUND", "No order has this number.", next_step="Ask the customer to check the order number; it looks like FH-123456."
             )
         return json.loads(row["doc"])
 
@@ -93,7 +99,7 @@ class CommerceService:
     def _product(self, sku: str) -> dict:
         row = self.db.one("SELECT doc FROM products WHERE sku = ?", sku.strip().upper())
         if row is None:
-            raise NotFound("PRODUCT_NOT_FOUND", f"No product with SKU {sku}.")
+            raise NotFound("PRODUCT_NOT_FOUND", "No product has this SKU.")
         return json.loads(row["doc"])
 
     def _next(self, counter: str) -> int:
@@ -102,23 +108,56 @@ class CommerceService:
 
     # ---- who is asking ---------------------------------------------------------------
 
-    def authorise(self, order: dict, requester_email: str | None, billing_postal_code: str | None = None) -> str:
-        """Decide how much of an order the requester may see.
+    def _owned_order(self, order_id: str, requester_email: str | None, postal_code: str | None = None, *, recipient_may_see: bool = False) -> dict:
+        """Load an order for someone allowed to see it, or refuse.
 
-        Returns "owner" when the request comes from the order's email address, or from someone
-        who supplied the billing postal code along with the order number. Anyone else is
-        refused; the refusal reads the same as "no such order" so it cannot be used to
-        discover whose order numbers are real.
+        Allowed: the order's own email address, or the order number together with the billing
+        postal code. With `recipient_may_see`, the shipping postal code works too (a gift
+        recipient may follow the delivery).
+
+        "No such order" and "not your order" give the same refusal, so nobody can use it to
+        find out which order numbers are real. Wrong postal codes are counted per order and per
+        requester; at the limit the postal-code route closes, because a ZIP code is guessable.
+        The order's own email address is never locked out by someone else's guesses.
         """
-        if requester_email and requester_email.strip().lower() == order["email"].lower():
-            return "owner"
-        if billing_postal_code and billing_postal_code.replace(" ", "").upper() == order["billing_postal_code"].replace(" ", "").upper():
-            return "owner"
+        order_id = order_id.strip().upper()
+        email = (requester_email or "").strip().lower()
+        row = self.db.one("SELECT doc FROM orders WHERE id = ?", order_id)
+        order = json.loads(row["doc"]) if row else None
+        if order and email and email == order["email"].lower():
+            return order
+        if postal_code:
+            subjects = [f"order:{order_id}"] + ([f"requester:{email}"] if email else [])
+            if any(self._failed_verifications(subject) >= MAX_VERIFICATION_ATTEMPTS for subject in subjects):
+                raise Forbidden(
+                    "VERIFICATION_LOCKED",
+                    "Too many wrong postal codes; this order can no longer be verified this way.",
+                    requires_specialist=True,
+                    next_step="Hand the case to a specialist, or ask the customer to write from the email address used for the order.",
+                )
+            accepted = [order["billing_postal_code"], *([order["shipping_address"]["postal_code"]] if recipient_may_see else [])] if order else []
+            if _postal(postal_code) in {_postal(code) for code in accepted}:
+                return order
+            self._record_failed_verification(subjects)
         raise Forbidden(
             "IDENTITY_NOT_VERIFIED",
-            "This order cannot be shown to the current requester.",
-            next_step="Ask for the order number and the billing ZIP or postal code together, or ask the customer to write from the email address used for the order.",
+            "No order with this number can be shown to this customer.",
+            next_step=(
+                "Ask the customer to check the order number (it looks like FH-123456). If the order was placed with a different "
+                "email address, ask for the order number and the billing ZIP or postal code together."
+            ),
         )
+
+    def _failed_verifications(self, subject: str) -> int:
+        row = self.db.one("SELECT failures FROM verification_failures WHERE subject = ?", subject)
+        return row["failures"] if row else 0
+
+    def _record_failed_verification(self, subjects: list[str]) -> None:
+        with self.db.transaction() as conn:
+            for subject in subjects:
+                conn.execute(
+                    "INSERT INTO verification_failures VALUES (?, 1) ON CONFLICT (subject) DO UPDATE SET failures = failures + 1", (subject,)
+                )
 
     # ---- reads -----------------------------------------------------------------------
 
@@ -148,8 +187,7 @@ class CommerceService:
         }
 
     def get_order(self, order_id: str, requester_email: str | None = None, billing_postal_code: str | None = None) -> dict:
-        order = self._order(order_id)
-        self.authorise(order, requester_email, billing_postal_code)
+        order = self._owned_order(order_id, requester_email, billing_postal_code)
         return self._order_view(order)
 
     def _order_view(self, order: dict) -> dict:
@@ -212,10 +250,7 @@ class CommerceService:
 
     def track_order(self, order_id: str, requester_email: str | None = None, postal_code: str | None = None) -> dict:
         """Delivery status. A gift recipient may see this with the order number and the shipping postal code."""
-        order = self._order(order_id)
-        recipient = bool(postal_code) and postal_code.replace(" ", "").upper() == order["shipping_address"]["postal_code"].replace(" ", "").upper()
-        if not recipient:
-            self.authorise(order, requester_email, postal_code)
+        order = self._owned_order(order_id, requester_email, postal_code, recipient_may_see=True)
         current = now()
         pending = [i["name"] for i in order["items"] if not any(i["sku"] in s["skus"] for s in order["shipments"])]
         return {
@@ -347,8 +382,7 @@ class CommerceService:
         return verdict
 
     def check_return_eligibility(self, order_id: str, requester_email: str | None = None, billing_postal_code: str | None = None) -> dict:
-        order = self._order(order_id)
-        self.authorise(order, requester_email, billing_postal_code)
+        order = self._owned_order(order_id, requester_email, billing_postal_code)
         tier = self._customer(order["customer_id"])["tier"]
         current = now()
         return {
@@ -371,11 +405,11 @@ class CommerceService:
         customer_confirmed_condition: bool = False,
         idempotency_key: str | None = None,
     ) -> dict:
+        self._owned_order(order_id, requester_email, billing_postal_code)
         request = {"order_id": order_id, "skus": sorted(skus), "reason": reason, "confirmed": customer_confirmed_condition}
 
         def apply() -> dict:
             order = self._order(order_id)
-            self.authorise(order, requester_email, billing_postal_code)
             tier = self._customer(order["customer_id"])["tier"]
             current = now()
             lines = {line["sku"]: line for line in order["items"]}
@@ -383,8 +417,8 @@ class CommerceService:
             if unknown or not skus:
                 raise DomainError(
                     "ITEM_NOT_ON_ORDER",
-                    f"These SKUs are not on order {order['id']}: {', '.join(unknown) or '(none given)'}.",
-                    next_step="Use the SKUs listed on the order.",
+                    "At least one SKU given is not on this order, or no SKU was given.",
+                    next_step=f"Use the SKUs on the order: {', '.join(lines)}.",
                 )
             verdicts = [self._return_verdict(order, lines[s], tier, current) for s in skus]
             for v in verdicts:
@@ -449,11 +483,11 @@ class CommerceService:
     ) -> dict:
         new = {field: (address.get(field) or None) for field in ADDRESS_FIELDS}
         new["country"] = (new["country"] or "US").upper()
+        self._owned_order(order_id, requester_email, billing_postal_code)
         request = {"order_id": order_id, "address": new}
 
         def apply() -> dict:
             order = self._order(order_id)
-            self.authorise(order, requester_email, billing_postal_code)
             missing = [f for f in ("line1", "city", "postal_code") if not new[f]]
             if missing:
                 raise DomainError(
@@ -511,11 +545,11 @@ class CommerceService:
         billing_postal_code: str | None = None,
         idempotency_key: str | None = None,
     ) -> dict:
+        self._owned_order(order_id, requester_email, billing_postal_code)
         request = {"order_id": order_id, "reason": reason}
 
         def apply() -> dict:
             order = self._order(order_id)
-            self.authorise(order, requester_email, billing_postal_code)
             status = order["status"]
             if status == "cancelled":
                 raise Conflict("ALREADY_CANCELLED", f"Order {order['id']} was already cancelled on {order['cancelled_at']}.")
