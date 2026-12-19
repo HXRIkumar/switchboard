@@ -161,6 +161,7 @@ class Runtime:
 
             def emit(event: dict) -> None:
                 self.store.append_event(run_id, event)
+                observability.record(event)
 
             def on_llm(call: Any) -> None:
                 from switchboard.agents.graph import current_step
@@ -182,7 +183,7 @@ class Runtime:
             state: dict = {}
             error = None
             try:
-                with observability.trace_run(run_id, conversation_id, run["input"]["email"]):
+                with observability.trace_run(run_id, conversation_id, run["input"]["email"], run["input"]["message"]):
                     try:
                         state = await self._run_graph(run, resume)
                     except Exception as e:

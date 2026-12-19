@@ -106,7 +106,7 @@ happens in each kind of failure, and the known limits.
 
 ## How it is tested
 
-**243 tests** run without a key or a network. The ones I would read first are
+**250 tests** run without a key or a network. The ones I would read first are
 [test_runtime.py](tests/switchboard/test_runtime.py) (whole conversations, crashes, approvals) and
 [test_tools.py](tests/switchboard/test_tools.py) (the token boundary).
 
@@ -123,6 +123,11 @@ held-out failures are listed there and not fixed: fixing them would mean they ar
 
 One attack attempt of 54 worked. Somebody who knows an order number may try five ZIP codes before the
 store locks that route, and one of the guesses was right. Three tries would be safer.
+
+The judge was checked on 58 of its verdicts by a second reader who wrote down an answer first: they
+agreed on 97% (kappa 0.93), and both times they differed the judge was the stricter one. That reader
+was another AI model, so it shows consistency, not human approval. You can grade the same statements
+with `uv run python -m switchboard.evals.judge_check --label YourName`.
 
 CI replays the recorded model answers on every push, so a change that breaks a conversation fails
 without costing anything.
@@ -145,7 +150,7 @@ With the model stubbed, 120 simulated customers at once got no failures and a fi
 
 1. Allow amounts the customer wrote to be repeated back, and open a return without asking twice. Both
    cost points in the results above.
-2. Label a sample of judge verdicts by hand and report how often the judge agrees with a person.
+2. Have people grade the judge's sample, and report how often it agrees with them.
 3. Run it in shadow mode: draft replies next to a human team, and measure what they change.
 4. Let a specialist's corrections flow back as new evaluation cases.
 5. Try a cheaper path for simple questions: one step, with the full graph as the fallback.
