@@ -8,13 +8,13 @@ from here and never from the wall clock. Set FERNHILL_NOW to move it.
 from __future__ import annotations
 
 import os
-from datetime import date, datetime, timedelta, timezone
+from datetime import UTC, date, datetime, timedelta
 
 DEFAULT_NOW = "2026-12-14T15:00:00+00:00"  # a Monday, 10:00 am Eastern
 
 
 def now() -> datetime:
-    return datetime.fromisoformat(os.environ.get("FERNHILL_NOW", DEFAULT_NOW)).astimezone(timezone.utc)
+    return datetime.fromisoformat(os.environ.get("FERNHILL_NOW", DEFAULT_NOW)).astimezone(UTC)
 
 
 def is_business_day(d: date) -> bool:
