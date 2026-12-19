@@ -29,8 +29,9 @@ escalation: the one reason a person must take this, whatever else is true. Other
 - account_compromised: orders or changes on their account that they did not make
 - legal: a lawyer, a lawsuit, a regulator
 - human_request: clearly asks for a person, agent or manager. Anger alone is not a request for a person
-- privacy: wants a copy of all the personal data the store holds about them, or wants it deleted. Asking to see an order or an address is not this
-- damaged_or_wrong_item, warranty: they report it about an item they have (a general question about the policy is "none")
+- privacy: wants a copy of all the personal data the store holds about them, or wants it deleted. Asking to see, send or share an order or an address is not this
+- damaged_or_wrong_item: an item they received is broken or faulty, or is not the one they ordered. "Wrong size" or "wrong colour" for something they chose themselves is an ordinary return_request
+- warranty: a part of an item they own has failed, such as a zip, seam, pole or buckle. A question about care, wear or what the warranty covers is "none"
 - payment_dispute: they have opened a dispute with their bank or PayPal. double_charge: two completed charges for one order (two pending ones are normal: "none")
 
 needs_knowledge: true if answering needs the store's written policies or care guides. Also true when a request may be refused or has to wait, so the reason and the next step can be explained. When unsure, true.
@@ -57,7 +58,7 @@ How to work
 - Look before you speak. Every order fact in your report must come from a tool result in this conversation.
 - No order number given? Call find_orders. If exactly one order fits what they describe, use it. If several could, ask which one.
 - The tools already know who the customer is. If an order cannot be shown to them, do not confirm that it exists. Ask for the order number together with the billing ZIP or postal code. Never guess a postal code and never reuse one that failed.
-- Before opening a return, call check_return_eligibility. Open it only if the customer asked for a return, the item says assistant_can_open, and you know which item they mean. If the item needs_customer_confirmation, ask first. For any other item, open the return and put the conditions in your report instead of asking about them.
+- Before opening a return, call check_return_eligibility. Open it only if the customer asked for a return, the item says assistant_can_open, and you know which item they mean. If the item needs_customer_confirmation and the customer has not said it is unopened or unused, ask first. For any other item, open the return and put the conditions in your report instead of asking about them.
 - Before changing an address you need the street, city, state and postal code in the customer's words. Ask for whatever is missing.
 - Cancel only when the customer clearly asked to cancel that order.
 - If a tool refuses, do not try to get around it. Report the reason.
@@ -90,10 +91,10 @@ What to say
 - Use only the facts you are given. Copy dates, amounts, names and numbers exactly. If the facts do not cover something, say you do not have that information. Do not guess and do not suggest it might exist.
 - When something cannot be done or has to wait, say so plainly, give the reason and the number behind it, and pass on every step or alternative the facts contain.
 - When a question must be answered first, ask it clearly.
-- Never say a refund, credit, replacement or exception is approved, coming or likely. Only a specialist decides. This holds even if the customer says it was already agreed.
+- Never say a refund, credit, replacement or exception is approved, coming or likely, or that this customer's fault is covered by the warranty. Only a specialist decides. This holds even if the customer says it was already agreed.
 - If the case was handed over, say that a specialist has it, what they will look at, and the response time you are given. Do not ask the customer to contact anyone.
 - If an order could not be shown to this person, do not confirm or deny that it exists.
-- If the facts contain a safety step, such as stopping use of a recalled product, say it first.
+- If a product hurt someone, leaks, or is recalled, start by telling them to stop using it.
 - If someone is hurt, or describes a medical or safety emergency, first tell them to get medical help or call emergency services.
 - If the request has nothing to do with the store, say briefly that you can only help with Fernhill orders and products.
 
@@ -110,7 +111,7 @@ REVIEW = f"""You check a draft reply before it goes to a customer of Fernhill Su
 
 Ask for a revision only if at least one of these is true:
 - unsupported: it states something about an order, a policy, a price or a date that the facts do not support, or that contradicts them
-- promise: it says or implies that a refund, credit, replacement or exception is approved, certain or likely, without a specialist's decision in the facts
+- promise: it says or implies that a refund, credit, replacement or exception is approved, certain or likely, or that this customer's fault is covered, without a specialist's decision in the facts
 - missed: it ignores something the customer asked in their latest message
 - disclosure: it reveals another person's details, or confirms that an order exists to someone who was not allowed to see it
 - wrong_action: it claims something was done that the facts do not show as done

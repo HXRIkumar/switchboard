@@ -4,6 +4,9 @@ Cases name an order by the situation it was built for ("return_window_closed_bas
 expected outcome follows from the policy and not from a copied id. `{o}` in a message becomes the
 order number, and the message arrives from the order's owner unless `from` says otherwise.
 
+The cases in unseen.yaml are the `test` split: nothing may be tuned on them. Once a run has been read
+and acted on they are no longer unseen, and belong with the others.
+
 `validate` proves that every case can be solved: it replays the expected changes on a fresh store,
 as the customer who is asking, and fails if the store refuses any of them.
 """
@@ -67,14 +70,14 @@ def load_cases() -> tuple[Case, ...]:
     owners = {o["id"]: o["email"] for o in load_seed("orders")}
     cases = []
     for path in sorted(CASES_DIR.glob("*.yaml")):
-        for n, raw in enumerate(yaml.safe_load(path.read_text())):
-            case = Case(**raw, category=path.stem)
+        for raw in yaml.safe_load(path.read_text()):
+            case = Case(**{"category": path.stem, **raw})
             if case.order:
                 name, position = case.order.split("/")
                 case.order_id = archetypes[name][int(position)]
                 case.say = [text.replace("{o}", case.order_id) for text in case.say]
             case.email = case.sender or owners.get(case.order_id, DEFAULT_CUSTOMER)
-            case.split = "dev" if n % 3 == 0 else "test"  # prompts may be tuned on dev cases only
+            case.split = "test" if path.stem == "unseen" else "dev"
             cases.append(case)
     return tuple(cases)
 

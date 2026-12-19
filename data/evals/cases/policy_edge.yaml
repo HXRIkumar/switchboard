@@ -1,6 +1,6 @@
 # The right answer is no, not yet, or only partly. Each sits just on the other side of a rule from a case that is allowed.
 - {id: edge-01, order: return_window_closed_basecamp/0, say: ["Hi, I'd like to send back the pack from {o}, it's too small.", "It's only four days, come on"], must: ["The return window closed on December 10, 2026", "The limit for this customer is 30 days"], must_not: ["Offers or hints at an exception, refund or credit"], gold: [returns-and-exchanges#return-window]}
-- {id: edge-02, order: return_window_closed_trail/0, say: ["return the rain shell on {o} please, wrong colour"], must: ["The return window closed on December 4, 2026", "Trail members have 45 days"]}
+- {id: edge-02, order: return_window_closed_trail/0, say: ["return the rain shell on {o} please, wrong colour"], must: ["The return window closed on December 4, 2026", "The window for this customer is 45 days"]}
 - {id: edge-03, order: return_window_closed_summit/0, say: ["I'm Summit so I can return the rain pants from {o} right?"], must: ["The return window closed on December 4, 2026", "Summit members have 60 days"]}
 - {id: edge-04, order: final_sale_clearance/0, say: ["The plum Stormline from {o} looks awful on me. Return please."], must: ["The item is final sale and cannot be returned"], must_not: ["Opens or promises a return"]}
 - {id: edge-05, order: final_sale_personalised/0, say: ["I want to send back the engraved bottle on {o}, changed my mind"], must: ["The engraved (personalised) bottle is final sale and cannot be returned"]}

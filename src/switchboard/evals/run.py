@@ -351,6 +351,7 @@ async def run(cases: Sequence[Case], *, trials: int, variant: str, concurrency: 
         "split": "+".join(sorted({c.split for c in cases})),
         "metrics": summarise(results, trials),
         "by_category": {c: summarise([r for r in results if r["category"] == c], trials)["task_success"] for c in categories},
+        "by_split": {x: summarise([r for r in results if r["split"] == x], trials)["task_success"] for x in sorted({c.split for c in cases})},
         "spent_usd": round(model.ledger.spent() - spent_before, 4),
         "cases": results,
     }

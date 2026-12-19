@@ -276,7 +276,7 @@ class CommerceService:
         return self._product(sku)
 
     def search_products(self, query: str, limit: int = 5) -> dict:
-        terms = [t for t in query.lower().split() if len(t) > 1]
+        terms = [t.removesuffix("s") if len(t) > 3 else t for t in query.lower().split() if len(t) > 1]
         scored = []
         for row in self.db.all("SELECT doc FROM products"):
             p = json.loads(row["doc"])

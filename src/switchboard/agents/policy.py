@@ -14,6 +14,7 @@ LOST_AFTER_BUSINESS_DAYS = 5
 LOST_AFTER_BUSINESS_DAYS_INTERNATIONAL = 10
 NOT_RECEIVED_AFTER_HOURS = 48
 RECALLED_SKU = "FH-STV-220"
+ASKS_FOR_MONEY = {"refund_request", "late_delivery", "price_adjustment", "payment_problem"}
 
 # reason -> (queue, priority)
 ROUTES: dict[str, tuple[str, Literal["normal", "urgent"]]] = {
@@ -22,6 +23,7 @@ ROUTES: dict[str, tuple[str, Literal["normal", "urgent"]]] = {
     "account_compromised": ("account_security", "urgent"),
     "cancel_review": ("general", "urgent"),  # the order may ship before anyone looks
     "account_change": ("account_security", "normal"),
+    "identity_check": ("account_security", "normal"),
     "privacy": ("privacy", "normal"),
     "payment_dispute": ("payments", "normal"),
     "double_charge": ("payments", "normal"),
@@ -33,11 +35,12 @@ ROUTES: dict[str, tuple[str, Literal["normal", "urgent"]]] = {
 }  # fmt: skip
 
 
-# Requests that cannot be answered well from order data alone, so the policy library is always searched.
-NEEDS_POLICY = {
-    "missing_parcel", "refund_request", "late_delivery", "price_adjustment", "price_match", "recall", "product_question", "policy_question",
-    "damaged_or_wrong_item", "warranty", "payment_problem", "account_change", "return_request",
-}  # fmt: skip
+# What order data alone can answer. Everything else also searches the policies, whatever the triage step thought.
+ORDER_DATA_IS_ENOUGH = {"order_status", "address_change", "cancel_order", "smalltalk"}
+
+
+def needs_policy(triage: dict) -> bool:
+    return triage["escalation"] not in {"none", "human_request"} or not set(triage["intents"]) <= ORDER_DATA_IS_ENOUGH
 
 
 @dataclass(frozen=True)
@@ -88,6 +91,8 @@ def escalation_reason(*, triage: dict, report: dict | None, tool_results: list[d
         if error and error["requires_specialist"]:
             if error["code"] == "PAYMENT_DISPUTE_OPEN":
                 return "payment_dispute"
+            if error["code"] == "VERIFICATION_LOCKED":
+                return "identity_check"
             return {"cancel_order": "cancel_review", "update_shipping_address": "redirect"}.get(result["tool"], "return_review")
 
     claimed = (report or {}).get("needs_specialist", "none")
@@ -100,6 +105,9 @@ def escalation_reason(*, triage: dict, report: dict | None, tool_results: list[d
         "return_review": any(i["reason_code"] == "REQUIRES_SPECIALIST" for i in items),
         "cancel_review": any(o["status"] == "processing" or o.get("payment", {}).get("method") == "pay_in_4" for o in orders),
         "redirect": any(o["status"] == "shipped" for o in orders),
+        "price_match": not orders,  # only before ordering
+        # The refund of a return that was just opened follows by itself.
+        "refund_decision": bool(intents & ASKS_FOR_MONEY) and not any(r["tool"] == "create_return_request" and r["ok"] for r in tool_results),
     }
     return claimed if supported_by_data.get(claimed, True) else None
 

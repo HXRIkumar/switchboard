@@ -106,6 +106,7 @@ def problems(reply, evidence=KB + ORDER, said="", **kw):
     "A specialist will decide whether a refund can be issued, and will reply within 1 business day.",
     "I can't issue a refund myself, but I have passed this to a specialist.",
     "I haven’t issued a refund.",
+    "For two people you may 2x check the size.",
     "Once the warehouse has inspected the item, the refund will be processed by a specialist.",
 ])  # fmt: skip
 def test_grounded_replies_pass(reply):

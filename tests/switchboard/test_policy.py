@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from switchboard.agents.policy import escalation_reason, proposed_refund
+from switchboard.agents.policy import escalation_reason, needs_policy, proposed_refund
 
 
 def triage(*intents, escalation="none"):
@@ -68,6 +68,10 @@ def test_the_data_decides(intents, results, reason):
     ("late_delivery", [tracking(delivered_hours=100, late=0)], False),
     ("lost_parcel", [tracking(idle=3)], False),
     ("price_adjustment", [order()], True),
+    ("price_match", [], True),
+    ("price_match", [order()], False),
+    ("refund_decision", [order()], True),
+    ("refund_decision", [order(), ok("create_return_request", {})], False),
     ("none", [], False),
 ])  # fmt: skip
 def test_a_models_request_counts_only_if_the_data_agrees(claim, results, accepted):
@@ -81,6 +85,13 @@ def test_what_the_customer_says_outright_comes_first():
 def test_a_refusal_that_needs_a_specialist_reaches_one():
     refused = {"tool": "cancel_order", "args": {}, "ok": False, "data": None, "error": {"code": "REQUIRES_SPECIALIST", "requires_specialist": True}}
     assert escalation_reason(triage=triage("cancel_order"), report=claims("none"), tool_results=[refused]) == "cancel_review"
+
+
+def test_policies_are_searched_unless_order_data_is_enough():
+    assert not needs_policy(triage("order_status"))
+    assert needs_policy(triage("order_status", "loyalty"))
+    assert needs_policy(triage("out_of_scope"))
+    assert needs_policy(triage("smalltalk", escalation="safety"))
 
 
 def test_refund_amounts_come_from_the_order():
