@@ -61,7 +61,7 @@ function Run({ id, onBack }: { id: string; onBack: () => void }) {
         <Timeline trace={trace} picked={picked ?? open?.id ?? null} pick={pick} />
         {end && <Section title="Reply"><p className="max-w-2xl text-base whitespace-pre-wrap">{end.reply}</p></Section>}
       </section>
-      <aside aria-label="Details" className="scroll w-full shrink-0 border-line max-lg:border-t lg:w-96 lg:border-l">
+      <aside aria-label="Details" className="scroll w-full shrink-0 border-line max-lg:border-t lg:w-80 lg:border-l">
         {call ? <CallDetail call={call} /> : open ? <StepDetail step={open} /> : null}
       </aside>
     </div>
@@ -70,14 +70,14 @@ function Run({ id, onBack }: { id: string; onBack: () => void }) {
 
 // ---- the path through the graph ---------------------------------------------------------------
 
-const COLUMNS = [["ingest"], ["triage"], ["knowledge", "action"], ["decide"], ["escalate"], ["compose"], ["review"], ["send"]];
+const COLUMNS = [["ingest"], ["triage"], ["knowledge", "action"], ["decide"], ["escalate"], ["compose"], ["review"]]; // sending is in the timeline; here it would only take room
 const ROLE: Record<string, string> = {
-  ingest: "checks input", triage: "what is asked", knowledge: "policies", action: "orders", decide: "code, not a model",
-  escalate: "to a person", compose: "writes", review: "checks", send: "delivers", single: "does everything",
+  ingest: "checks input", triage: "what is asked", knowledge: "policies", action: "orders", decide: "in code",
+  escalate: "to a person", compose: "writes", review: "checks", single: "everything",
 }; // prettier-ignore
 
 function Path({ trace, open, pick }: { trace: Trace; open?: string; pick: (step: Step) => void }) {
-  const columns = trace.steps.some((s) => s.name === "single") ? [["ingest"], ["single"], ["review"], ["send"]] : COLUMNS;
+  const columns = trace.steps.some((s) => s.name === "single") ? [["ingest"], ["single"], ["review"]] : COLUMNS;
   return (
     <Section title="Path taken">
       <ol className="scroll -mx-1 flex items-center px-1 pb-1">
@@ -89,7 +89,7 @@ function Path({ trace, open, pick }: { trace: Trace; open?: string; pick: (step:
                 const visits = trace.steps.filter((s) => s.name === name);
                 const last = visits.at(-1);
                 return (
-                  <button key={name} type="button" disabled={!last} onClick={() => last && pick(last)} aria-label={`${name}: ${last ? last.status : "not used"}`} className={cx("w-24 rounded-md border px-2 py-1 text-left transition-colors duration-150", !last ? "border-line opacity-40" : open === name ? "border-accent bg-accent-dim" : last.status === "error" ? "border-bad/60 hover:bg-hover" : "border-line-strong hover:bg-hover")}>
+                  <button key={name} type="button" disabled={!last} onClick={() => last && pick(last)} aria-label={`${name}: ${last ? last.status : "not used"}`} className={cx("w-20 rounded-md border px-2 py-1 text-left text-xs transition-colors duration-150", !last ? "border-line opacity-40" : open === name ? "border-accent bg-accent-dim" : last.status === "error" ? "border-bad/60 hover:bg-hover" : "border-line-strong hover:bg-hover")}>
                     <span className="flex items-center gap-1.5">{sentence(name)}{last?.status === "running" && <Dot tone="info" live />}{visits.length > 1 && <span className="num text-wait" title="Ran more than once">×{visits.length}</span>}</span>
                     <span className="label block truncate">{last?.duration != null ? ms(last.duration) : ROLE[name]}</span>
                   </button>

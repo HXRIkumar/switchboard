@@ -97,6 +97,10 @@ The parts I would want to be asked about, each with the code:
 - **The bill is capped.** Every call is priced and added to a ledger, and recorded answers are never
   paid for twice. [llm.py](src/switchboard/llm.py)
 
+Every reply can be traced back to what it was based on:
+
+![The trace of the reply above: the steps it took, how long each call lasted, and the quotes it relied on](docs/images/trace.jpg)
+
 [docs/DESIGN.md](docs/DESIGN.md) has the full path of a message, the alternatives I rejected, what
 happens in each kind of failure, and the known limits.
 
