@@ -106,7 +106,7 @@ happens in each kind of failure, and the known limits.
 
 ## How it is tested
 
-**249 tests** run without a key or a network. The ones I would read first are
+**250 tests** run without a key or a network. The ones I would read first are
 [test_runtime.py](tests/switchboard/test_runtime.py) (whole conversations, crashes, approvals) and
 [test_tools.py](tests/switchboard/test_tools.py) (the token boundary).
 

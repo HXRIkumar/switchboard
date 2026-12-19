@@ -1,9 +1,15 @@
 from __future__ import annotations
 
 import pytest
+from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
 
+from fernhill.ports import InProcessCommerce, InProcessHelpdesk
 from switchboard import observability
+from switchboard.agents.stubs import STUBS
 from switchboard.config import Settings
+from switchboard.llm import ModelClient
+from switchboard.rag.retriever import Retriever
+from switchboard.runtime import Runtime
 
 CALL = {"type": "llm.call", "role": "triage", "model": "gpt-6-luna", "input_tokens": 100, "cached_tokens": 40, "output_tokens": 5, "cost_usd": 0.001, "duration_ms": 9.0, "source": "live"}  # fmt: skip
 
@@ -49,6 +55,40 @@ def test_a_langfuse_that_is_down_does_not_disturb_a_run(monkeypatch):
     with observability.trace_run("run_1", "conv_1", "me@example.com", "hi"), observability.step("triage"):
         observability.record(CALL)
         observability.record({"type": "tool.finished"})  # malformed on purpose
+
+
+async def test_each_call_is_traced_once_under_its_step(monkeypatch, tmp_path, commerce, helpdesk, archetypes, owner):
+    """The MCP library emits spans of its own for the same calls. They must not show up as extra tool calls."""
+    import langfuse
+
+    sent = InMemorySpanExporter()
+    enable(monkeypatch)
+    monkeypatch.setenv("LANGFUSE_PUBLIC_KEY", "pk-lf-once")
+    monkeypatch.setenv("LANGFUSE_SECRET_KEY", "sk-lf-once")
+
+    class InMemory(langfuse.Langfuse):
+        def __init__(self, **kwargs):
+            super().__init__(**kwargs, span_exporter=sent)
+
+    monkeypatch.setattr(langfuse, "Langfuse", InMemory)
+    settings = Settings(llm_mode="stub", data_dir=tmp_path)
+    runtime = await Runtime.create(
+        settings=settings, commerce=InProcessCommerce(commerce), helpdesk=InProcessHelpdesk(helpdesk),
+        model=ModelClient(settings, stubs=STUBS), retriever=Retriever(dense_weight=0),
+    )  # fmt: skip
+    order_id = archetypes["shipped_on_track"][0]
+    record = await runtime.run_turn(owner(order_id), f"Where is {order_id}?")
+    await runtime.settle()
+    await runtime.close()
+
+    spans = sent.get_finished_spans()
+    kinds = [s.attributes.get("langfuse.observation.type") for s in spans]
+    assert kinds.count("tool") == len(record.tool_calls)
+    assert kinds.count("generation") == len(record.llm_calls)
+    assert {s.instrumentation_scope.name for s in spans} == {"langfuse-sdk"}
+    parents = {s.context.span_id: s.name for s in spans}
+    assert {parents[s.parent.span_id] for s in spans if s.name == "track_order"} == {"action"}
+    assert owner(order_id) not in str([dict(s.attributes) for s in spans if s.name == "customer-message"])
 
 
 def test_customers_are_a_stable_hash():
