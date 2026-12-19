@@ -5,7 +5,7 @@
 Finished and measured on 2026-12-19. The [README](README.md) has the results.
 
 - The agent, its tools, the specialist approvals, the API and the operator UI work end to end.
-- 249 Python tests, 4 unit tests and 3 browser tests for the web app.
+- 250 Python tests, 4 unit tests and 3 browser tests for the web app.
 - 170 evaluation conversations, run live three times. Recorded answers are replayed in CI.
 - The model budget is nearly used: $3.76 of the $4.00 cap. The cap is enforced, so live mode will
   refuse calls soon. Raise `SWITCHBOARD_BUDGET_USD` in `.env` to go on.
@@ -32,8 +32,9 @@ Finished and measured on 2026-12-19. The [README](README.md) has the results.
 - **The usual recipe was worse.** Hybrid search with a reranker lost to plain embeddings here. Two
   search phrasings from the model made the difference.
 - **Tracing that traced nothing.** The Langfuse hook never saw keys placed in `.env`, as its own
-  instructions said to, and would have sent only an empty outer span. Running it for real in CI
-  settled it.
+  instructions said to, and would have sent only an empty outer span. The first run
+  against a real server then showed every tool call three times, because the MCP library traces
+  them as well.
 - **A button that could lie.** "Reply without refund" came with text saying a refund was approved.
 
 ## Choices made along the way

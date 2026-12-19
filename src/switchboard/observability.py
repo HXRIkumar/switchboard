@@ -38,7 +38,14 @@ def _client() -> Any:
         return None
     from langfuse import Langfuse
 
-    return Langfuse(public_key=public, secret_key=secret, base_url=env.get("LANGFUSE_HOST"), mask=lambda *, data, **_: redact(data))
+    return Langfuse(
+        public_key=public,
+        secret_key=secret,
+        base_url=env.get("LANGFUSE_HOST"),
+        mask=lambda *, data, **_: redact(data),
+        # Only our own spans. The MCP library traces the same tool calls again, on both ends, and unmasked.
+        should_export_span=lambda span: span.instrumentation_scope is not None and span.instrumentation_scope.name == "langfuse-sdk",
+    )
 
 
 def customer_ref(email: str) -> str:
