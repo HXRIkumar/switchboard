@@ -1,0 +1,39 @@
+.DEFAULT_GOAL := help
+.PHONY: help install check test api web demo eval-live eval-replay eval-retrieval loadtest
+
+help: ## List the targets
+	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "%-16s %s\n", $$1, $$2}'
+
+install: ## Install Python and web dependencies
+	uv sync
+	cd web && npm ci
+
+check: ## Lint, format check and tests, as CI runs them
+	uv run ruff check .
+	uv run ruff format --check .
+	uv run pytest
+	cd web && npm run lint && npm run typecheck && npm test
+
+test: ## Python tests only
+	uv run pytest
+
+api: ## API on port 8000. Set SWITCHBOARD_LLM_MODE=live in .env to use the real model
+	uv run python -m switchboard.api
+
+web: ## Operator UI on port 3000
+	cd web && npm run dev
+
+demo: ## Fill the inbox of a running API with example conversations
+	uv run python scripts/demo.py
+
+eval-live: ## Run the evaluation for real (needs a key, costs about a dollar)
+	SWITCHBOARD_LLM_MODE=live uv run python -m switchboard.evals.run --split all --trials 3 --publish
+
+eval-replay: ## Re-grade the recorded answers: no key, no cost
+	SWITCHBOARD_LLM_MODE=replay uv run python -m switchboard.evals.run --split dev --min-success 0.85
+
+eval-retrieval: ## Compare retrieval methods (uses recorded phrasings)
+	SWITCHBOARD_LLM_MODE=replay uv run python -m switchboard.evals.retrieval
+
+loadtest: ## Load test a running stub-mode API
+	uv run locust -f loadtest/locustfile.py --headless --host http://127.0.0.1:8000 -u 40 -r 4 -t 60s --only-summary

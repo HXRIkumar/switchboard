@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+/* One dark theme. Surfaces step up in lightness; borders, not shadows, separate them. */
+@theme {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  --color-canvas: oklch(0.165 0.004 170);
+  --color-side: oklch(0.148 0.004 170);
+  --color-raised: oklch(0.2 0.004 170);
+  --color-hover: oklch(0.225 0.005 170);
+  --color-line: oklch(1 0 0 / 8%);
+  --color-line-strong: oklch(1 0 0 / 14%);
+
+  --color-ink: oklch(0.93 0.003 170);
+  --color-soft: oklch(0.74 0.005 170);
+  --color-faint: oklch(0.6 0.006 170);
+
+  --color-accent: oklch(0.79 0.08 165);
+  --color-accent-dim: oklch(0.79 0.08 165 / 14%);
+  --color-wait: oklch(0.8 0.09 80);
+  --color-wait-dim: oklch(0.8 0.09 80 / 14%);
+  --color-bad: oklch(0.71 0.12 25);
+  --color-bad-dim: oklch(0.71 0.12 25 / 14%);
+  --color-info: oklch(0.76 0.06 240);
+  --color-info-dim: oklch(0.76 0.06 240 / 14%);
+
+  --text-xs: 12px;
+  --text-xs--line-height: 18px;
+  --text-sm: 13px;
+  --text-sm--line-height: 20px;
+  --text-base: 14px;
+  --text-base--line-height: 22px;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-canvas font-sans text-sm text-ink antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 1px;
+    border-radius: 4px;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  ::placeholder {
+    color: var(--color-faint);
+  }
+}
+
+@layer utilities {
+  .num {
+    @apply font-mono text-xs tabular-nums;
+  }
+  .label {
+    @apply text-xs text-faint;
+  }
+  .scroll {
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-strong) transparent;
+  }
+}
+
+@keyframes pulse-soft {
+  50% {
+    opacity: 0.35;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

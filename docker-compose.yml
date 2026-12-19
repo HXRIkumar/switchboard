@@ -1,0 +1,36 @@
+# The store's two systems run as separate MCP servers, reachable only from inside this network.
+x-app: &app
+  build: .
+  environment: &env
+    SWITCHBOARD_MCP_JWT_SECRET: ${SWITCHBOARD_MCP_JWT_SECRET:?set it in .env, for example with openssl rand -hex 32}
+  restart: unless-stopped
+
+services:
+  commerce:
+    <<: *app
+    command: python -m switchboard.mcp commerce --host 0.0.0.0 --port 8201
+    volumes: [commerce:/app/.switchboard]
+  helpdesk:
+    <<: *app
+    command: python -m switchboard.mcp helpdesk --host 0.0.0.0 --port 8202
+    volumes: [helpdesk:/app/.switchboard]
+  api:
+    <<: *app
+    environment:
+      <<: *env
+      SWITCHBOARD_LLM_MODE: ${SWITCHBOARD_LLM_MODE:-stub}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      SWITCHBOARD_COMMERCE_MCP_URL: http://commerce:8201/mcp
+      SWITCHBOARD_HELPDESK_MCP_URL: http://helpdesk:8202/mcp
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: [api:/app/.switchboard]
+    depends_on: [commerce, helpdesk]
+  web:
+    build: web
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on: [api]
+
+volumes:
+  commerce:
+  helpdesk:
+  api:
