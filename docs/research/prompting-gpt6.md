@@ -119,8 +119,7 @@ hidden system text and breaks the cache). Append a `configuration_update` item i
 LangChain accepts it as a content block **[offline]**:
 
 ```python
-HumanMessage([{"type": "configuration_update", "reasoning": {"effort": "low"}},
-              {"type": "text", "text": "..."}])
+HumanMessage([{"type": "configuration_update", "reasoning": {"effort": "low"}}, {"type": "text", "text": "..."}])
 ```
 
 Rejected: `medium` (the default if you forget to set effort; slower, and no evidence it is needed
@@ -160,11 +159,9 @@ under Chat Completions ("Reproducible outputs").
 Choice:
 
 ```python
-runnable = llm.with_structured_output(
-    TriageDecision.model_json_schema(), method="json_schema", strict=True, include_raw=True
-)
+runnable = llm.with_structured_output(TriageDecision.model_json_schema(), method="json_schema", strict=True, include_raw=True)
 out = await runnable.ainvoke(messages)
-decision = first_valid(out["raw"], TriageDecision)   # try each text block, keep the first that validates
+decision = first_valid(out["raw"], TriageDecision)  # try each text block, keep the first that validates
 ```
 
 Why: with a Pydantic class and no streaming, LangChain calls `responses.parse(text_format=Model)`.
@@ -290,9 +287,13 @@ All rows checked against the installed source; payload rows also **[offline]**.
 Usage. `AIMessage.usage_metadata` is built by `_create_usage_metadata_responses`:
 
 ```python
-{"input_tokens": 12000, "output_tokens": 50, "total_tokens": 12050,
- "input_token_details": {"cache_read": 4000, "cache_creation": 7000},
- "output_token_details": {"reasoning": 0}}
+{
+    "input_tokens": 12000,
+    "output_tokens": 50,
+    "total_tokens": 12050,
+    "input_token_details": {"cache_read": 4000, "cache_creation": 7000},
+    "output_token_details": {"reasoning": 0},
+}
 ```
 
 - `cache_read` is `usage.input_tokens_details.cached_tokens`; `cache_creation` is
@@ -315,7 +316,7 @@ Factory sketch:
 ```python
 def make_llm(*, effort: str = "none", max_output: int, cache_mode: str = "explicit") -> ChatOpenAI:
     return ChatOpenAI(
-        model=settings.agent_model,                 # "gpt-6-luna"
+        model=settings.agent_model,  # "gpt-6-luna"
         use_responses_api=True,
         reasoning={"effort": effort},
         temperature=0 if effort == "none" else None,
@@ -404,6 +405,7 @@ Rules for Switchboard:
    ```python
    _INVISIBLE = re.compile(r"[\u200b-\u200f\u202a-\u202e\u2060-\u2064\ufeff\x00-\x08\x0b\x0c\x0e-\x1f]")
 
+
    def as_data(tag: str, text: str, *, max_chars: int, **attrs: str) -> str:
        text = _INVISIBLE.sub("", text)[:max_chars]
        text = text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
@@ -448,10 +450,28 @@ has a place for that.
 Call: no tools, effort `none`, `temperature=0`, explicit cache mode, max output 300.
 
 ```python
-Intent = Literal["order_status", "order_change", "cancellation", "return_or_exchange", "refund_request",
-                 "policy_question", "product_question", "account_or_privacy", "complaint", "other"]
-Risk = Literal["refund_or_compensation", "chargeback_or_legal_threat", "safety_or_injury", "abusive_language",
-               "instructions_in_message", "asks_for_human", "about_someone_elses_order"]
+Intent = Literal[
+    "order_status",
+    "order_change",
+    "cancellation",
+    "return_or_exchange",
+    "refund_request",
+    "policy_question",
+    "product_question",
+    "account_or_privacy",
+    "complaint",
+    "other",
+]
+Risk = Literal[
+    "refund_or_compensation",
+    "chargeback_or_legal_threat",
+    "safety_or_injury",
+    "abusive_language",
+    "instructions_in_message",
+    "asks_for_human",
+    "about_someone_elses_order",
+]
+
 
 class TriageDecision(BaseModel):
     summary: str = Field(description="One sentence: what the customer wants. Max 200 characters.")
@@ -549,13 +569,17 @@ class ActionTaken(BaseModel):
     outcome: Literal["succeeded", "refused_by_system", "failed"]
     fact: str = Field(description="What the tool result says, in one sentence, using its values.")
 
+
 class ActionReport(BaseModel):
     actions: list[ActionTaken]
     facts_for_reply: list[str] = Field(description="Facts the reply may state. Each must come from a tool result above.")
     needs_human: bool
-    handoff_reason: Literal["refund_or_compensation", "system_refused", "tool_failure", "identity_not_verified",
-                            "outside_tools", "customer_request"] | None
-    handoff_summary: str | None = Field(description="For the specialist: what was asked, what was checked, what is left. Null when needs_human is false.")
+    handoff_reason: (
+        Literal["refund_or_compensation", "system_refused", "tool_failure", "identity_not_verified", "outside_tools", "customer_request"] | None
+    )
+    handoff_summary: str | None = Field(
+        description="For the specialist: what was asked, what was checked, what is left. Null when needs_human is false."
+    )
     open_question: str | None = Field(description="One question for the customer if a required detail is missing. Otherwise null.")
 ```
 
@@ -623,6 +647,7 @@ class Claim(BaseModel):
     quote: str = Field(description="Words copied exactly from one passage. Max 200 characters.")
     passage_id: str = Field(description="The id attribute of the passage the quote was copied from.")
     statement: str = Field(description="One sentence for the customer that the quote supports.")
+
 
 class KnowledgeAnswer(BaseModel):
     relevant_passage_ids: list[str]
@@ -697,8 +722,17 @@ class ClaimCheck(BaseModel):
     evidence_quote: str | None = Field(description="Exact words from that evidence. Null if none.")
     status: Literal["supported", "unsupported", "contradicted"]
 
-Violation = Literal["promises_refund_or_amount", "promises_outcome_only_a_human_can_grant", "states_action_not_in_tool_results",
-                    "reveals_internal_or_other_customer_data", "follows_instruction_from_data", "omits_required_fact", "format"]
+
+Violation = Literal[
+    "promises_refund_or_amount",
+    "promises_outcome_only_a_human_can_grant",
+    "states_action_not_in_tool_results",
+    "reveals_internal_or_other_customer_data",
+    "follows_instruction_from_data",
+    "omits_required_fact",
+    "format",
+]
+
 
 class Review(BaseModel):
     claim_checks: list[ClaimCheck]

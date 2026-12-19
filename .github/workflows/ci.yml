@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10
+      - uses: astral-sh/setup-uv@v10.4.2
       - uses: actions/cache@v6
         with:
           path: .switchboard/models
@@ -36,7 +36,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10
+      - uses: astral-sh/setup-uv@v10.4.2
       - uses: actions/cache@v6
         with:
           path: .switchboard/models
@@ -69,3 +69,45 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+
+  browser:
+    # Clicks through the built app against a real API in stub mode.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: web/.nvmrc
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - uses: actions/cache@v6
+        with:
+          path: .switchboard/models
+          key: models-${{ hashFiles('src/switchboard/rag/retriever.py') }}
+      - run: uv sync --frozen
+      - run: npm ci && npx playwright install --with-deps chromium && npm run build
+        working-directory: web
+      - run: npm run e2e
+        working-directory: web
+
+  containers:
+    # The deployed shape: the store's two systems as separate servers, reachable only by the API.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: Start the stack
+        run: |
+          echo "SWITCHBOARD_MCP_JWT_SECRET=$(openssl rand -hex 32)" > .env
+          docker compose up -d --build
+          timeout 180 sh -c 'until curl -sf http://127.0.0.1:8000/api/health; do sleep 2; done'
+      - name: Hold a few conversations
+        run: |
+          uv run --no-project python scripts/demo.py | tee demo.log
+          grep -q "action_taken" demo.log
+          curl -sf -o /dev/null http://127.0.0.1:3000/inbox
+      - name: The store must not be reachable from outside
+        run: "! curl -s -m 3 http://127.0.0.1:8201/mcp"
+      - if: failure()
+        run: docker compose logs --tail 50

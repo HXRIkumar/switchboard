@@ -110,7 +110,8 @@ async def test_a_recalled_stove_goes_to_a_person_who_approves_the_refund_once(st
 async def test_decisions_are_validated(start, archetypes, owner):
     runtime, order_id = await start(), archetypes["recall_affected"][0]
     record = await runtime.run_turn(owner(order_id), f"My stove from {order_id} was recalled")
-    for bad in ({"decision": "approve", "amount": 500.0}, {"decision": "reply", "reply": " "}, {"decision": "approve", "specialist": " "}):
+    untrue = {"decision": "reply", "reply": runtime.store.approval(record.approval_id)["proposed_reply"]}  # says "approved", refunds nothing
+    for bad in ({"decision": "approve", "amount": 500.0}, {"decision": "reply", "reply": " "}, untrue, {"decision": "approve", "specialist": " "}):
         with pytest.raises(NotDecidable):
             await runtime.decide(record.approval_id, **{"specialist": "Dana", **bad})
     assert runtime.store.approval(record.approval_id)["status"] == "pending"

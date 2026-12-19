@@ -19,10 +19,10 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field
 
-from fernhill.errors import DomainError
 from switchboard.api.limits import RateLimitMiddleware, TokenBucket
-from switchboard.config import ROOT
+from switchboard.config import ROOT, get_settings
 from switchboard.evals.metrics import percentile
+from switchboard.mcp.auth import Principal
 from switchboard.runtime import NotDecidable, Runtime
 
 RESULTS = ROOT / "data" / "evals" / "results"
@@ -59,7 +59,7 @@ def _found(item, what: str):
     return item
 
 
-def create_app(runtime: Runtime | None = None, *, results_dir: Path = RESULTS, burst: int = 30, per_minute: float = 120) -> FastAPI:
+def create_app(runtime: Runtime | None = None, *, results_dir: Path = RESULTS, burst: int = 30, per_minute: float | None = None) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         app.state.runtime = runtime or await Runtime.create()
@@ -69,7 +69,7 @@ def create_app(runtime: Runtime | None = None, *, results_dir: Path = RESULTS, b
             await app.state.runtime.close()
 
     app = FastAPI(title="Switchboard", lifespan=lifespan)
-    app.add_middleware(RateLimitMiddleware, bucket=TokenBucket(burst, per_minute))
+    app.add_middleware(RateLimitMiddleware, bucket=TokenBucket(burst, per_minute or get_settings().rate_per_minute))
     app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:3000"], allow_methods=["GET", "POST"], allow_headers=["content-type"])
 
     @app.exception_handler(HTTPException)
@@ -217,19 +217,19 @@ async def _sse(events: AsyncIterator[dict]) -> AsyncIterator[str]:
 
 
 async def _customer(rt: Runtime, email: str) -> dict:
-    """The operator's side panel, read live from both systems."""
-    try:
-        profile = await rt.commerce.get_customer_by_email(email)
-        loyalty = await rt.commerce.get_loyalty(email)
-    except DomainError:
-        profile = loyalty = None
-    context = await rt.helpdesk.get_customer_context(email)
+    """The operator's side panel. Read through the same tools as the agent, so both see the same store wherever it runs."""
+    me = Principal(email, "operator-view")
+    call = rt.services.tools.call
+    context, loyalty, orders = await asyncio.gather(
+        call("get_customer_context", {}, me), call("get_loyalty_status", {}, me), call("find_orders", {"limit": 5}, me)
+    )
+    contact = (context.data or {}).get("contact")
     return {
         "email": email,
-        "name": f"{profile['first_name']} {profile['last_name']}" if profile else None,
-        "since": profile["created_at"] if profile else None,
-        "loyalty": loyalty,
-        "orders": (await rt.commerce.list_orders(email, limit=5))["orders"],
-        "notes": context["notes"],
+        "name": f"{contact['first_name']} {contact['last_name']}" if contact else None,
+        "since": contact["created_at"] if contact else None,
+        "loyalty": loyalty.data,
+        "orders": (orders.data or {}).get("orders", []),
+        "notes": (context.data or {}).get("notes", []),
         "memory": rt.services.memory.recall(email),
     }

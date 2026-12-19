@@ -87,7 +87,9 @@ function Thread({ id, onBack }: { id: string; onBack: () => void }) {
   };
   const say = useMutation({ mutationFn: (text: string) => api.say(id, text), onSuccess: refresh });
   const count = data?.messages.length;
-  useEffect(() => end.current?.scrollIntoView({ block: "end" }), [count, running]);
+  useEffect(() => {
+    void end.current?.scrollIntoView({ block: "end" }); // newer browsers return a promise, which must not become the clean-up
+  }, [count, running]);
 
   if (error) return <div className="flex-1"><Failed error={error} /></div>;
   if (!data) return <div className="flex-1"><Loading /></div>;

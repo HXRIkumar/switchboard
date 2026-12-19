@@ -3,7 +3,8 @@
     python -m switchboard.evals.retrieval [--publish]
 
 The phrasings come from the real triage step, so this measures the search as it runs in production.
-Design choices were made on the `dev` queries; the published table is computed on `test` only.
+The table is computed on the `test` half, but the method was chosen while looking at all the queries,
+so it compares methods fairly and does not predict how new questions will fare.
 """
 
 from __future__ import annotations

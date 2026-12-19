@@ -1,5 +1,5 @@
 # Labelled retrieval queries. `gold` lists every passage that answers the query on its own; an empty list means the
-# knowledge base has no answer. `dev` queries set the abstention threshold, `test` queries are the ones reported.
+# knowledge base has no answer. The published comparison uses the `test` half.
 - {id: rq-001, split: dev, style: paraphrase, query: "I wore the shoes on a muddy trail once, can they still go back?", gold: ['returns-and-exchanges#condition-requirements', 'sizing-fit-and-care#footwear-sizing']}
 - {id: rq-002, split: test, style: paraphrase, query: "how many days do I have to send something back if I spend a lot with you", gold: ['returns-and-exchanges#return-window', 'trailhead-rewards#tiers']}
 - {id: rq-003, split: dev, style: conversational, query: "hey so I got a jacket as an early christmas present on nov 28 and it doesnt fit, is january too late", gold: ['returns-and-exchanges#return-window']}

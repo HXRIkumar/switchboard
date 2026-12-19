@@ -18,7 +18,7 @@ README = ROOT / "README.md"
 
 
 def pct(v: float) -> str:
-    return f"{v * 100:.0f}%"
+    return f"{int(v * 100 + 0.5)}%"  # halves round up, as they do in the app
 
 
 def seconds(v: float) -> str:
@@ -91,7 +91,7 @@ def render() -> str:
         r = json.loads(path.read_text())
         lines += [
             "",
-            f"Finding the right policy, on {r['queries']} held-out questions:",
+            f"Finding the right policy, on {r['queries']} labelled questions (the method was chosen with these in view, so read it as a comparison, not a forecast):",
             "",
             "| Method | Top 1 | Top 3 | Top 5 | Median time |",
             "| --- | --- | --- | --- | --- |",
@@ -107,7 +107,7 @@ def render() -> str:
 
 def main() -> None:
     text = README.read_text()
-    updated = re.sub(r"(<!-- EVAL:START -->\n).*?(\n<!-- EVAL:END -->)", lambda m: m[1] + render() + m[2], text, flags=re.S)
+    updated = re.sub(r"(<!-- EVAL:START -->).*?(<!-- EVAL:END -->)", lambda m: f"{m[1]}\n{render()}\n{m[2]}", text, flags=re.S)
     if "--check" in sys.argv:
         raise SystemExit("README results are out of date. Run: python -m switchboard.evals.report" if updated != text else 0)
     README.write_text(updated)

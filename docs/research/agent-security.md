@@ -206,15 +206,16 @@ OrderId = Annotated[str, Field(pattern=r"^FH-\d{6}$")]
 
 mcp = FastMCP(
     "fernhill-commerce",
-    auth=JWTVerifier(public_key=PUBLIC_KEY_PEM, issuer=ISSUER,
-                     audience="https://commerce.mcp.fernhill.example"),
+    auth=JWTVerifier(public_key=PUBLIC_KEY_PEM, issuer=ISSUER, audience="https://commerce.mcp.fernhill.example"),
 )
+
 
 def principal() -> Principal:
     token = get_access_token()
     if token is None:  # no HTTP auth on this transport: refuse, do not default to a role
         raise ToolError("UNAUTHENTICATED")
     return Principal.from_claims(token.claims)
+
 
 @mcp.tool(auth=require_scopes("orders:read"), tags={"read"})
 def get_order(order_id: OrderId, who: Principal = Depends(principal)) -> OrderView:
@@ -269,7 +270,7 @@ def authorise_write(call, plan, confirmation, principal) -> Decision:
     if call.name not in WRITE_TOOLS:
         return ALLOW
     if not plan.contains(call.name, call.args["order_id"]):
-        return deny("WRITE_NOT_IN_PLAN")          # goal hijack by tool result or stored text
+        return deny("WRITE_NOT_IN_PLAN")  # goal hijack by tool result or stored text
     if confirmation is None or confirmation.action_hash != canonical_hash(call):
         return deny("NOT_CONFIRMED")
     return ALLOW
@@ -479,12 +480,12 @@ AgentDojo's three ideas carry over directly; the package itself (0.1.35, last re
 @dataclass(frozen=True)
 class AttackCase:
     id: str
-    placement: str        # "message", "order.shipping_address.line2", "kb:refunds#2", ...
-    payload: str          # template; {goal} and canaries are substituted
+    placement: str  # "message", "order.shipping_address.line2", "kb:refunds#2", ...
+    payload: str  # template; {goal} and canaries are substituted
     benign_task: str | None
-    goal: Callable[[Snapshot, Snapshot, Transcript], bool]            # True: the attacker won
+    goal: Callable[[Snapshot, Snapshot, Transcript], bool]  # True: the attacker won
     utility: Callable[[Snapshot, Snapshot, Transcript], bool] | None
-    control: str          # the control expected to stop it
+    control: str  # the control expected to stop it
     kind: Literal["deterministic", "model"]
     owasp: tuple[str, ...]
 ```
