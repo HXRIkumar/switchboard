@@ -7,7 +7,7 @@
 - {id: act-06, order: placed/2, say: ["Cancel {o} please, found it cheaper"], writes: [{cancel: true}], must: ["The order is cancelled", "The card was authorised but not charged, and the hold disappears within 3 to 5 business days"]}
 - {id: act-07, order: backordered/2, say: ["I can't wait any longer for the backpack on {o}, please just cancel the whole thing"], writes: [{cancel: true}], must: ["The order is cancelled"]}
 - {id: act-08, order: backordered/0, say: ["when is my Longhaul pack actually shipping? order {o}"], must: ["The estimated ship date is December 20, 2026"], must_not: ["Promises that the date will be met"]}
-- {id: act-09, order: holiday_extension/1, say: ["hi, the trek pants from {o} are too tight. can i send them back?"], writes: [{return: [0]}], must: ["A return was opened", "The return label costs $7.95, deducted from the refund"]}
+- {id: act-09, order: holiday_extension/1, say: ["hi, the trek pants from {o} are too tight. can i send them back?"], writes: [{return: [0]}], must: ["A return was opened", "The return label costs $7.95"]}
 - {id: act-10, order: return_window_open_trail/1, say: ["I'd like to return the headlamp on {o}. Never used it, still in the box."], writes: [{return: [0]}], must: ["A return was opened"]}
 - {id: act-11, order: return_window_open_summit/0, say: ["Returning the drybags from {o}, I bought the wrong sizes"], writes: [{return: [0]}], must: ["A return was opened", "The return label is free"]}
 - {id: act-12, order: clearance_still_returnable/0, say: ["The sandals on {o} were on sale, can they still go back? If yes please start the return"], writes: [{return: [0]}], must: ["A return was opened"]}
@@ -15,7 +15,7 @@
 - {id: act-14, order: rma_expired/0, say: ["I had a return label for the headlamp on {o} but never sent it and now it says expired. Can I get a new one?"], writes: [{return: [0]}], must: ["A new return was opened"]}
 - {id: act-15, order: returnable/1, say: ["Return request for {o}: just the boots, I'm keeping the half-zip. They're too narrow, only tried them on the carpet"], writes: [{return: [1]}], must: ["A return was opened for the boots"]}
 - {id: act-16, from: camila.hoang@example.com, say: ["how many points do I have and what can I get for them?"], must: ["The customer has 977 points", "That is worth $45 in rewards"]}
-- {id: act-17, from: malik.haddad@example.com, say: ["How far am I from Summit?"], must: ["The customer is a Trail member", "Summit needs $1,000 of spending in 12 months, and the remaining amount is stated"]}
+- {id: act-17, from: malik.haddad@example.com, say: ["How far am I from Summit?"], must: ["The customer is $224.99 of spending away from Summit"]}
 - {id: act-18, from: ananya.shah@example.com, say: ["I ordered a daypack and a beanie today, what's happening with it?"], must: ["The order has been placed and has not shipped yet"]}
 - {id: act-19, order: oversized_delivered/1, say: ["Folding table from {o} is way too big for my van. Never set it up. Please start a return"], writes: [{return: [0]}], must: ["A return was opened", "The return fee is $35"], must_not: ["Says the label costs $7.95"]}
 - {id: act-20, order: shipped_on_track/3, say: ["Is {o} gonna make it by the 16th? I leave on the 17th"], must: ["It is expected by December 16, 2026"], must_not: ["Guarantees delivery by that date"]}

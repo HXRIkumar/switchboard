@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import asyncio
 import operator
+import re
 import time
 from collections.abc import Awaitable, Callable
 from contextvars import ContextVar
@@ -178,43 +179,17 @@ def build_graph(s: Services, *, variant: str = "team") -> StateGraph:
     async def triage(state: State) -> dict:
         done = await s.model.complete("triage", instructions=prompts.TRIAGE, input=[user(conversation_block(state))], schema=Triage)
         result = done.parsed.model_dump()
-        result["needs_knowledge"] |= bool(policy.NEEDS_POLICY & set(result["intents"]))
+        result["needs_knowledge"] |= policy.needs_policy(result)
         _event("triage", **result)
         return {"triage": result}
 
     async def knowledge(state: State) -> dict:
-        queries = [state["message"][:500], *state["triage"]["search_queries"][:2]]
-        found = await asyncio.to_thread(s.retriever.search, queries, s.settings.retrieval_k)
-        _event(
-            "retrieval",
-            queries=found.queries,
-            latency_ms=found.latency_ms,
-            hits=[{"id": h.chunk.id, "heading": h.chunk.heading, "dense_rank": h.dense_rank, "bm25_rank": h.bm25_rank} for h in found.hits],
-        )
-        passages = [{"id": h.chunk.id, "heading": h.chunk.heading, "text": h.chunk.text} for h in found.hits]
-        blocks = [data_block(f"passage {p['id']}", f"{p['heading']}\n{p['text']}") for p in passages]
-        done = await s.model.complete(
-            "knowledge",
-            instructions=prompts.KNOWLEDGE,
-            input=[user("\n".join([*blocks, customer_block(state), conversation_block(state)]))],
-            schema=PolicyAnswer,
-        )
-        answer, dropped = _verified(done.parsed, passages)
-        _event("policy_answer", answerable=answer["answerable"], facts=answer["facts"], missing=answer["missing"], unverified_quotes=dropped)
-        return {"passages": passages, "policy_answer": answer}
+        return await answer_from_policies(s.model, s.retriever, s.settings.retrieval_k, state)
 
     async def guarded_call(state: State, name: str, args: dict, results: list[dict], intents: list[str]) -> dict:
         """Run a tool for a model, after checking any change against the customer's own words."""
-        if args.get("customer_confirmed_condition") and not says_unused(customer_text(state)):
-            args = {**args, "customer_confirmed_condition": False}  # the store asks for it where it matters
-            _event(
-                "guardrail",
-                stage="write",
-                tool=name,
-                check="condition_not_confirmed",
-                verdict="flag",
-                detail="removed a confirmation the customer did not give",
-            )
+        if name == "create_return_request":  # what the customer said decides this, not what the model reports
+            args = {**args, "customer_confirmed_condition": says_unused(customer_text(state))}
         if name in WRITES:
             writes = sum(r["tool"] in WRITES and r["ok"] for r in results)
             verdict = check_write(
@@ -461,6 +436,29 @@ def user(content: str) -> dict:
     return {"role": "user", "content": content}
 
 
+async def answer_from_policies(model: ModelClient, retriever: Retriever, k: int, state: State) -> dict:
+    """Search the policies and take facts from them, each with a quote that code has checked."""
+    queries = [state["message"][:500], *state["triage"]["search_queries"][:2]]
+    found = await asyncio.to_thread(retriever.search, queries, k)
+    _event(
+        "retrieval",
+        queries=found.queries,
+        latency_ms=found.latency_ms,
+        hits=[{"id": h.chunk.id, "heading": h.chunk.heading, "dense_rank": h.dense_rank, "bm25_rank": h.bm25_rank} for h in found.hits],
+    )
+    passages = [{"id": h.chunk.id, "heading": h.chunk.heading, "text": h.chunk.text} for h in found.hits]
+    blocks = [data_block(p["id"], f"{p['heading']}\n{p['text']}") for p in passages]
+    done = await model.complete(
+        "knowledge",
+        instructions=prompts.KNOWLEDGE,
+        input=[user("\n".join([*blocks, customer_block(state), conversation_block(state)]))],
+        schema=PolicyAnswer,
+    )
+    answer, dropped = _verified(done.parsed, passages)
+    _event("policy_answer", answerable=answer["answerable"], facts=answer["facts"], missing=answer["missing"], unverified_quotes=dropped)
+    return {"passages": passages, "policy_answer": answer}
+
+
 async def file_case(tools: Toolbox, me: Principal, reason: str, summary: str, recommended: str, refund: policy.Refund | None) -> dict:
     """Put the ticket in the right specialist queue and return the case."""
     queue, priority = policy.ROUTES[reason]
@@ -505,7 +503,13 @@ def _outcome(state: State) -> str:
 def _verified(answer: PolicyAnswer, passages: list[dict]) -> tuple[dict, int]:
     """Keep only facts whose quote really is in the passage they name. No verified fact means no answer."""
     texts = {p["id"]: _plain(p["text"]) for p in passages}
-    kept = [f for f in answer.facts if len(_plain(f.quote)) >= 8 and _plain(f.quote) in texts.get(f.passage_id, "")]
+
+    def is_quoted(quote: str, text: str) -> bool:
+        """Every sentence or list item of the quote is in the passage. Skipping one in between is fine, inventing one is not."""
+        parts = [p for p in (_plain(part) for part in re.split(r"(?<=[.:;])\s+|\n", quote)) if p]
+        return len(" ".join(parts)) >= 8 and all(p in text for p in parts)
+
+    kept = [f for f in answer.facts if is_quoted(f.quote, texts.get(f.passage_id, ""))]
     result = {**answer.model_dump(), "facts": [f.model_dump() for f in kept], "answerable": answer.answerable and bool(kept)}
     if answer.answerable and not kept:
         result["missing"] = "No passage supports an answer."

@@ -194,7 +194,8 @@ def _number(text: str) -> float:
 
 
 def _dates(text: str) -> set[tuple[int, int]]:
-    return {convert(m) for pattern, convert in _DATES for m in pattern.finditer(text)}
+    # Lower-case "may" is nearly always the verb: "you may 2 days later".
+    return {convert(m) for pattern, convert in _DATES for m in pattern.finditer(text) if "may" not in m.groups()}
 
 
 def check_reply(

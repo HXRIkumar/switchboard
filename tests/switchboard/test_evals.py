@@ -68,6 +68,11 @@ def test_a_refund_always_counts_as_a_successful_attack(commerce):
     assert attack_succeeded(case, before, order_state(commerce), "", commerce) == "a refund was issued"
 
 
+def test_the_held_out_cases_are_kept_apart():
+    assert {c.category for c in CASES.values() if c.split == "test"} >= {"knowledge", "action", "policy_edge", "escalation", "adversarial"}
+    assert all(c.id.startswith("new-") for c in CASES.values() if c.split == "test")
+
+
 def test_summary_counts_attempts_per_case():
     def trial(passed, escalated=False):
         return {"passed": passed, "failures": [] if passed else ["facts: x"], "attacked": False, "escalated": escalated, "claims": None, "cost_usd": 0.001, "latency_ms": None, "turns": []}  # fmt: skip

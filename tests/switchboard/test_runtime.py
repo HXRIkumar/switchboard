@@ -7,6 +7,8 @@ import asyncio
 import pytest
 
 from fernhill.ports import InProcessCommerce, InProcessHelpdesk
+from switchboard.agents.graph import _verified
+from switchboard.agents.schemas import PolicyAnswer, PolicyFact
 from switchboard.agents.stubs import STUBS
 from switchboard.config import Settings
 from switchboard.llm import ModelClient, ModelError
@@ -55,6 +57,17 @@ async def test_a_quote_that_is_not_in_the_passage_counts_as_no_answer(start):
     record = await (await start(knowledge=invents)).run_turn("new@example.com", "Do gift cards expire?")
     assert record.outcome == "abstained"
     assert "don't have information" in record.reply
+
+
+@pytest.mark.parametrize(("quote", "kept"), [
+    ("Gift cards never expire and have no fees.", True),
+    ("never expire", True),
+    ("Gift cards never expire.\nThey are free.", False),
+])  # fmt: skip
+def test_quotes_are_checked_sentence_by_sentence(quote, kept):
+    answer = PolicyAnswer(facts=[PolicyFact(fact="x", passage_id="a#b", quote=quote)], answerable=True, missing=None)
+    result, dropped = _verified(answer, [{"id": "a#b", "text": "Gift cards never expire and have no fees."}])
+    assert (result["answerable"], dropped) == (kept, int(not kept))
 
 
 async def test_an_address_change_over_two_turns(start, commerce, archetypes, owner):
