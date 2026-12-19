@@ -47,7 +47,7 @@ asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 addopts = "-q --strict-markers"
 markers = [
-    "live: calls a paid API; skipped unless SWITCHBOARD_LLM_MODE=live",
+    "models: needs the local embedding model (downloaded once, then cached)",
 ]
 
 [tool.ruff]

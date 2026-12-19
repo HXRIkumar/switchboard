@@ -30,9 +30,7 @@ class Settings(BaseSettings):
     data_dir: Path = ROOT / ".switchboard"  # SQLite stores, spend ledger, downloaded models
     llm_cache_dir: Path = ROOT / "data" / "llm_cache"  # recorded model responses, committed for replay
 
-    # Where the Fernhill systems and MCP servers are. None means in-process.
-    commerce_url: str | None = None
-    helpdesk_url: str | None = None
+    # Where the two MCP servers are. None means: run them in this process.
     commerce_mcp_url: str | None = None
     helpdesk_mcp_url: str | None = None
     mcp_jwt_secret: str = "dev-only-secret-change-me-0123456789abcdef"
@@ -41,7 +39,7 @@ class Settings(BaseSettings):
     max_revisions: int = 2
     max_action_steps: int = 6
     max_writes_per_run: int = 2
-    retrieval_k: int = 5
+    retrieval_k: int = 6
 
     tracing_enabled: bool = False
 
