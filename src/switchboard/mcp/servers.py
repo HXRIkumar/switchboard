@@ -8,6 +8,7 @@ recover instead of retrying the same call. Anything unexpected is masked.
 from __future__ import annotations
 
 import json
+import logging
 from collections.abc import Awaitable
 from typing import Annotated, Any, Literal
 
@@ -18,6 +19,8 @@ from pydantic import Field
 
 from fernhill.errors import DomainError
 from switchboard.mcp.auth import claims, verifier
+
+logging.getLogger("fastmcp.server.server").setLevel(logging.CRITICAL)  # a refusal is an ordinary result here, not an error to log
 
 READ = {"readOnlyHint": True}
 WRITE = {"readOnlyHint": False, "destructiveHint": False, "idempotentHint": True}
