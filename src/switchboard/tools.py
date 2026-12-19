@@ -35,6 +35,9 @@ AGENT_TOOLS = READS | WRITES  # what a model may ever be offered
 HELPDESK = frozenset({"get_customer_context", "create_ticket", "add_message", "update_ticket", "escalate_ticket", "record_decision"})
 
 tool_sink: ContextVar[Callable[[dict], None] | None] = ContextVar("tool_sink", default=None)
+# Results this run already received before a crash, by idempotency key. A step that runs again must
+# see the world as it was: re-reading an order after its own return would look like someone else's.
+journal: ContextVar[dict[str, dict] | None] = ContextVar("tool_journal", default=None)
 
 
 @dataclass
@@ -48,6 +51,7 @@ class ToolOutcome:
     duration_ms: float = 0.0
     attempts: int = 1
     replayed: bool = False  # the store had already applied this write
+    key: str = ""
 
     def for_model(self) -> str:
         return json.dumps(self.data if self.ok else {"error": self.error}, ensure_ascii=False, separators=(",", ":"))
@@ -130,8 +134,11 @@ class Toolbox:
     async def call(self, tool: str, args: dict, principal: Principal) -> ToolOutcome:
         server: Server = "helpdesk" if tool in HELPDESK else "commerce"
         args = {k: v for k, v in args.items() if v is not None}
-        meta = {"idempotency_key": idempotency_key(principal, tool, args)}
-        outcome = ToolOutcome(uuid.uuid4().hex[:12], tool, args, ok=False)
+        key = idempotency_key(principal, tool, args)
+        if earlier := (journal.get() or {}).get(key):
+            return ToolOutcome(**earlier)
+        meta = {"idempotency_key": key}
+        outcome = ToolOutcome(uuid.uuid4().hex[:12], tool, args, ok=False, key=key)
         _emit({"type": "tool.started", "call_id": outcome.call_id, "server": server, "tool": tool, "args": args, "actor": principal.actor})
         started = time.perf_counter()
         for attempt in range(1, MAX_ATTEMPTS + 1):
