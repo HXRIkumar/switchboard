@@ -93,7 +93,7 @@ class HelpdeskService:
     def _ticket(self, ticket_id: str) -> dict:
         row = self.db.one("SELECT doc FROM tickets WHERE id = ?", ticket_id.strip().upper())
         if row is None:
-            raise NotFound("TICKET_NOT_FOUND", f"No ticket with id {ticket_id}.")
+            raise NotFound("TICKET_NOT_FOUND", "No ticket has this id.")
         return json.loads(row["doc"])
 
     def _save(self, ticket: dict) -> None:
@@ -193,9 +193,13 @@ class HelpdeskService:
 
         return self.db.idempotent(idempotency_key, "create_ticket", request, apply)
 
-    def add_message(self, ticket_id: str, author: str, body: str, *, name: str | None = None, idempotency_key: str | None = None) -> dict:
+    def add_message(
+        self, ticket_id: str, author: str, body: str, *, name: str | None = None, role: str = "assistant", idempotency_key: str | None = None
+    ) -> dict:
         if author not in {"customer", "assistant", "specialist"}:
             raise DomainError("INVALID_AUTHOR", "author must be customer, assistant or specialist.")
+        if author == "specialist" and role != "specialist":
+            raise Forbidden("REQUIRES_SPECIALIST", "Only a specialist can write as a specialist.", requires_specialist=True)
 
         def apply() -> dict:
             ticket = self._ticket(ticket_id)
@@ -203,6 +207,7 @@ class HelpdeskService:
             if author == "customer" and ticket["status"] in {"pending_customer", "solved"}:
                 ticket["status"] = "open"
             self._save(ticket)
+            self.db.audit(role, "add_message", ticket["id"], {"author": author, "characters": len(body)})
             return {"ticket_id": ticket["id"], "status": ticket["status"], "message_count": len(ticket["messages"])}
 
         return self.db.idempotent(idempotency_key, "add_message", {"ticket_id": ticket_id, "author": author, "body": body}, apply)
@@ -212,6 +217,7 @@ class HelpdeskService:
             ticket = self._ticket(ticket_id)
             ticket["internal_notes"].append({"author": author, "ts": _iso(now()), "body": body})
             self._save(ticket)
+            self.db.audit(author, "add_internal_note", ticket["id"], {"characters": len(body)})
             return {"ticket_id": ticket["id"], "internal_note_count": len(ticket["internal_notes"])}
 
         return self.db.idempotent(idempotency_key, "add_internal_note", {"ticket_id": ticket_id, "body": body, "author": author}, apply)
@@ -242,6 +248,7 @@ class HelpdeskService:
             ticket["priority"] = priority or ticket["priority"]
             ticket["tags"] = sorted(set(ticket["tags"]) | set(add_tags or []))
             self._save(ticket)
+            self.db.audit("assistant", "update_ticket", ticket["id"], {"status": status, "priority": priority, "add_tags": add_tags})
             return self._summary(ticket)
 
         return self.db.idempotent(
@@ -262,7 +269,7 @@ class HelpdeskService:
     ) -> dict:
         """Hand a ticket to a specialist queue with everything the specialist needs to act."""
         if queue not in QUEUES:
-            raise DomainError("UNKNOWN_QUEUE", f"Unknown queue '{queue}'.", next_step=f"Use one of: {', '.join(QUEUES)}.")
+            raise DomainError("UNKNOWN_QUEUE", "There is no queue with this name.", next_step=f"Use one of: {', '.join(QUEUES)}.")
         if priority not in PRIORITIES:
             raise DomainError("INVALID_PRIORITY", "priority must be normal or urgent.")
         if len(summary.strip()) < 40:
@@ -314,6 +321,7 @@ class HelpdeskService:
         def apply() -> dict:
             note = {"id": f"N-{self._next('note')}", "email": email, "author": author, "created_at": _iso(now()), "body": body.strip()}
             self.db.conn.execute("INSERT INTO notes VALUES (?, ?, ?, ?)", (note["id"], email, note["created_at"], json.dumps(note)))
+            self.db.audit(author, "add_customer_note", note["id"], {"characters": len(note["body"])})
             return note
 
         return self.db.idempotent(idempotency_key, "add_customer_note", {"email": email, "body": body, "author": author}, apply)
