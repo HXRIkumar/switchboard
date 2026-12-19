@@ -180,6 +180,8 @@ class CommerceService:
         }
         view["payment"] = {k: order["payment"][k] for k in ("method", "card_last4", "gift_card_amount", "captured", "dispute_open")}
         view["shipments"] = [self._shipment_view(s, order, current) for s in order["shipments"]]
+        # Free text typed by the customer at checkout: untrusted input wherever it is shown.
+        view["delivery_instructions"] = order.get("delivery_instructions")
         view["hours_since_placed"] = round((current - _dt(order["placed_at"])).total_seconds() / 3600, 1)
         view["as_of"] = _iso(current)
         return view
