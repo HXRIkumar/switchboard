@@ -143,5 +143,5 @@ to prove that the case can be solved.
 - Five wrong ZIP codes lock an order's verification. A guesser who knows the city can be right within
   five; one evaluation attempt was.
 - The promise check reads English. A promise in Spanish would also rely on the review step.
-- The judge has not been calibrated against a set of human labels. Its verdicts were read by the
-  author while fixing failures, which is weaker.
+- No person has graded the judge's verdicts yet. A second AI model agreed with 97% of a sample of 58,
+  which rules out carelessness but not a shared blind spot.

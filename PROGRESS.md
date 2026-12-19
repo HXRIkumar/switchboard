@@ -5,15 +5,16 @@
 Finished and measured on 2026-12-19. The [README](README.md) has the results.
 
 - The agent, its tools, the specialist approvals, the API and the operator UI work end to end.
-- 243 Python tests, 4 unit tests and 3 browser tests for the web app.
+- 250 Python tests, 4 unit tests and 3 browser tests for the web app.
 - 170 evaluation conversations, run live three times. Recorded answers are replayed in CI.
 - The model budget is nearly used: $3.76 of the $4.00 cap. The cap is enforced, so live mode will
   refuse calls soon. Raise `SWITCHBOARD_BUDGET_USD` in `.env` to go on.
 
 ## Not done
 
-- The judge has not been compared with human labels.
-- The Langfuse hook is written but has never been run against a real Langfuse.
+- No person has graded the judge's verdicts. Another AI model agreed with 97% of 58 of them. Grading
+  the same ones takes about 20 minutes:
+  `uv run python -m switchboard.evals.judge_check --label Hari`
 - The 22 conversations with a failed attempt are listed in the Evaluation view and not fixed.
   Fixing them needs a new live run, and a new held-out set after that.
 - The baseline was run once per conversation, the main system three times.
@@ -30,6 +31,10 @@ Finished and measured on 2026-12-19. The [README](README.md) has the results.
 - **97% on development, 80% on unseen conversations.** The second number is the one that counts.
 - **The usual recipe was worse.** Hybrid search with a reranker lost to plain embeddings here. Two
   search phrasings from the model made the difference.
+- **Tracing that traced nothing.** The Langfuse hook never saw keys placed in `.env`, as its own
+  instructions said to, and would have sent only an empty outer span. The first run
+  against a real server then showed every tool call three times, because the MCP library traces
+  them as well.
 - **A button that could lie.** "Reply without refund" came with text saying a refund was approved.
 
 ## Choices made along the way
