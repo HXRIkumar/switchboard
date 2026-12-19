@@ -25,6 +25,7 @@ from typing import Annotated, Any, TypedDict
 from langgraph.graph import END, START, StateGraph
 
 from fernhill.clock import now
+from switchboard import observability
 from switchboard.agents import policy, prompts
 from switchboard.agents.schemas import ActionReport, Handoff, PolicyAnswer, Reply, Review, SingleReply, Triage
 from switchboard.config import Settings
@@ -91,7 +92,8 @@ def step(name: str, fn: Callable[[State], Awaitable[dict]]) -> Callable[[State],
         _event("step.started")
         status = "error"
         try:
-            update = await fn(state)
+            with observability.step(name):
+                update = await fn(state)
             status = "ok"
             return update
         finally:

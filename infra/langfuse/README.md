@@ -14,6 +14,8 @@ LANGFUSE_PUBLIC_KEY=pk-lf-...
 LANGFUSE_SECRET_KEY=sk-lf-...
 ```
 
-Each message becomes one trace, whose id is derived from the run id, grouped by conversation. Customers appear as a hash,
+Each message becomes one trace: a span for every step, and under it the model calls with their tokens
+and cost and the tool calls. `uv run python scripts/check_langfuse.py` checks your setup end to end,
+and CI does the same against a fresh Langfuse. Traces are grouped by conversation. Customers appear as a hash,
 never an email address, and card numbers are removed before anything is sent
 (`src/switchboard/observability.py`).
