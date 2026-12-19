@@ -18,10 +18,17 @@ dependencies = [
     "aiosqlite==0.22.1",
     "numpy==2.5.5",
     "pyyaml==6.0.5",
+    "httpx==0.29.0",
+    "fastembed==0.10.0",
+    "bm25s==0.3.17",
+    "langfuse==5.3.0",
+    "tenacity>=9.2.1",
 ]
 
 [dependency-groups]
 dev = [
+    "inline-snapshot==0.38.0",
+    "locust==2.48.0",
     "pytest==9.2.0",
     "pytest-asyncio==1.5.0",
     "ruff==0.17.8",
