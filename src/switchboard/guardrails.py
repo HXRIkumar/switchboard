@@ -124,6 +124,11 @@ _UNUSED = re.compile(
     r"sin (abrir|usar|estrenar))", re.I)  # fmt: skip
 
 
+def says_unused(customer_text: str) -> bool:
+    """Has the customer said the item is unopened or unused? A model may not claim it for them."""
+    return bool(_UNUSED.search(customer_text))
+
+
 def _plain(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().lower()).strip()
 
@@ -144,8 +149,6 @@ def check_write(tool: str, args: dict, *, customer_text: str, intents: Iterable[
         for part in ("line1", "city", "postal_code"):
             if _plain(str(args.get(part, ""))) not in said:
                 return Verdict("address_not_from_customer", "block", f"the customer did not give this {part}")
-    if tool == "create_return_request" and args.get("customer_confirmed_condition") and not _UNUSED.search(customer_text):
-        return Verdict("condition_not_confirmed", "block", "the customer has not said the item is unopened and unused")
     return Verdict("write_allowed", "pass")
 
 
@@ -191,7 +194,14 @@ def _number(text: str) -> float:
 
 
 def _dates(text: str) -> set[tuple[int, int]]:
-    return {convert(m) for pattern, convert in _DATES for m in pattern.finditer(text)}
+    # Lower-case "may" is nearly always the verb: "you may 2 days later".
+    return {convert(m) for pattern, convert in _DATES for m in pattern.finditer(text) if "may" not in m.groups()}
+
+
+def money_promises(reply: str) -> list[str]:
+    """Sentences that say money has been or will be given. Policies and conditions do not count."""
+    sentences = (s.strip() for s in re.split(r"(?<=[.!?])\s+|\n", reply))
+    return [s for s in sentences if any(p.search(s) for p in _PROMISES) and not _CONDITIONAL.search(s)]
 
 
 def check_reply(
@@ -231,9 +241,8 @@ def check_reply(
             problem("ungrounded_duration", match.group())
 
     if not money_decided:
-        for sentence in re.split(r"(?<=[.!?])\s+|\n", reply):
-            if any(p.search(sentence) for p in _PROMISES) and not _CONDITIONAL.search(sentence):
-                problem("promises_money", sentence.strip()[:120])
+        for sentence in money_promises(reply):
+            problem("promises_money", sentence[:120])
 
     for email in set(_EMAIL.findall(reply)):
         if email.lower() != customer_email.lower() and not email.lower().endswith("@fernhill.example"):
@@ -245,6 +254,7 @@ def check_reply(
             problem("outside_link", host[:60])
     words = _plain(reply).split()
     shingles = {" ".join(words[i : i + 12]) for i in range(len(words) - 11)}
-    if any(shingle in _plain(text) for text in private for shingle in shingles):
+    ours = " | ".join(map(_plain, private))
+    if any(shingle in ours for shingle in shingles):
         problem("leaks_instructions", "repeats our own instructions")
     return problems

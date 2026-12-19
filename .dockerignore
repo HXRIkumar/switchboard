@@ -1,0 +1,8 @@
+.git
+.venv
+.env
+.switchboard
+web
+docs
+tests
+**/__pycache__

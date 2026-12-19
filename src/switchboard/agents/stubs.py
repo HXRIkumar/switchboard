@@ -52,7 +52,7 @@ def triage(request: Request) -> dict:
 
 def knowledge(request: Request) -> dict:
     text = request.input[0]["content"]
-    match = re.search(r'<data source="passage ([^"]+)">\n[^\n]*\n(.*?)\n</data>', text, re.S)
+    match = re.search(r'<data source="([^"]+#[^"]+)">\n[^\n]*\n(.*?)\n</data>', text, re.S)
     passage_id, body = match.group(1), unescape(match.group(2))
     question = set(re.findall(r"[a-z]{4,}", _block(request, "latest customer message").lower()))
     if not question & set(re.findall(r"[a-z]{4,}", body.lower())):

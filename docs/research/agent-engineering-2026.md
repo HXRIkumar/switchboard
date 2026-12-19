@@ -162,15 +162,14 @@ Concrete contract for every MCP tool:
 # Shape only. Names follow src/fernhill; Depends() is FastMCP's way to inject a value the
 # model never sees (verified in the FastMCP 4 tools documentation).
 @mcp.tool(
-    annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=True,
-                                idempotentHint=True, openWorldHint=False),
+    annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=True, idempotentHint=True, openWorldHint=False),
     auth=require_scopes("orders:write"),
 )
 def commerce_cancel_order(
-    order_id: str,                       # "FH-10231", as printed in the confirmation email
+    order_id: str,  # "FH-10231", as printed in the confirmation email
     reason: Literal["changed_mind", "found_cheaper", "ordered_by_mistake", "other"],
-    requester: Requester = Depends(current_requester),   # from the token, not from the model
-    idempotency_key: str = Depends(turn_scoped_key),      # minted by the harness before the call
+    requester: Requester = Depends(current_requester),  # from the token, not from the model
+    idempotency_key: str = Depends(turn_scoped_key),  # minted by the harness before the call
 ) -> CancelResult: ...
 ```
 
@@ -314,6 +313,7 @@ the checkpoint is written before the next step starts. The same re-execution app
 def plan_write(state):
     key = f"{state['thread_id']}:{state['turn']}:{action.name}:{canonical_hash(action.args)}"
     return {"pending_write": {"tool": action.name, "args": action.args, "key": key}}
+
 
 # Node 2: perform the write with the persisted key. Safe to re-run after a crash or a resume.
 async def do_write(state):
