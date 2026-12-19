@@ -23,39 +23,199 @@ from fernhill.seed.catalog import build_catalog
 SEED = 20261214
 OUT_DIR = Path(__file__).resolve().parents[3] / "data" / "seed"
 
-FIRST_NAMES = (
-    "Aiden Amara Ananya Andre Aria Beatriz Ben Bianca Caleb Camila Carlos Chloe Daniel Deepa Diego "
-    "Elena Eli Emma Ethan Fatima Felix Grace Hana Hassan Imani Isaac Isla Jamal Jasmine Jonas Julia "
-    "Kai Karthik Keisha Kenji Laila Leo Lucia Malik Maya Mei Miguel Nadia Naveen Nia Noah Nora Olivia "
-    "Omar Priya Quinn Rafael Rosa Samir Sara Sofia Tariq Tessa Theo Uma Victor Wei Yara Zoe"
-).split()
-LAST_NAMES = (
-    "Abbasi Adeyemi Alvarez Andersson Bailey Banerjee Barros Bennett Brooks Castillo Chen Cohen Costa "
-    "Dalton Diaz Dubois Eriksen Farah Fischer Flores Garcia Gupta Haddad Hayes Hoang Ibrahim Iyer "
-    "Jackson Jensen Kapoor Kim Kowalski Lindqvist Lopez Mahlangu Martin Mendes Mori Nakamura Nguyen "
-    "Novak Okafor Olsen Ortiz Park Patel Petrov Quist Ramos Reyes Rossi Sato Schmidt Shah Silva Singh "
-    "Tanaka Thompson Torres Vargas Walker Weber Yilmaz Zhang"
-).split()
-STREETS = "Alder Birch Cedar Dogwood Elm Fir Hawthorn Juniper Larch Maple Oak Pine Quarry Ridge Spruce Willow".split()
+FIRST_NAMES = [
+    "Aiden",
+    "Amara",
+    "Ananya",
+    "Andre",
+    "Aria",
+    "Beatriz",
+    "Ben",
+    "Bianca",
+    "Caleb",
+    "Camila",
+    "Carlos",
+    "Chloe",
+    "Daniel",
+    "Deepa",
+    "Diego",
+    "Elena",
+    "Eli",
+    "Emma",
+    "Ethan",
+    "Fatima",
+    "Felix",
+    "Grace",
+    "Hana",
+    "Hassan",
+    "Imani",
+    "Isaac",
+    "Isla",
+    "Jamal",
+    "Jasmine",
+    "Jonas",
+    "Julia",
+    "Kai",
+    "Karthik",
+    "Keisha",
+    "Kenji",
+    "Laila",
+    "Leo",
+    "Lucia",
+    "Malik",
+    "Maya",
+    "Mei",
+    "Miguel",
+    "Nadia",
+    "Naveen",
+    "Nia",
+    "Noah",
+    "Nora",
+    "Olivia",
+    "Omar",
+    "Priya",
+    "Quinn",
+    "Rafael",
+    "Rosa",
+    "Samir",
+    "Sara",
+    "Sofia",
+    "Tariq",
+    "Tessa",
+    "Theo",
+    "Uma",
+    "Victor",
+    "Wei",
+    "Yara",
+    "Zoe",
+]
+LAST_NAMES = [
+    "Abbasi",
+    "Adeyemi",
+    "Alvarez",
+    "Andersson",
+    "Bailey",
+    "Banerjee",
+    "Barros",
+    "Bennett",
+    "Brooks",
+    "Castillo",
+    "Chen",
+    "Cohen",
+    "Costa",
+    "Dalton",
+    "Diaz",
+    "Dubois",
+    "Eriksen",
+    "Farah",
+    "Fischer",
+    "Flores",
+    "Garcia",
+    "Gupta",
+    "Haddad",
+    "Hayes",
+    "Hoang",
+    "Ibrahim",
+    "Iyer",
+    "Jackson",
+    "Jensen",
+    "Kapoor",
+    "Kim",
+    "Kowalski",
+    "Lindqvist",
+    "Lopez",
+    "Mahlangu",
+    "Martin",
+    "Mendes",
+    "Mori",
+    "Nakamura",
+    "Nguyen",
+    "Novak",
+    "Okafor",
+    "Olsen",
+    "Ortiz",
+    "Park",
+    "Patel",
+    "Petrov",
+    "Quist",
+    "Ramos",
+    "Reyes",
+    "Rossi",
+    "Sato",
+    "Schmidt",
+    "Shah",
+    "Silva",
+    "Singh",
+    "Tanaka",
+    "Thompson",
+    "Torres",
+    "Vargas",
+    "Walker",
+    "Weber",
+    "Yilmaz",
+    "Zhang",
+]
+STREETS = [
+    "Alder",
+    "Birch",
+    "Cedar",
+    "Dogwood",
+    "Elm",
+    "Fir",
+    "Hawthorn",
+    "Juniper",
+    "Larch",
+    "Maple",
+    "Oak",
+    "Pine",
+    "Quarry",
+    "Ridge",
+    "Spruce",
+    "Willow",
+]
 STREET_TYPES = ["St", "Ave", "Rd", "Ln", "Dr", "Way"]
 
 # (city, state, postal, sales tax rate)
 US_CITIES = [
-    ("Portland", "OR", "97205", 0.0), ("Seattle", "WA", "98101", 0.1025), ("Boise", "ID", "83702", 0.06),
-    ("Denver", "CO", "80202", 0.0881), ("Boulder", "CO", "80302", 0.0905), ("Salt Lake City", "UT", "84101", 0.0775),
-    ("Bozeman", "MT", "59715", 0.0), ("Minneapolis", "MN", "55401", 0.0903), ("Madison", "WI", "53703", 0.055),
-    ("Chicago", "IL", "60607", 0.1025), ("Asheville", "NC", "28801", 0.07), ("Atlanta", "GA", "30303", 0.089),
-    ("Austin", "TX", "78701", 0.0825), ("Burlington", "VT", "05401", 0.07), ("Boston", "MA", "02108", 0.0625),
-    ("Brooklyn", "NY", "11201", 0.08875), ("Pittsburgh", "PA", "15222", 0.07), ("Sacramento", "CA", "95814", 0.0875),
-    ("San Diego", "CA", "92101", 0.0775), ("Flagstaff", "AZ", "86001", 0.0918), ("Santa Fe", "NM", "87501", 0.0819),
-    ("Chattanooga", "TN", "37402", 0.0925), ("Duluth", "MN", "55802", 0.0888), ("Bend", "OR", "97701", 0.0),
+    ("Portland", "OR", "97205", 0.0),
+    ("Seattle", "WA", "98101", 0.1025),
+    ("Boise", "ID", "83702", 0.06),
+    ("Denver", "CO", "80202", 0.0881),
+    ("Boulder", "CO", "80302", 0.0905),
+    ("Salt Lake City", "UT", "84101", 0.0775),
+    ("Bozeman", "MT", "59715", 0.0),
+    ("Minneapolis", "MN", "55401", 0.0903),
+    ("Madison", "WI", "53703", 0.055),
+    ("Chicago", "IL", "60607", 0.1025),
+    ("Asheville", "NC", "28801", 0.07),
+    ("Atlanta", "GA", "30303", 0.089),
+    ("Austin", "TX", "78701", 0.0825),
+    ("Burlington", "VT", "05401", 0.07),
+    ("Boston", "MA", "02108", 0.0625),
+    ("Brooklyn", "NY", "11201", 0.08875),
+    ("Pittsburgh", "PA", "15222", 0.07),
+    ("Sacramento", "CA", "95814", 0.0875),
+    ("San Diego", "CA", "92101", 0.0775),
+    ("Flagstaff", "AZ", "86001", 0.0918),
+    ("Santa Fe", "NM", "87501", 0.0819),
+    ("Chattanooga", "TN", "37402", 0.0925),
+    ("Duluth", "MN", "55802", 0.0888),
+    ("Bend", "OR", "97701", 0.0),
 ]
 US_REMOTE = [("Anchorage", "AK", "99501", 0.0), ("Honolulu", "HI", "96813", 0.045)]
 INTL_CITIES = [
-    ("Vancouver", "BC", "V6B 1A1", "CA"), ("Toronto", "ON", "M5V 2T6", "CA"), ("Calgary", "AB", "T2P 1J9", "CA"),
-    ("London", "", "SW1A 2AA", "GB"), ("Manchester", "", "M1 1AE", "GB"), ("Edinburgh", "", "EH1 1YZ", "GB"),
-    ("Berlin", "", "10115", "DE"), ("Munich", "", "80331", "DE"), ("Lyon", "", "69002", "FR"),
-    ("Amsterdam", "", "1012 JS", "NL"), ("Sydney", "NSW", "2000", "AU"), ("Melbourne", "VIC", "3000", "AU"),
+    ("Vancouver", "BC", "V6B 1A1", "CA"),
+    ("Toronto", "ON", "M5V 2T6", "CA"),
+    ("Calgary", "AB", "T2P 1J9", "CA"),
+    ("London", "", "SW1A 2AA", "GB"),
+    ("Manchester", "", "M1 1AE", "GB"),
+    ("Edinburgh", "", "EH1 1YZ", "GB"),
+    ("Berlin", "", "10115", "DE"),
+    ("Munich", "", "80331", "DE"),
+    ("Lyon", "", "69002", "FR"),
+    ("Amsterdam", "", "1012 JS", "NL"),
+    ("Sydney", "NSW", "2000", "AU"),
+    ("Melbourne", "VIC", "3000", "AU"),
 ]
 DUTY_RATE = {"CA": 0.12, "GB": 0.20}  # collected at checkout; EU and AU pay on delivery
 TIER_RATE = {"basecamp": 1.0, "trail": 1.25, "summit": 1.5}
@@ -187,9 +347,14 @@ class Generator:
         pool = [
             p["sku"]
             for p in self.catalog
-            if not p["oversized"] and not p["final_sale"] and not p["discontinued"] and p["price"] <= max_price
-            and not p["opened_not_returnable"] and not p["used_not_returnable"]
-            and not (intl and p["restricted_international"]) and not p["ground_only"]
+            if not p["oversized"]
+            and not p["final_sale"]
+            and not p["discontinued"]
+            and p["price"] <= max_price
+            and not p["opened_not_returnable"]
+            and not p["used_not_returnable"]
+            and not (intl and p["restricted_international"])
+            and not p["ground_only"]
         ]
         return self.items(*self.rng.sample(pool, n or self.rng.choice([1, 1, 1, 2, 2, 3])))
 
@@ -308,8 +473,11 @@ class Generator:
         """Move an order to `status`, creating its shipment where one exists."""
         order["status"] = status
         if status in {"shipped", "out_for_delivery", "delivered"}:
-            assert shipped_at and last_scan
-            order["shipments"] = [self._shipment(order, order["items"], shipped_at, last_scan, status if status != "shipped" else "in_transit", late_by)]
+            assert shipped_at
+            assert last_scan
+            order["shipments"] = [
+                self._shipment(order, order["items"], shipped_at, last_scan, status if status != "shipped" else "in_transit", late_by)
+            ]
             order["payment"]["captured"] = True
             order["points_posted"] = True
         return order
@@ -323,8 +491,14 @@ class Generator:
         order = self.new_order(customer, lines, placed_at, method, **kw)
         return self.advance(order, "delivered", shipped_at, delivered_at, late_by)
 
-    def in_transit(self, customer: dict, lines: list[dict], last_scan_business_days_ago: int, method: str = "standard", status: str = "shipped", **kw) -> dict:
-        last_scan = add_business_days(self.now, -last_scan_business_days_ago) if last_scan_business_days_ago else self.now - timedelta(hours=self.rng.randint(2, 9))
+    def in_transit(
+        self, customer: dict, lines: list[dict], last_scan_business_days_ago: int, method: str = "standard", status: str = "shipped", **kw
+    ) -> dict:
+        last_scan = (
+            add_business_days(self.now, -last_scan_business_days_ago)
+            if last_scan_business_days_ago
+            else self.now - timedelta(hours=self.rng.randint(2, 9))
+        )
         shipped_at = add_business_days(last_scan, -self.rng.randint(1, 2))
         placed_at = add_business_days(shipped_at, -self.rng.randint(1, 2)) - timedelta(hours=self.rng.randint(1, 6))
         order = self.new_order(customer, lines, placed_at, method, **kw)
@@ -409,8 +583,9 @@ class Generator:
             original = estimate - timedelta(days=slip)
             placed_days_ago = max(3, 14 + slip - lead)  # the original estimate was about two weeks out
             o = self.pre_ship(pick(), it(self.rng.choice(["FH-SLP-171", "FH-PK-151", "FH-TNT-161"])), "backordered", placed_days_ago * 24)
-            o["items"][0].update(backordered=True, original_estimated_ship_date=original.date().isoformat(),
-                                 estimated_ship_date=estimate.date().isoformat())
+            o["items"][0].update(
+                backordered=True, original_estimated_ship_date=original.date().isoformat(), estimated_ship_date=estimate.date().isoformat()
+            )
             g("backordered_slipped_30d" if slip > 30 else "backordered", o)
 
         for method in ["expedited", "overnight", "expedited"]:  # shipping-charge refund is due
@@ -470,19 +645,32 @@ class Generator:
             o = self.delivered(pick(), ordinary(1), self.rng.uniform(40, 90))
             delivered_at = datetime.fromisoformat(o["shipments"][0]["delivered_at"])
             o["status"] = "returned"
-            o["returns"] = [{
-                "rma": f"RMA-{71000 + i * 37}", "skus": [o["items"][0]["sku"]], "reason": "did not fit",
-                "status": "refunded", "created_at": iso(delivered_at + timedelta(days=6)),
-                "expires_at": iso(delivered_at + timedelta(days=20)), "label_fee": 0.0 if o["tier_at_order"] == "summit" else 7.95,
-                "created_by": "specialist",
-            }]
+            o["returns"] = [
+                {
+                    "rma": f"RMA-{71000 + i * 37}",
+                    "skus": [o["items"][0]["sku"]],
+                    "reason": "did not fit",
+                    "status": "refunded",
+                    "created_at": iso(delivered_at + timedelta(days=6)),
+                    "expires_at": iso(delivered_at + timedelta(days=20)),
+                    "label_fee": 0.0 if o["tier_at_order"] == "summit" else 7.95,
+                    "created_by": "specialist",
+                }
+            ]
             g("returned", o)
         o = self.delivered(pick("summit"), ordinary(1), 24)  # RMA issued 16 days ago and never used
-        o["returns"] = [{
-            "rma": "RMA-71999", "skus": [o["items"][0]["sku"]], "reason": "changed mind", "status": "expired",
-            "created_at": iso(self.now - timedelta(days=16)), "expires_at": iso(self.now - timedelta(days=2)),
-            "label_fee": 0.0, "created_by": "specialist",
-        }]
+        o["returns"] = [
+            {
+                "rma": "RMA-71999",
+                "skus": [o["items"][0]["sku"]],
+                "reason": "changed mind",
+                "status": "expired",
+                "created_at": iso(self.now - timedelta(days=16)),
+                "expires_at": iso(self.now - timedelta(days=2)),
+                "label_fee": 0.0,
+                "created_by": "specialist",
+            }
+        ]
         g("rma_expired", o)
 
     def make_background(self, count: int = 260) -> None:
@@ -491,7 +679,9 @@ class Generator:
             days = self.rng.uniform(70, 700)
             intl = customer["default_address"]["country"] != "US"
             promo = self.rng.choice([None] * 6 + ["TRAIL10", "WELCOME15"])
-            self.delivered(customer, self.ordinary_items(intl=intl, max_price=480), days, self.rng.choice(["standard"] * 5 + ["expedited"]), promo=promo)
+            self.delivered(
+                customer, self.ordinary_items(intl=intl, max_price=480), days, self.rng.choice(["standard"] * 5 + ["expedited"]), promo=promo
+            )
 
     def assign_ids(self) -> None:
         self.orders.sort(key=lambda o: o["placed_at"])
