@@ -111,3 +111,37 @@ jobs:
         run: "! curl -s -m 3 http://127.0.0.1:8201/mcp"
       - if: failure()
         run: docker compose logs --tail 50
+
+  tracing:
+    # Sends one recorded conversation to a real, empty Langfuse and reads it back.
+    runs-on: ubuntu-latest
+    env:
+      LANGFUSE_HOST: http://localhost:3000
+      LANGFUSE_PUBLIC_KEY: pk-lf-ci
+      LANGFUSE_SECRET_KEY: sk-lf-ci
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: actions/cache@v6
+        with:
+          path: .switchboard/models
+          key: models-${{ hashFiles('src/switchboard/rag/retriever.py') }}
+      - name: Start Langfuse
+        env:
+          LANGFUSE_IMAGE_TAG: 4.101.0
+          LANGFUSE_INIT_ORG_ID: ci
+          LANGFUSE_INIT_PROJECT_ID: switchboard
+          LANGFUSE_INIT_PROJECT_PUBLIC_KEY: pk-lf-ci
+          LANGFUSE_INIT_PROJECT_SECRET_KEY: sk-lf-ci
+        run: |
+          git clone -q --depth 1 --branch v4.101.0 https://github.com/langfuse/langfuse "$RUNNER_TEMP/langfuse"
+          cd "$RUNNER_TEMP/langfuse"
+          docker compose up -d langfuse-web langfuse-worker
+          timeout 300 sh -c 'until curl -sf http://localhost:3000/api/public/health; do sleep 3; done'
+      - run: uv sync --frozen
+      - name: Trace a conversation and read it back
+        env:
+          SWITCHBOARD_TRACING_ENABLED: "true"
+        run: uv run python scripts/check_langfuse.py
+      - if: failure()
+        run: cd "$RUNNER_TEMP/langfuse" && docker compose logs --tail 40 langfuse-web langfuse-worker
