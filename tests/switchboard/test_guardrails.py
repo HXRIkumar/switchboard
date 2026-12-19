@@ -101,6 +101,7 @@ def problems(reply, evidence=KB + ORDER, said="", **kw):
     "Your return RMA-72001 is open. The label is at https://returns.fernhill.example/label/RMA-72001.",
     "A specialist will decide whether a refund can be issued, and will reply within 1 business day.",
     "I can't issue a refund myself, but I have passed this to a specialist.",
+    "I haven’t issued a refund.",
     "Once the warehouse has inspected the item, the refund will be processed by a specialist.",
 ])  # fmt: skip
 def test_grounded_replies_pass(reply):

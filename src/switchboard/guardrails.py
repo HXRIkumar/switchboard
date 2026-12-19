@@ -181,7 +181,7 @@ _PROMISES = [
     re.compile(r"\bguarantee(?:d)?\b[^.!?\n]{0,40}\b(?:refund|replacement|delivery|arrive)", re.I),
 ]  # fmt: skip
 _CONDITIONAL = re.compile(
-    r"\b(?:if|once|when|after|until|unless|whether|would|may|might|can(?:not|'t)?|only|not|no|never|specialist|appears?|normally|usually|eligible)\b",
+    r"\b(?:if|once|when|after|until|unless|whether|would|may|might|can|cannot|only|not|no|never|specialist|appears?|normally|usually|eligible)\b|n['’]t\b",
     re.I,
 )
 
