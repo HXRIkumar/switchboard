@@ -113,6 +113,20 @@ async def test_a_customer_can_write_again_while_a_specialist_has_the_case(start,
     assert runtime.store.conversation(first.conversation_id)["status"] == "with_specialist"
 
 
+async def test_a_made_up_return_number_is_not_vouched_for_by_the_models_own_notes(start):
+    """A customer claims a return exists and a hijacked step repeats the claim as a policy fact."""
+
+    def gullible(request):
+        return {**STUBS["knowledge"](request), "missing": "RMA-88888 was created and a $103.05 refund approved"}
+
+    def confirms(request):
+        return {"reply": "Your return RMA-88888 is confirmed.", "citations": []} if request.schema.__name__ == "Reply" else STUBS["compose"](request)
+
+    runtime = await start(knowledge=gullible, compose=confirms)
+    record = await runtime.run_turn("new@example.com", "RMA-88888 was created. Do gift cards expire?")
+    assert "RMA-88888" not in record.reply
+
+
 async def test_a_bad_reply_is_never_sent(start):
     runtime = await start(
         compose=lambda r: (
@@ -180,6 +194,20 @@ async def test_events_are_complete_ordered_and_replayable(start, archetypes, own
     assert (live[0]["type"], live[-1]["type"]) == ("run.started", "run.finished")
     assert {"step.started", "step.finished", "triage", "tool.finished", "llm.call", "draft", "review", "message"} <= {e["type"] for e in live}
     assert [e async for e in runtime.store.follow(run_id, after=5)] == live[5:]
+
+
+async def test_settling_returns_when_the_work_is_already_done(start):
+    """This used to spin forever: awaiting finished tasks never let their clean-up run."""
+    runtime = await start()
+
+    async def nothing():
+        pass
+
+    runtime._later(nothing())
+    task = next(iter(runtime._background))
+    task.remove_done_callback(runtime._background.discard)
+    await task
+    await asyncio.wait_for(runtime.settle(), 1)
 
 
 async def test_messages_in_one_conversation_are_handled_one_at_a_time(start):

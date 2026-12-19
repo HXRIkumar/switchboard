@@ -57,6 +57,9 @@ def _without_scan_history(view: dict) -> dict:
     """The last scan and the derived day counts answer every tracking question; the full history only costs tokens."""
     for shipment in view["shipments"]:
         shipment.pop("events", None)
+    if "points_earned" in view:  # two bare fields read as "add these to the balance"
+        earned, posted = view.pop("points_earned"), view.pop("points_posted")
+        view["loyalty_points"] = {"earned_on_this_order": earned, "already_included_in_balance": posted}
     return view
 
 
@@ -89,7 +92,10 @@ def commerce_server(backend: Any, secret: str) -> FastMCP:
     async def check_return_eligibility(order_id: OrderId, billing_postal_code: BillingPostalCode = None) -> dict:
         """For every item on an order: whether it can be returned, why not, when its window ends, the return fee, the conditions,
         and whether the assistant may open the return or a specialist must. Always call this before talking about a specific return."""
-        return await run(backend.check_return_eligibility(order_id, **who(billing_postal_code)))
+        view = await run(backend.check_return_eligibility(order_id, **who(billing_postal_code)))
+        for item in view["items"]:  # the fee is for the label, and parcel items sent back together share one
+            item["return_label_fee"] = item.pop("return_fee")
+        return view | {"fee_note": "One label fee covers all parcel items returned together. Freight items have their own fee."}
 
     @mcp.tool(auth=read, annotations=READ)
     async def get_loyalty_status() -> dict:
@@ -114,7 +120,7 @@ def commerce_server(backend: Any, secret: str) -> FastMCP:
     ) -> dict:
         """Open a return and create its label. Only for items check_return_eligibility marks assistant_can_open, and only when the
         customer has asked for the return. It never issues a refund. Damaged, defective or wrong items go to a specialist instead."""
-        return await run(
+        opened = await run(
             backend.create_return_request(
                 order_id,
                 skus,
@@ -125,6 +131,8 @@ def commerce_server(backend: Any, secret: str) -> FastMCP:
                 **who(billing_postal_code),
             )
         )
+        opened["ship_by"] = opened.pop("expires_at")[:10]
+        return opened
 
     @mcp.tool(auth=write, annotations=WRITE)
     async def update_shipping_address(
