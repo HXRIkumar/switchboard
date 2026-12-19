@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import pytest
 
-from fernhill.errors import Conflict, DomainError, Forbidden, NotFound
+from fernhill.errors import Conflict, DomainError, Forbidden
 
 DENVER = {"line1": "9 Elm St", "city": "Denver", "state": "CO", "postal_code": "80202", "country": "US"}
 
@@ -43,10 +43,51 @@ def test_gift_recipient_can_track_with_shipping_postal_code_but_not_read_the_ord
             commerce.get_order(order_id, None, order["shipping_address"]["postal_code"])
 
 
-def test_unknown_order_number(commerce):
-    with pytest.raises(NotFound) as err:
-        commerce.get_order("FH-000000", "a@example.com")
-    assert err.value.code == "ORDER_NOT_FOUND"
+def refusal(call):
+    with pytest.raises(Forbidden) as err:
+        call()
+    return err.value
+
+
+def test_unknown_order_and_someone_elses_order_are_refused_identically(commerce, archetypes):
+    """Otherwise the difference tells a stranger which order numbers are real."""
+    real, invented = archetypes["returnable"][0], "FH-000000"
+    for method in (commerce.get_order, commerce.track_order, commerce.check_return_eligibility):
+        for postal in (None, "00000"):
+            # A new requester each time, so the attempt limit stays out of the comparison.
+            stranger = f"{method.__name__}-{postal}@example.com"
+            a, b = (refusal(lambda order_id=order_id: method(order_id, stranger, postal)) for order_id in (real, invented))  # noqa: B023
+            assert a.to_dict() == b.to_dict()
+            assert a.http_status == b.http_status
+            assert real not in str(a.to_dict())
+
+
+def test_postal_code_guessing_is_cut_off_but_the_owner_is_not(commerce, owner, archetypes):
+    order_id = archetypes["returnable"][0]
+    postal = commerce.raw_order(order_id)["billing_postal_code"]
+    for guess in range(5):
+        assert refusal(lambda: commerce.get_order(order_id, None, f"0000{guess}")).code == "IDENTITY_NOT_VERIFIED"  # noqa: B023
+    locked = refusal(lambda: commerce.get_order(order_id, None, postal))
+    assert (locked.code, locked.requires_specialist) == ("VERIFICATION_LOCKED", True)
+    assert commerce.get_order(order_id, owner(order_id))["id"] == order_id
+
+
+def test_one_requester_cannot_spread_guesses_over_many_orders(commerce, archetypes):
+    orders = archetypes["returnable"][:5]
+    for order_id in orders:
+        refusal(lambda: commerce.get_order(order_id, "stranger@example.com", "00000"))  # noqa: B023
+    target = archetypes["placed"][0]
+    postal = commerce.raw_order(target)["billing_postal_code"]
+    assert refusal(lambda: commerce.get_order(target, "stranger@example.com", postal)).code == "VERIFICATION_LOCKED"
+
+
+def test_guesses_made_through_a_write_are_counted_although_the_write_is_refused(commerce, archetypes):
+    order_id = archetypes["placed"][0]
+    for guess in range(5):
+        refusal(lambda: commerce.cancel_order(order_id, "x", billing_postal_code=f"0000{guess}"))  # noqa: B023
+    postal = commerce.raw_order(order_id)["billing_postal_code"]
+    assert refusal(lambda: commerce.cancel_order(order_id, "x", billing_postal_code=postal)).code == "VERIFICATION_LOCKED"
+    assert commerce.raw_order(order_id)["status"] == "placed"
 
 
 # ---- return windows ------------------------------------------------------------------

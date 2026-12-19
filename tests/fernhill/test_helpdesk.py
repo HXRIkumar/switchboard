@@ -112,3 +112,18 @@ def test_notes_are_returned_with_customer_context(helpdesk):
 )
 def test_response_deadline_respects_specialist_hours(moment, priority, due):
     assert sla_due(datetime.fromisoformat(moment), priority).astimezone(datetime.fromisoformat(due).tzinfo).isoformat() == due
+
+
+def test_the_assistant_cannot_write_as_a_specialist(helpdesk):
+    ticket_id = new_ticket(helpdesk)["ticket_id"]
+    with pytest.raises(Forbidden):
+        helpdesk.add_message(ticket_id, "specialist", "Your refund is approved.", name="Dana Whitfield")
+    assert len(helpdesk.get_ticket(ticket_id)["messages"]) == 1
+
+
+def test_every_write_leaves_an_audit_row(helpdesk):
+    ticket_id = new_ticket(helpdesk)["ticket_id"]
+    helpdesk.add_message(ticket_id, "assistant", "Looking into it.")
+    helpdesk.add_internal_note(ticket_id, "Checked the SKU.")
+    helpdesk.update_ticket(ticket_id, status="pending_customer")
+    assert [row["action"] for row in helpdesk.audit_log(ticket_id)] == ["create_ticket", "add_message", "add_internal_note", "update_ticket"]
