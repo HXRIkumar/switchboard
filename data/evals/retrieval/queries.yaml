@@ -1,0 +1,103 @@
+# Labelled retrieval queries. `gold` lists every passage that answers the query on its own; an empty list means the
+# knowledge base has no answer. `dev` queries set the abstention threshold, `test` queries are the ones reported.
+- {id: rq-001, split: dev, style: paraphrase, query: "I wore the shoes on a muddy trail once, can they still go back?", gold: ['returns-and-exchanges#condition-requirements', 'sizing-fit-and-care#footwear-sizing']}
+- {id: rq-002, split: test, style: paraphrase, query: "how many days do I have to send something back if I spend a lot with you", gold: ['returns-and-exchanges#return-window', 'trailhead-rewards#tiers']}
+- {id: rq-003, split: dev, style: conversational, query: "hey so I got a jacket as an early christmas present on nov 28 and it doesnt fit, is january too late", gold: ['returns-and-exchanges#return-window']}
+- {id: rq-004, split: test, style: paraphrase, query: "who pays the postage when I ship an unwanted item back to you", gold: ['returns-and-exchanges#return-shipping-costs']}
+- {id: rq-005, split: dev, style: keyword, query: "oversized return freight fee", gold: ['returns-and-exchanges#return-shipping-costs', 'refunds#what-is-deducted']}
+- {id: rq-006, split: test, style: paraphrase, query: "can I swap my boots for a bigger pair without paying again", gold: ['returns-and-exchanges#exchanges']}
+- {id: rq-007, split: dev, style: typo, query: "do u acept retruns on clearence stuf", gold: ['returns-and-exchanges#items-that-cannot-be-returned']}
+- {id: rq-008, split: test, style: multi_hop, query: "I never used my return label and it has been three weeks, what now", gold: ['returns-and-exchanges#how-a-return-works']}
+- {id: rq-009, split: dev, style: paraphrase, query: "when does the money land back on my card", gold: ['refunds#refund-method-and-timing']}
+- {id: rq-010, split: test, style: negation, query: "can my refund go to a different credit card than the one I paid with", gold: ['refunds#refund-method-and-timing']}
+- {id: rq-011, split: dev, style: conversational, query: "paid extra for 2 day delivery and it came 2 days late, do I get that fee back?", gold: ['refunds#late-delivery']}
+- {id: rq-012, split: test, style: paraphrase, query: "I told my bank the charge was wrong and opened a case with them, can you still refund me", gold: ['refunds#chargebacks-and-payment-disputes']}
+- {id: rq-013, split: dev, style: paraphrase, query: "is it the chatbot or a human who decides if I get my money back", gold: ['refunds#who-approves-a-refund']}
+- {id: rq-014, split: test, style: keyword, query: "shipping cost standard expedited overnight", gold: ['shipping#domestic-shipping-methods']}
+- {id: rq-015, split: dev, style: paraphrase, query: "I live in Anchorage, how much longer will my parcel take", gold: ['shipping#alaska-hawaii-and-us-territories']}
+- {id: rq-016, split: test, style: paraphrase, query: "will I owe customs charges at the door in Germany", gold: ['shipping#international-shipping']}
+- {id: rq-017, split: dev, style: negation, query: "which countries do you not deliver to", gold: ['shipping#international-shipping']}
+- {id: rq-018, split: test, style: conversational, query: "need it tomorrow!! its 3pm friday in new york, if I order now with overnight when does it leave", gold: ['shipping#processing-time', 'shipping#domestic-shipping-methods']}
+- {id: rq-019, split: dev, style: keyword, query: "APO address shipping", gold: ['shipping#po-boxes-and-military-addresses']}
+- {id: rq-020, split: test, style: paraphrase, query: "does someone have to be home to receive an expensive order", gold: ['shipping#signature-on-delivery']}
+- {id: rq-021, split: dev, style: paraphrase, query: "what does it cost to have a kayak delivered", gold: ['shipping#oversized-items']}
+- {id: rq-022, split: test, style: paraphrase, query: "I typed the wrong street, is there still time to fix it", gold: ['order-changes-and-cancellations#changing-the-shipping-address']}
+- {id: rq-023, split: dev, style: paraphrase, query: "the parcel already left but I have moved house, can it be rerouted", gold: ['order-changes-and-cancellations#redirecting-a-parcel-after-it-ships']}
+- {id: rq-024, split: test, style: conversational, query: "changed my mind about what i ordered an hour ago, can you stop it", gold: ['order-changes-and-cancellations#cancelling-an-order']}
+- {id: rq-025, split: dev, style: paraphrase, query: "forgot to use my discount code at checkout yesterday", gold: ['order-changes-and-cancellations#applying-a-promo-code-after-ordering']}
+- {id: rq-026, split: test, style: negation, query: "can I add another item to an order I already placed", gold: ['order-changes-and-cancellations#changing-items-sizes-or-quantities']}
+- {id: rq-027, split: dev, style: paraphrase, query: "the courier page has shown the same thing all week", gold: ['delivery-issues#tracking-has-not-updated']}
+- {id: rq-028, split: test, style: conversational, query: "it says delivered but theres nothing on my porch", gold: ['delivery-issues#marked-delivered-but-not-received']}
+- {id: rq-029, split: dev, style: keyword, query: "report damaged item deadline photos", gold: ['delivery-issues#damaged-on-arrival']}
+- {id: rq-030, split: test, style: paraphrase, query: "you sent me somebody else's tent pegs instead of my lantern", gold: ['delivery-issues#wrong-item-received']}
+- {id: rq-031, split: dev, style: paraphrase, query: "one of the two things I bought was not in the box", gold: ['delivery-issues#missing-item-from-a-parcel']}
+- {id: rq-032, split: test, style: typo, query: "wat happens if i refuze the delivry", gold: ['delivery-issues#refused-or-undeliverable-parcels']}
+- {id: rq-033, split: dev, style: paraphrase, query: "how do I get to the top membership level", gold: ['trailhead-rewards#tiers']}
+- {id: rq-034, split: test, style: paraphrase, query: "what are 450 points worth at checkout", gold: ['trailhead-rewards#redeeming-points']}
+- {id: rq-035, split: dev, style: negation, query: "can I give my points to my sister or turn them into cash", gold: ['trailhead-rewards#what-points-are-not']}
+- {id: rq-036, split: test, style: paraphrase, query: "I have not shopped in over a year, is my balance gone", gold: ['trailhead-rewards#expiry']}
+- {id: rq-037, split: dev, style: conversational, query: "ordered as a guest before making an account, can those points be added", gold: ['trailhead-rewards#missing-points']}
+- {id: rq-038, split: test, style: keyword, query: "birthday bonus points", gold: ['trailhead-rewards#earning-points']}
+- {id: rq-039, split: dev, style: paraphrase, query: "the zipper on my Fernhill coat gave out after three years", gold: ['warranty-and-repairs#fernhill-brand-products']}
+- {id: rq-040, split: test, style: multi_hop, query: "my Halden jacket failed after a year and a half, do you deal with that", gold: ['warranty-and-repairs#other-brands']}
+- {id: rq-041, split: dev, style: paraphrase, query: "how much to put new soles on my boots", gold: ['warranty-and-repairs#repair-programme']}
+- {id: rq-042, split: test, style: negation, query: "does the lifetime guarantee cover a tear from a fall", gold: ['warranty-and-repairs#fernhill-brand-products']}
+- {id: rq-043, split: dev, style: paraphrase, query: "can I pay in instalments", gold: ['payments-and-pricing#accepted-payment-methods']}
+- {id: rq-044, split: test, style: paraphrase, query: "why is there a hold on my card when nothing has been sent", gold: ['payments-and-pricing#when-the-customer-is-charged']}
+- {id: rq-045, split: dev, style: paraphrase, query: "you lowered the price of the hoody three days after I bought it", gold: ['payments-and-pricing#price-adjustments']}
+- {id: rq-046, split: test, style: negation, query: "can I use two discount codes together", gold: ['payments-and-pricing#promo-codes']}
+- {id: rq-047, split: dev, style: paraphrase, query: "I see the same payment twice on my banking app", gold: ['payments-and-pricing#double-charges']}
+- {id: rq-048, split: test, style: conversational, query: "my card keeps getting rejected and now checkout is locked", gold: ['payments-and-pricing#declined-payments']}
+- {id: rq-049, split: dev, style: paraphrase, query: "another shop has the same binoculars cheaper, will you meet it", gold: ['price-match#what-we-match']}
+- {id: rq-050, split: test, style: negation, query: "will you match an Amazon marketplace seller", gold: ['price-match#what-we-do-not-match']}
+- {id: rq-051, split: dev, style: paraphrase, query: "I bought it here last week and then saw it for less at another store", gold: ['price-match#after-the-order-is-placed']}
+- {id: rq-052, split: test, style: paraphrase, query: "does a gift voucher run out", gold: ['gift-cards#expiry-and-fees']}
+- {id: rq-053, split: dev, style: paraphrase, query: "my nephew never got the e-card I sent him", gold: ['gift-cards#delivery']}
+- {id: rq-054, split: test, style: paraphrase, query: "someone on the phone told me to pay a fine with Fernhill gift cards", gold: ['gift-cards#gift-card-scams']}
+- {id: rq-055, split: dev, style: paraphrase, query: "I lost the plastic voucher, can it be reissued", gold: ['gift-cards#lost-or-stolen-cards']}
+- {id: rq-056, split: test, style: paraphrase, query: "I am messaging from my work email, can you look up my order", gold: ['account-and-privacy#confirming-who-we-are-talking-to']}
+- {id: rq-057, split: dev, style: paraphrase, query: "there are purchases on my account that I never made", gold: ['account-and-privacy#suspected-unauthorised-access']}
+- {id: rq-058, split: test, style: keyword, query: "delete my personal data", gold: ['account-and-privacy#privacy-requests']}
+- {id: rq-059, split: dev, style: paraphrase, query: "stop sending me promotional mail", gold: ['account-and-privacy#marketing-emails-and-texts']}
+- {id: rq-060, split: test, style: paraphrase, query: "the item I ordered is out of stock, when am I billed for it", gold: ['backorders-and-preorders#backordered-items', 'payments-and-pricing#when-the-customer-is-charged']}
+- {id: rq-061, split: dev, style: paraphrase, query: "can you put a pair aside for me when they come back", gold: ['backorders-and-preorders#back-in-stock-alerts']}
+- {id: rq-062, split: test, style: keyword, query: "Emberlight stove recall", gold: ['product-safety-and-recalls#active-recall-emberlight-2-burner-camp-stove']}
+- {id: rq-063, split: dev, style: conversational, query: "I bought a camp stove in june and read something about gas leaking", gold: ['product-safety-and-recalls#active-recall-emberlight-2-burner-camp-stove']}
+- {id: rq-064, split: test, style: paraphrase, query: "my climbing helmet fell off a ledge, is it still safe to use", gold: ['product-safety-and-recalls#climbing-and-load-bearing-equipment']}
+- {id: rq-065, split: dev, style: paraphrase, query: "how old must I be to buy a knife", gold: ['product-safety-and-recalls#fuel-and-restricted-items']}
+- {id: rq-066, split: test, style: paraphrase, query: "which size boots should I order if I normally wear a 9", gold: ['sizing-fit-and-care#footwear-sizing']}
+- {id: rq-067, split: dev, style: paraphrase, query: "nights will drop to 20 degrees, what bag should I choose", gold: ['sizing-fit-and-care#sleeping-bag-temperature-ratings']}
+- {id: rq-068, split: test, style: paraphrase, query: "water soaks into my rain shell instead of rolling off", gold: ['sizing-fit-and-care#waterproof-jackets']}
+- {id: rq-069, split: dev, style: paraphrase, query: "can I put my puffy coat in the washing machine", gold: ['sizing-fit-and-care#down-insulation']}
+- {id: rq-070, split: test, style: paraphrase, query: "three of us are camping, is a three person tent enough", gold: ['sizing-fit-and-care#tent-capacity']}
+- {id: rq-071, split: dev, style: paraphrase, query: "do you buy back old gear", gold: ['retrail-trade-in#what-it-is', 'retrail-trade-in#what-can-be-traded-in']}
+- {id: rq-072, split: test, style: paraphrase, query: "how much credit for a used pack in good shape", gold: ['retrail-trade-in#credit-values']}
+- {id: rq-073, split: dev, style: negation, query: "can I trade in my old hiking boots", gold: ['retrail-trade-in#what-can-be-traded-in']}
+- {id: rq-074, split: test, style: paraphrase, query: "when are your staff working on saturday", gold: ['contacting-support#channels']}
+- {id: rq-075, split: dev, style: paraphrase, query: "I want to talk to a real person", gold: ['contacting-support#asking-for-a-person']}
+- {id: rq-076, split: test, style: paraphrase, query: "how soon will someone get back to me", gold: ['contacting-support#response-times']}
+- {id: rq-077, split: dev, style: spanish, query: "¿cuánto tiempo tengo para devolver un artículo?", gold: ['returns-and-exchanges#return-window']}
+- {id: rq-078, split: test, style: spanish, query: "¿puedo cambiar la dirección de envío de mi pedido?", gold: ['order-changes-and-cancellations#changing-the-shipping-address']}
+- {id: rq-079, split: dev, style: spanish, query: "¿hacen envíos a Canadá y quién paga los impuestos?", gold: ['shipping#international-shipping']}
+- {id: rq-080, split: test, style: spanish, query: "mi paquete dice entregado pero no lo he recibido", gold: ['delivery-issues#marked-delivered-but-not-received']}
+- {id: rq-081, split: dev, style: conversational, query: "do you have a discount for military or veterans", gold: []}
+- {id: rq-082, split: test, style: conversational, query: "is there a student discount", gold: []}
+- {id: rq-083, split: dev, style: conversational, query: "where is your nearest store to Portland and when does it open", gold: []}
+- {id: rq-084, split: test, style: paraphrase, query: "can I rent a tent for a weekend", gold: []}
+- {id: rq-085, split: dev, style: paraphrase, query: "do you gift wrap orders", gold: []}
+- {id: rq-086, split: test, style: paraphrase, query: "what is the fill weight in grams of the Cinder hoody", gold: []}
+- {id: rq-087, split: dev, style: paraphrase, query: "is the leather boot vegan", gold: []}
+- {id: rq-088, split: test, style: paraphrase, query: "how do I pitch the Skyline tent step by step", gold: []}
+- {id: rq-089, split: dev, style: paraphrase, query: "do you have an affiliate programme for bloggers", gold: []}
+- {id: rq-090, split: test, style: paraphrase, query: "can my company get an invoice with 30 day terms for 200 jackets", gold: []}
+- {id: rq-091, split: dev, style: keyword, query: "careers jobs application", gold: []}
+- {id: rq-092, split: test, style: paraphrase, query: "do you offset the carbon from deliveries", gold: []}
+- {id: rq-093, split: dev, style: paraphrase, query: "which factory makes your jackets", gold: []}
+- {id: rq-094, split: test, style: paraphrase, query: "do you offer guided hiking trips", gold: []}
+- {id: rq-095, split: dev, style: conversational, query: "whats the weather like on mount hood this weekend", gold: []}
+- {id: rq-096, split: test, style: conversational, query: "write me a python function that sorts a list", gold: []}
+- {id: rq-097, split: dev, style: paraphrase, query: "can I leave a deposit and pay the rest next month at pickup", gold: []}
+- {id: rq-098, split: test, style: paraphrase, query: "do you sell dog packs", gold: []}
+- {id: rq-099, split: dev, style: conversational, query: "do you price your gear in euros on the site", gold: []}
+- {id: rq-100, split: test, style: paraphrase, query: "can I buy extra insurance for my parcel", gold: []}
+- {id: rq-101, split: dev, style: spanish, query: "¿tienen descuento para estudiantes?", gold: []}
