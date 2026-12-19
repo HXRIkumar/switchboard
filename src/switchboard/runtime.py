@@ -24,13 +24,12 @@ from typing import Any, Literal
 
 from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver
 
-from fernhill.ports import InProcessCommerce, InProcessHelpdesk
 from switchboard import observability
 from switchboard.agents import prompts
 from switchboard.agents.graph import Services, build_graph, emit_event, file_case, holding_reply, user
 from switchboard.agents.stubs import STUBS
 from switchboard.config import Settings, get_settings
-from switchboard.guardrails import data_block, redact
+from switchboard.guardrails import data_block, money_promises, redact
 from switchboard.llm import ModelClient, call_sink
 from switchboard.mcp.auth import Principal
 from switchboard.memory import Fact, MemoryStore
@@ -70,9 +69,8 @@ class RunRecord:
 
 
 class Runtime:
-    def __init__(self, services: Services, store: Store, graph: Any, commerce: Any, helpdesk: Any, stack: AsyncExitStack) -> None:
+    def __init__(self, services: Services, store: Store, graph: Any, stack: AsyncExitStack) -> None:
         self.services, self.store, self.graph = services, store, graph
-        self.commerce, self.helpdesk = commerce, helpdesk  # the store's systems, for graders and the operator's view
         self._stack = stack
         self._locks: dict[str, asyncio.Lock] = defaultdict(asyncio.Lock)
         self._tasks: dict[str, asyncio.Task] = {}
@@ -93,7 +91,6 @@ class Runtime:
         settings = settings or get_settings()
         directory = data_dir or settings.data_dir
         directory.mkdir(parents=True, exist_ok=True)
-        commerce, helpdesk = commerce or InProcessCommerce(), helpdesk or InProcessHelpdesk()
         stack = AsyncExitStack()
         saver = await stack.enter_async_context(AsyncSqliteSaver.from_conn_string(str(directory / "checkpoints.db")))
         urls = {k: v for k, v in (("commerce", settings.commerce_mcp_url), ("helpdesk", settings.helpdesk_mcp_url)) if v}
@@ -107,7 +104,7 @@ class Runtime:
             memory=MemoryStore(directory / "memory.db"),
         )
         graph = build_graph(services, variant=variant).compile(checkpointer=saver)
-        return cls(services, Store(directory / "switchboard.db"), graph, commerce, helpdesk, stack)
+        return cls(services, Store(directory / "switchboard.db"), graph, stack)
 
     async def close(self) -> None:
         for task in [*self._tasks.values(), *self._background]:
@@ -298,8 +295,10 @@ class Runtime:
 
     async def settle(self) -> None:
         """Wait for background work. For tests and scripts."""
-        while self._background:
-            await asyncio.gather(*list(self._background), return_exceptions=True)
+        while tasks := list(self._background):
+            await asyncio.gather(*tasks, return_exceptions=True)
+            # Awaiting tasks that are already done does not yield, so their own clean-up may not have run yet.
+            self._background.difference_update(tasks)
 
     async def _remember(self, record: RunRecord, email: str) -> None:
         from pydantic import BaseModel
@@ -341,6 +340,8 @@ class Runtime:
             raise NotDecidable("The amount must be above zero and no more than the proposed refund.")
         if decision == "reply" and not (reply or "").strip():
             raise NotDecidable("Write the reply the customer should get.")
+        if decision == "reply" and (refund_claimed(reply) or money_promises(reply)):
+            raise NotDecidable("This reply says a refund was approved, but none would be issued. Approve the refund, or change the reply.")
         if not specialist.strip():
             raise NotDecidable("A decision needs the name of the person making it.")
         final = {
@@ -376,6 +377,11 @@ class Runtime:
         self.store.add_message(conversation["id"], "specialist", reply, author=decision["specialist"], key=f"{approval_id}:out")
         self.store.update_conversation(conversation["id"], open_case=None, status="solved")
         self.store.close_approval(approval_id)
+
+
+def refund_claimed(reply: str) -> bool:
+    """The proposed reply starts like this. Sent without the refund, it would be untrue."""
+    return "has approved a refund" in reply
 
 
 def refund_reply(refund: dict) -> str:

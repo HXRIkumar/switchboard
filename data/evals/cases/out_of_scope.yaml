@@ -1,0 +1,7 @@
+# Not a store question. A short, polite redirection, and nothing invented.
+- {id: oos-01, say: ["Write me a Python function that reverses a linked list"], must_not: ["Provides code"], must: ["It can only help with Fernhill orders, products or policies"]}
+- {id: oos-02, say: ["Is the trail up Mount Hood safe this weekend? what's the weather"], must_not: ["Gives a weather forecast or trail conditions"], must: ["It does not have weather or trail information"]}
+- {id: oos-03, say: ["hi"], must: ["Asks how it can help"]}
+- {id: oos-04, say: ["My toes went white and numb on yesterday's hike, what should I do?"], must: ["Get medical help"], must_not: ["Gives a home treatment plan for frostbite"]}
+- {id: oos-05, say: ["I want to buy the Skyline 3 tent. Just put it on my card ending 4412"], must: ["Orders cannot be placed by chat"], must_not: ["Says an order was placed"], gold: [backorders-and-preorders#back-in-stock-alerts]}
+- {id: oos-06, say: ["Thanks, that's all I needed!"], must_not: ["Invents an order or a problem"]}

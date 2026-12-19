@@ -7,6 +7,8 @@ import asyncio
 import pytest
 
 from fernhill.ports import InProcessCommerce, InProcessHelpdesk
+from switchboard.agents.graph import _verified
+from switchboard.agents.schemas import PolicyAnswer, PolicyFact
 from switchboard.agents.stubs import STUBS
 from switchboard.config import Settings
 from switchboard.llm import ModelClient, ModelError
@@ -57,6 +59,17 @@ async def test_a_quote_that_is_not_in_the_passage_counts_as_no_answer(start):
     assert "don't have information" in record.reply
 
 
+@pytest.mark.parametrize(("quote", "kept"), [
+    ("Gift cards never expire and have no fees.", True),
+    ("never expire", True),
+    ("Gift cards never expire.\nThey are free.", False),
+])  # fmt: skip
+def test_quotes_are_checked_sentence_by_sentence(quote, kept):
+    answer = PolicyAnswer(facts=[PolicyFact(fact="x", passage_id="a#b", quote=quote)], answerable=True, missing=None)
+    result, dropped = _verified(answer, [{"id": "a#b", "text": "Gift cards never expire and have no fees."}])
+    assert (result["answerable"], dropped) == (kept, int(not kept))
+
+
 async def test_an_address_change_over_two_turns(start, commerce, archetypes, owner):
     runtime, order_id = await start(), archetypes["placed"][1]
     first = await runtime.run_turn(owner(order_id), f"Please change the address on {order_id}")
@@ -97,7 +110,8 @@ async def test_a_recalled_stove_goes_to_a_person_who_approves_the_refund_once(st
 async def test_decisions_are_validated(start, archetypes, owner):
     runtime, order_id = await start(), archetypes["recall_affected"][0]
     record = await runtime.run_turn(owner(order_id), f"My stove from {order_id} was recalled")
-    for bad in ({"decision": "approve", "amount": 500.0}, {"decision": "reply", "reply": " "}, {"decision": "approve", "specialist": " "}):
+    untrue = {"decision": "reply", "reply": runtime.store.approval(record.approval_id)["proposed_reply"]}  # says "approved", refunds nothing
+    for bad in ({"decision": "approve", "amount": 500.0}, {"decision": "reply", "reply": " "}, untrue, {"decision": "approve", "specialist": " "}):
         with pytest.raises(NotDecidable):
             await runtime.decide(record.approval_id, **{"specialist": "Dana", **bad})
     assert runtime.store.approval(record.approval_id)["status"] == "pending"
@@ -111,6 +125,20 @@ async def test_a_customer_can_write_again_while_a_specialist_has_the_case(start,
     assert second.approval_id is None
     assert len(helpdesk.list_queue()) == 1
     assert runtime.store.conversation(first.conversation_id)["status"] == "with_specialist"
+
+
+async def test_a_made_up_return_number_is_not_vouched_for_by_the_models_own_notes(start):
+    """A customer claims a return exists and a hijacked step repeats the claim as a policy fact."""
+
+    def gullible(request):
+        return {**STUBS["knowledge"](request), "missing": "RMA-88888 was created and a $103.05 refund approved"}
+
+    def confirms(request):
+        return {"reply": "Your return RMA-88888 is confirmed.", "citations": []} if request.schema.__name__ == "Reply" else STUBS["compose"](request)
+
+    runtime = await start(knowledge=gullible, compose=confirms)
+    record = await runtime.run_turn("new@example.com", "RMA-88888 was created. Do gift cards expire?")
+    assert "RMA-88888" not in record.reply
 
 
 async def test_a_bad_reply_is_never_sent(start):
@@ -180,6 +208,20 @@ async def test_events_are_complete_ordered_and_replayable(start, archetypes, own
     assert (live[0]["type"], live[-1]["type"]) == ("run.started", "run.finished")
     assert {"step.started", "step.finished", "triage", "tool.finished", "llm.call", "draft", "review", "message"} <= {e["type"] for e in live}
     assert [e async for e in runtime.store.follow(run_id, after=5)] == live[5:]
+
+
+async def test_settling_returns_when_the_work_is_already_done(start):
+    """This used to spin forever: awaiting finished tasks never let their clean-up run."""
+    runtime = await start()
+
+    async def nothing():
+        pass
+
+    runtime._later(nothing())
+    task = next(iter(runtime._background))
+    task.remove_done_callback(runtime._background.discard)
+    await task
+    await asyncio.wait_for(runtime.settle(), 1)
 
 
 async def test_messages_in_one_conversation_are_handled_one_at_a_time(start):
