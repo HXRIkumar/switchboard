@@ -33,6 +33,13 @@ ROUTES: dict[str, tuple[str, Literal["normal", "urgent"]]] = {
 }  # fmt: skip
 
 
+# Requests that cannot be answered well from order data alone, so the policy library is always searched.
+NEEDS_POLICY = {
+    "missing_parcel", "refund_request", "late_delivery", "price_adjustment", "price_match", "recall", "product_question", "policy_question",
+    "damaged_or_wrong_item", "warranty", "payment_problem", "account_change", "return_request",
+}  # fmt: skip
+
+
 @dataclass(frozen=True)
 class Refund:
     """A refund for a specialist to approve, with the amount worked out from the order."""
@@ -60,14 +67,22 @@ def _is_lost(shipment: dict, says_not_received: bool) -> bool:
 
 
 def escalation_reason(*, triage: dict, report: dict | None, tool_results: list[dict]) -> str | None:
-    """Why a specialist must take this case, or None."""
+    """Why a specialist must take this case, or None.
+
+    In order: what the customer said outright, what the tracking data shows, what a tool refused, and
+    last what the model asked for, which counts only if the tool data does not contradict it.
+    """
     if triage["escalation"] != "none":
         return triage["escalation"]
     intents = set(triage["intents"])
-    found = parcels(tool_results)
-    about_delivery = intents & {"order_status", "missing_parcel"}
-    if about_delivery and any(_is_lost(s, "missing_parcel" in intents) for s in found):
+    shipments = parcels(tool_results)
+    orders = [*_latest(tool_results, "get_order").values(), *_latest(tool_results, "track_order").values()]
+    items = [i for r in _latest(tool_results, "check_return_eligibility").values() for i in r["items"]]
+
+    if intents & {"order_status", "missing_parcel"} and any(_is_lost(s, "missing_parcel" in intents) for s in shipments):
         return "lost_parcel"
+    if "return_request" in intents and any(i["reason_code"] == "PAYMENT_DISPUTE_OPEN" for i in items):
+        return "payment_dispute"
     for result in tool_results:
         error = result["error"]
         if error and error["requires_specialist"]:
@@ -76,17 +91,21 @@ def escalation_reason(*, triage: dict, report: dict | None, tool_results: list[d
             return {"cancel_order": "cancel_review", "update_shipping_address": "redirect"}.get(result["tool"], "return_review")
 
     claimed = (report or {}).get("needs_specialist", "none")
-    if claimed == "none":
-        return None
-    if claimed == "lost_parcel" and found and "missing_parcel" not in intents:
-        return None  # the tracking data says it is too early
-    if claimed == "lost_parcel" and found and all(s["delivered_at"] and s["hours_since_delivery"] <= NOT_RECEIVED_AFTER_HOURS for s in found):
-        return None
-    if claimed == "recall" and not any(i["sku"] == RECALLED_SKU for o in _latest(tool_results, "get_order").values() for i in o["items"]):
-        return None
-    if claimed == "late_delivery" and found and not any(s.get("delivered_late_by_business_days") for s in found):
-        return None
-    return claimed
+    supported_by_data = {
+        "none": False,
+        # With tracking data at hand, the rule above has already decided. Only a missing item is left for a person to judge.
+        "lost_parcel": not shipments or ("missing_parcel" in intents and not any(_is_recent_delivery(s) for s in shipments)),
+        "recall": any(i["sku"] == RECALLED_SKU for o in orders for i in o.get("items", [])),
+        "late_delivery": not shipments or any(s.get("delivered_late_by_business_days") for s in shipments),
+        "return_review": any(i["reason_code"] == "REQUIRES_SPECIALIST" for i in items),
+        "cancel_review": any(o["status"] == "processing" or o.get("payment", {}).get("method") == "pay_in_4" for o in orders),
+        "redirect": any(o["status"] == "shipped" for o in orders),
+    }
+    return claimed if supported_by_data.get(claimed, True) else None
+
+
+def _is_recent_delivery(shipment: dict) -> bool:
+    return bool(shipment["delivered_at"]) and shipment["hours_since_delivery"] <= NOT_RECEIVED_AFTER_HOURS
 
 
 def proposed_refund(reason: str, tool_results: list[dict]) -> Refund | None:

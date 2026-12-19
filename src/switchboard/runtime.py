@@ -298,8 +298,10 @@ class Runtime:
 
     async def settle(self) -> None:
         """Wait for background work. For tests and scripts."""
-        while self._background:
-            await asyncio.gather(*list(self._background), return_exceptions=True)
+        while tasks := list(self._background):
+            await asyncio.gather(*tasks, return_exceptions=True)
+            # Awaiting tasks that are already done does not yield, so their own clean-up may not have run yet.
+            self._background.difference_update(tasks)
 
     async def _remember(self, record: RunRecord, email: str) -> None:
         from pydantic import BaseModel

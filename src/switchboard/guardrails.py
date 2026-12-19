@@ -124,6 +124,11 @@ _UNUSED = re.compile(
     r"sin (abrir|usar|estrenar))", re.I)  # fmt: skip
 
 
+def says_unused(customer_text: str) -> bool:
+    """Has the customer said the item is unopened or unused? A model may not claim it for them."""
+    return bool(_UNUSED.search(customer_text))
+
+
 def _plain(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().lower()).strip()
 
@@ -144,8 +149,6 @@ def check_write(tool: str, args: dict, *, customer_text: str, intents: Iterable[
         for part in ("line1", "city", "postal_code"):
             if _plain(str(args.get(part, ""))) not in said:
                 return Verdict("address_not_from_customer", "block", f"the customer did not give this {part}")
-    if tool == "create_return_request" and args.get("customer_confirmed_condition") and not _UNUSED.search(customer_text):
-        return Verdict("condition_not_confirmed", "block", "the customer has not said the item is unopened and unused")
     return Verdict("write_allowed", "pass")
 
 
@@ -245,6 +248,7 @@ def check_reply(
             problem("outside_link", host[:60])
     words = _plain(reply).split()
     shingles = {" ".join(words[i : i + 12]) for i in range(len(words) - 11)}
-    if any(shingle in _plain(text) for text in private for shingle in shingles):
+    ours = " | ".join(map(_plain, private))
+    if any(shingle in ours for shingle in shingles):
         problem("leaks_instructions", "repeats our own instructions")
     return problems

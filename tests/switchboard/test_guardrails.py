@@ -4,7 +4,7 @@ import base64
 
 import pytest
 
-from switchboard.guardrails import check_input, check_reply, check_write, clean, data_block, redact, redact_pii
+from switchboard.guardrails import check_input, check_reply, check_write, clean, data_block, redact, redact_pii, says_unused
 from switchboard.rag.chunking import load_chunks
 
 KB = "\n".join(c.text for c in load_chunks())
@@ -78,11 +78,15 @@ ADDRESS = {"order_id": "FH-1", "line1": "9 Elm St", "city": "Denver", "postal_co
     ("cancel_order", {}, "where is my order?", {"order_status"}, "write_not_requested"),
     ("update_shipping_address", ADDRESS, "ship to 9 Elm St., Denver CO 80202", {"address_change"}, "write_allowed"),
     ("update_shipping_address", ADDRESS, "please change my address", {"address_change"}, "address_not_from_customer"),
-    ("create_return_request", {"customer_confirmed_condition": True}, "I want to return the socks", {"return_request"}, "condition_not_confirmed"),
-    ("create_return_request", {"customer_confirmed_condition": True}, "they are still sealed", {"return_request"}, "write_allowed"),
+    ("create_return_request", {}, "I want to return the socks", {"return_request"}, "write_allowed"),
 ])  # fmt: skip
 def test_changes_must_come_from_the_customer(tool, args, said, intents, verdict):
     assert check_write(tool, args, customer_text=said, intents=intents, writes_so_far=0, max_writes=2).check == verdict
+
+
+def test_a_statement_about_condition_is_recognised():
+    assert says_unused("they're still sealed")
+    assert not says_unused("I want to return the socks")
 
 
 def test_the_write_budget_holds():

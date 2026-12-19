@@ -27,7 +27,7 @@ from fernhill.clock import now
 from switchboard.agents import policy, prompts
 from switchboard.agents.schemas import ActionReport, Handoff, PolicyAnswer, Reply, Review, SingleReply, Triage
 from switchboard.config import Settings
-from switchboard.guardrails import Verdict, _plain, check_input, check_reply, check_write, clean, data_block, redact
+from switchboard.guardrails import Verdict, _plain, check_input, check_reply, check_write, clean, data_block, redact, says_unused
 from switchboard.llm import ModelClient
 from switchboard.mcp.auth import Principal
 from switchboard.memory import MemoryStore
@@ -136,10 +136,15 @@ def facts_blocks(state: State) -> list[str]:
 
 
 def evidence_text(state: State) -> str:
-    """What the reply check accepts as a source for numbers, dates and ids."""
+    """What the reply check accepts as a source for numbers, dates and ids.
+
+    Only policies, tool results and replies that already passed this check. Nothing a model wrote in
+    this run counts: its notes can repeat what an attacker claimed, and would vouch for it here.
+    """
     passages = "\n".join(p["text"] for p in state.get("passages", []))
     said_before = "\n".join(m["body"] for m in state["history"] if m["role"] != "customer")
-    return "\n".join([passages, said_before, *facts_blocks({**state, "report": None})])
+    checked = {**state, "report": None, "policy_answer": None}
+    return "\n".join([passages, said_before, *facts_blocks(checked)])
 
 
 def build_graph(s: Services, *, variant: str = "team") -> StateGraph:
@@ -173,6 +178,7 @@ def build_graph(s: Services, *, variant: str = "team") -> StateGraph:
     async def triage(state: State) -> dict:
         done = await s.model.complete("triage", instructions=prompts.TRIAGE, input=[user(conversation_block(state))], schema=Triage)
         result = done.parsed.model_dump()
+        result["needs_knowledge"] |= bool(policy.NEEDS_POLICY & set(result["intents"]))
         _event("triage", **result)
         return {"triage": result}
 
@@ -199,6 +205,16 @@ def build_graph(s: Services, *, variant: str = "team") -> StateGraph:
 
     async def guarded_call(state: State, name: str, args: dict, results: list[dict], intents: list[str]) -> dict:
         """Run a tool for a model, after checking any change against the customer's own words."""
+        if args.get("customer_confirmed_condition") and not says_unused(customer_text(state)):
+            args = {**args, "customer_confirmed_condition": False}  # the store asks for it where it matters
+            _event(
+                "guardrail",
+                stage="write",
+                tool=name,
+                check="condition_not_confirmed",
+                verdict="flag",
+                detail="removed a confirmation the customer did not give",
+            )
         if name in WRITES:
             writes = sum(r["tool"] in WRITES and r["ok"] for r in results)
             verdict = check_write(
