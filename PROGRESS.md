@@ -3,36 +3,44 @@
 Running log of the build. Newest entries at the top. Questions for Hari are in their own
 section so they are easy to find.
 
-## Status: paused early, not finished
+## Status: foundation done, agent not built yet
 
-The session hit its usage limit about an hour and a half in, so the overnight build stopped
-far short of the goal. What exists is solid and tested, but it is the foundation only.
+There is no working agent yet. The store it will serve, the interfaces and most of the
+research are done. Stopped on 2026-12-19 at Hari's request to save tokens.
 
-**Done and pushed**
+**On `main`, tested (79 tests pass)**
 
-- Fernhill, the fictional store: 16 policy documents, 64 products, 160 customers, 404 orders
-  (144 built to sit on either side of a policy line), 110 past tickets.
-- The commerce system and the helpdesk/CRM as rules engines with idempotent writes, role
-  checks and a frozen clock. 74 passing tests. Merged as PR #1.
-- Python project on 3.13 with pinned dependencies and a lockfile (branch
-  `chore/project-scaffold`, not merged yet).
-- The knowledge-base chunker (106 section-level chunks with stable ids).
-- Research on six of seven topics, summarised under "Research findings" below.
+- Fernhill, the fictional store: 16 policy documents, 64 products, 160 customers, 404 orders,
+  110 past tickets.
+- The commerce system and the helpdesk as rules engines: role checks, idempotent writes,
+  audit log, frozen clock.
+- Security fixes found by the research: unknown orders and other people's orders get the same
+  refusal, wrong postal codes are limited to five, the assistant cannot write as a specialist.
+- The async ports, the settings, and the knowledge-base chunker (106 chunks).
+- `docs/contracts.md`: who builds what and the exact interfaces between components.
+- `docs/research/`: agent engineering, agent security, evaluation practice, human-in-the-loop,
+  prompting for gpt-6-luna, support agents in production.
 
-**Not started**
+**On `wip/platform-components`, unfinished and untested**
 
-- docs/DESIGN.md, the MCP servers, the LangGraph agents, retrieval, memory, guardrails.
-- The eval suite, the 100+ conversation test set, CI, the load test.
-- Langfuse, the web UI, and the real README with numbers.
-- No OpenAI credit has been spent beyond two one-line test calls.
+- Parts of the HTTP API models, the eval dataset loader and runner, the fault injector, the
+  web app scaffold, a Dockerfile, and 16 red-team attack cases that have no runner yet.
 
-## Questions for Hari
+**Not started or not landed**
 
-1. Your global instructions point to an Obsidian vault at `~/Documents/Obsidian Vault`. That
-   folder does not exist on this Mac, so nothing was captured there. Where is the vault?
-2. "Jev" is most likely TypeSafe AI's decision model (returns typed choices and probabilities,
-   not text). It needs a new paid account, so the plan is an optional, off-by-default backend.
-   Say if you want it left out entirely or want to create the account.
+- MCP servers, LLM layer, retrieval, guardrails, memory, the LangGraph agent and approvals.
+- The 100+ evaluation conversations, any evaluation numbers, CI, load test, Langfuse setup.
+- `docs/DESIGN.md`, the retrieval and reliability research, and the real README.
+
+**Next, in this order, one at a time:** LLM layer, MCP servers and tools, retrieval, guardrails,
+then the agent graph. Section 2 of the contracts is the checklist. Almost none of the OpenAI
+credit has been used.
+
+## Settled with Hari
+
+- No Obsidian vault on this Mac (probably deleted), so nothing is captured there.
+- Jev is left out.
+- `gpt-6-luna` is the agent model.
 
 ## Research findings (verified against PyPI and the OpenAI model list on 2026-12-19)
 
@@ -68,6 +76,7 @@ far short of the goal. What exists is solid and tested, but it is the foundation
 
 - 03:35 Created the project folder with a git-ignored `.env`; verified the OpenAI key works without printing it.
 - 03:50 Created the public GitHub repository and pushed the first commit.
+- 11:50 Stopped the parallel build at Hari's request; see "Status".
 - 05:10 Usage limit reached; work paused. See "Status" at the top.
 - 04:55 Set up the Python project on 3.13 with pinned dependencies; wrote the KB chunker.
 - 04:30 Merged PR #1: the store, its policies, both mock systems, 74 tests.
