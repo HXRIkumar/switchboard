@@ -1,5 +1,9 @@
 # Switchboard
 
+[![CI](https://github.com/HXRIkumar/switchboard/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/HXRIkumar/switchboard/actions/workflows/ci.yml)
+![Python 3.13](https://img.shields.io/badge/python-3.13-3776AB?logo=python&logoColor=white)
+[![MIT licence](https://img.shields.io/badge/licence-MIT-2ea44f)](LICENSE)
+
 An AI support agent for an online store that can look up and change real orders, and knows when to
 hand over to a person. It is built for the conditions that break demos: vague messages, systems
 that time out, a process that dies halfway, and customers who lie.
@@ -9,7 +13,9 @@ system, decide in code whether a person must take it, write a reply, check it ag
 Refunds are never the model's to give. The store, its policies and its customers are made up; the
 two systems behind it are working code.
 
-![The inbox, with a recall waiting for a specialist](docs/images/inbox.jpg)
+![A customer asks to return trousers, the agent answers from the store's policy, the trace shows each step, and the Evaluation view shows the published results](docs/images/demo.gif)
+
+<sub>Recorded from a fresh `make api`, `make web` and `make demo` run. The model is the rule-based stand-in here, so the reply wording is simple; the trace and the evaluation numbers are real.</sub>
 
 ## Results
 
@@ -61,6 +67,8 @@ make api     # in one terminal
 make web     # in another, then open http://localhost:3000
 make demo    # fills the inbox
 ```
+
+![The inbox, with a recall waiting for a specialist](docs/images/inbox.jpg)
 
 For the real model, put `OPENAI_API_KEY` and `SWITCHBOARD_LLM_MODE=live` in `.env`
 ([.env.example](.env.example) has the rest). A conversation costs about a tenth of a cent, and no
