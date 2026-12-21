@@ -49,6 +49,7 @@ class Store:
             CREATE TABLE IF NOT EXISTS approvals (
                 id TEXT PRIMARY KEY, conversation_id TEXT NOT NULL, run_id TEXT NOT NULL, status TEXT NOT NULL, "case" TEXT NOT NULL,
                 proposed_reply TEXT, decision TEXT, created_at TEXT NOT NULL, decided_at TEXT);
+            CREATE TABLE IF NOT EXISTS published (run_id TEXT PRIMARY KEY) WITHOUT ROWID;
             """
         )
         self._waiting: dict[str, set[asyncio.Event]] = {}
@@ -123,6 +124,14 @@ class Store:
             "SELECT * FROM runs WHERE (? IS NULL OR conversation_id = ?) AND (? IS NULL OR status = ?) ORDER BY rowid DESC LIMIT ?",
             conversation_id, conversation_id, status, status, limit,
         )  # fmt: skip
+
+    def unpublished(self, limit: int = 200) -> list[dict]:
+        """Finished runs the feedback loop has not been told about yet, oldest first."""
+        return self._all("SELECT * FROM runs WHERE status != 'running' AND id NOT IN (SELECT run_id FROM published) ORDER BY rowid LIMIT ?", limit)
+
+    def mark_published(self, run_ids: list[str]) -> None:
+        with self._lock:
+            self._db.executemany("INSERT OR IGNORE INTO published VALUES (?)", [(r,) for r in run_ids])
 
     # ---- events ------------------------------------------------------------------------
 
