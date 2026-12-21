@@ -26,6 +26,9 @@ dependencies = [
     "python-dotenv>=1.2.4",
 ]
 
+[project.optional-dependencies]
+loop = ["confluent-kafka==2.16.2", "psycopg[binary]==3.3.10"]
+
 [dependency-groups]
 dev = [
     "inline-snapshot==0.38.0",
@@ -46,9 +49,10 @@ packages = ["src/switchboard", "src/fernhill"]
 testpaths = ["tests"]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
-addopts = "-q --strict-markers"
+addopts = "-q --strict-markers -m 'not loop'"
 markers = [
     "models: needs the local embedding model (downloaded once, then cached)",
+    "loop: needs Kafka and PostgreSQL (make loop-up)",
 ]
 
 [tool.ruff]
