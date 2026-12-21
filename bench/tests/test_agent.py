@@ -9,7 +9,7 @@ os.environ.setdefault("TAU2_DATA_DIR", "/nonexistent")
 from tau2.data_model.message import AssistantMessage, ToolCall, UserMessage
 
 from switchboard_bench import agent as module
-from switchboard_bench.agent import TRANSFER, GuardedAgent
+from switchboard_bench.agent import TRANSFER, GuardedAgent, PromptOnlyAgent
 
 
 def says(text):
@@ -31,7 +31,7 @@ def verdict(kind, problem=""):
 
 @pytest.fixture
 def converse(monkeypatch):
-    def run(script, customer="cancel W1000, yes please"):
+    def run(script, customer="cancel W1000, yes please", kind=GuardedAgent):
         requests = []
 
         def generate(**kwargs):
@@ -40,7 +40,7 @@ def converse(monkeypatch):
 
         monkeypatch.setattr(module, "generate", generate)
         tool = types.SimpleNamespace(name="cancel", openai_schema={"function": {"description": "d"}})
-        agent = GuardedAgent(tools=[tool], domain_policy="p", llm="m", llm_args={})
+        agent = kind(tools=[tool], domain_policy="p", llm="m", llm_args={})
         reply, state = agent.generate_next_message(UserMessage(role="user", content=customer), agent.get_init_state())
         assert not script, "the agent asked for less than the test expected"
         return reply, state, requests
@@ -82,3 +82,9 @@ def test_a_justified_transfer_goes_through(converse):
 def test_an_unreadable_review_does_not_block(converse):
     reply, _, _ = converse([calls("cancel", order_id="W1000"), says("hmm")])
     assert reply.tool_calls[0].name == "cancel"
+
+
+def test_the_prompt_only_agent_has_the_same_instructions_and_no_checks(converse):
+    reply, _, requests = converse([calls("cancel", order_id="W9999")], kind=PromptOnlyAgent)
+    assert reply.tool_calls[0].name == "cancel"
+    assert requests[0]["messages"][0].content == GuardedAgent(tools=[], domain_policy="p", llm="m", llm_args={}).system_prompt
