@@ -1,0 +1,73 @@
+# Switchboard v2: plan
+
+v1 answers "does this work on the store I built?". v2 answers three harder questions:
+
+1. Does the design hold up on a public benchmark that I did not write?
+2. How much of the work can a small open model do, and what does that save?
+3. Can the whole thing be run, metered and improved like a service?
+
+## Rules
+
+- Every number is measured here, with its sample size and a 95% interval. Losses are reported.
+- **Test tasks stay unseen.** τ²-bench publishes a split: 178 training tasks and 100 test tasks
+  (retail 74/40, airline 30/20, telecom 74/40). Prompts, checks and training data come from the
+  training tasks only. 40 of those are set aside as a development set, so 138 can supply training
+  data. The test tasks are run once the system is frozen.
+- One change per pull request, with CI.
+- A component stays only if it does a job. The reasons are in [ADR.md](ADR.md).
+
+## Milestones
+
+| | Milestone | Done when |
+| --- | --- | --- |
+| M1 | τ²-bench adapter, single-agent baseline | Baseline pass^1 to pass^8 on the 100 test tasks |
+| M2 | Switchboard's guarded agent on τ²-bench | Same tasks and simulated customer, paired comparison, failures sorted by cause |
+| M3 | Fine-tuned 4B model | Tuned against untuned, with 25%, 50% and 100% of the data; weights and model card published |
+| M4 | Conduit, the gateway, in Go | Routing, fallback, budgets, streaming and traces; overhead measured |
+| M5 | Small model first, large model as fallback | Share handled by the small model against task success and cost |
+| M6 | Kafka feedback loop | Each turn is an event; costs metered, live samples graded, reviewed cases exported |
+| M7 | Kubernetes on k3d, load test | Throughput and latency at 1, 8, 32 and 64 users |
+
+M1 to M4 come first. M5 needs M3 and M4. M6 and M7 follow.
+
+## What a run costs
+
+Measured on 2026-12-22: 30 conversations, 5 training tasks per domain, at low and at medium
+reasoning effort, with `gpt-6-luna` as both the agent and the simulated customer.
+
+| | Measured |
+| --- | --- |
+| Model cost per conversation | about $0.002 (list prices, computed from token usage) |
+| Input tokens served from the provider's cache | 80% to 93%, by domain |
+| Time per conversation | 29 to 49 s, by domain |
+
+This was a cost check. The sample is too small to say anything about quality.
+
+| Budget | Hard limit |
+| --- | --- |
+| OpenAI API | $9 |
+| Colab | 55 compute units |
+
+## GPU jobs
+
+Hours are estimates until a small sample of each job has been timed.
+
+| Job | GPU | Hours | Units | If there is no A100 |
+| --- | --- | --- | --- | --- |
+| Try every job on a tiny sample | T4 | 1 | 1.5 | |
+| Teacher conversations, Qwen3.8-27B | A100 40 GB | 3 | 16 | 4-bit teacher on an L4, 14 units |
+| Train the 4B model three times | A100 40 GB | 2.5 | 13.5 | L4, 20 units |
+| Run the tuned and untuned model on the test tasks | L4 | 6 | 10 | |
+| Load test | L4 | 1.5 | 2.5 | |
+
+Runs save checkpoints and can be resumed, because a session can end at any time.
+
+## Risks
+
+| Risk | What I do about it |
+| --- | --- |
+| The extra steps do not beat a single agent on tasks I did not write | Report it. The failure analysis is useful either way |
+| The simulated customer makes mistakes that count against the agent | Label those failures separately, and repeat a sample with a stronger simulator |
+| Scores are not comparable with the public leaderboard | It uses other simulator models. Compare only runs made here under equal conditions |
+| No A100, or a session that ends early | L4 fallback, checkpoints |
+| Training data teaches the teacher's mistakes | Keep only conversations the benchmark scored as solved |
