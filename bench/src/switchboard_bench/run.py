@@ -32,10 +32,12 @@ def run_one(a: argparse.Namespace) -> None:
     from tau2.data_model.simulation import TextRunConfig
     from tau2.run import run_domain
 
+    from switchboard_bench import customer
     from switchboard_bench.agent import register
     from switchboard_bench.meter import Meter
 
     register()
+    customer.install()
     llm_utils.completion = Meter(WORK / "spend.jsonl", a.cap, a.name).wrap(llm_utils.completion)
 
     def args(effort: str) -> dict:

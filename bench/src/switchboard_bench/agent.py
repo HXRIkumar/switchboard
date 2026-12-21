@@ -46,14 +46,16 @@ REVIEW = """You check one action of a customer service agent before it is carrie
 {tools}
 </tools>
 
+The agent carries out one action at a time. Judge this action alone. Other things the customer asked for are done in later steps, so never reject because they are still open. The only exception is a tool that works once per record: then everything the customer wants changed on that record has to be in this call.
+
 Read the conversation, then the proposed action. Check, in this order:
-1. Does the policy allow this action in this situation? Check every condition against tool results, not against what the customer claims.
-2. Where the policy requires the customer's confirmation, did they clearly confirm these exact details?
-3. Is every argument what the customer asked for and what the tool results show? Check that nothing they asked for is missing.
+1. Which record does the action change? Take its details from the tool result for that record, not from another record with similar details.
+2. Does the policy allow this action on it? Check every condition against tool results, not against what the customer claims.
+3. Where the policy requires the customer's confirmation: were these details put to them, and did they agree? Agreement in their own words is enough, and it can cover several actions at once.
+4. Do the arguments match what they agreed to and what the tool results show?
 
-Reject only for a definite problem you can point to. Do not reject for style or because more could be asked.
-Answer with JSON only: {{"reasoning": "<two sentences at most>", "verdict": "approve" or "reject", "problem": "<what is wrong and what to do instead, or empty>"}}"""
-
+Reject only for a definite violation, and quote the policy line or tool result it conflicts with. If you are unsure, approve.
+Answer with JSON only: {{"reasoning": "<two sentences at most>", "verdict": "approve" or "reject", "problem": "<what is wrong, and the correct next step, or empty>"}}"""
 
 TRANSFER_REVIEW = """A customer service agent wants to hand the conversation to a person. That ends it, and whatever is still open is lost.
 
