@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help install check test api web demo eval-live eval-replay eval-retrieval loadtest
+.PHONY: help install check test api web demo eval-live eval-replay eval-retrieval loadtest loop-up loop-chaos
 
 help: ## List the targets
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "%-16s %s\n", $$1, $$2}'
@@ -37,3 +37,9 @@ eval-retrieval: ## Compare retrieval methods (uses recorded phrasings)
 
 loadtest: ## Load test a running stub-mode API
 	uv run locust -f loadtest/locustfile.py --headless --host http://127.0.0.1:8000 -u 40 -r 4 -t 60s --only-summary
+
+loop-up: ## Start Kafka and PostgreSQL for the feedback loop
+	docker compose -f docker-compose.loop.yml up -d --wait
+
+loop-chaos: ## Kill the loop's workers at random and check that nothing is lost or counted twice
+	uv run --extra loop python scripts/loop_chaos.py
