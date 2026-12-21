@@ -46,7 +46,7 @@ def run_one(a: argparse.Namespace) -> None:
         return {"api_base": a.api_base, "api_key": "none", "temperature": 0.7, "top_p": 0.8, "max_tokens": 4096, "extra_body": extra}
 
     agent_args = served(a.thinking) if a.api_base else args(a.effort)
-    user_args, scoring = args("low"), {}
+    user_args, scoring = args(a.user_effort), {}
     if a.self_contained:
         # Training data: the served model also plays the customer and grades, so no other model's text is involved.
         from tau2.evaluator import evaluator_nl_assertions as nl
@@ -91,6 +91,7 @@ def main() -> None:
     p.add_argument("--thinking", action="store_true", help="let a served model think before each step")
     p.add_argument("--self-contained", action="store_true", help="the served model also plays the customer and grades")
     p.add_argument("--user-model", default=LUNA)
+    p.add_argument("--user-effort", default="medium", help="at low effort the simulated customer often strays from its script")
     p.add_argument("--concurrency", type=int, default=10, help="conversations at once, per domain")
     p.add_argument("--cap", type=float, default=9.0, help="total USD across all runs; nothing is sent beyond it")
     a = p.parse_args()
