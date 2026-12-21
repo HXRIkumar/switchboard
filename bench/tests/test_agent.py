@@ -1,0 +1,84 @@
+"""The guarded agent's control flow, with the model replaced by a script."""
+
+import os
+import types
+
+import pytest
+
+os.environ.setdefault("TAU2_DATA_DIR", "/nonexistent")
+from tau2.data_model.message import AssistantMessage, ToolCall, UserMessage
+
+from switchboard_bench import agent as module
+from switchboard_bench.agent import TRANSFER, GuardedAgent
+
+
+def says(text):
+    return AssistantMessage(role="assistant", content=text, cost=0.001, usage={"prompt_tokens": 10, "completion_tokens": 1})
+
+
+def calls(name, **arguments):
+    return AssistantMessage(
+        role="assistant",
+        tool_calls=[ToolCall(id="1", name=name, arguments=arguments)],
+        cost=0.001,
+        usage={"prompt_tokens": 10, "completion_tokens": 1},
+    )
+
+
+def verdict(kind, problem=""):
+    return says(f'{{"reasoning": "r", "verdict": "{kind}", "problem": "{problem}"}}')
+
+
+@pytest.fixture
+def converse(monkeypatch):
+    def run(script, customer="cancel W1000, yes please"):
+        requests = []
+
+        def generate(**kwargs):
+            requests.append(kwargs)
+            return script.pop(0)
+
+        monkeypatch.setattr(module, "generate", generate)
+        tool = types.SimpleNamespace(name="cancel", openai_schema={"function": {"description": "d"}})
+        agent = GuardedAgent(tools=[tool], domain_policy="p", llm="m", llm_args={})
+        reply, state = agent.generate_next_message(UserMessage(role="user", content=customer), agent.get_init_state())
+        assert not script, "the agent asked for less than the test expected"
+        return reply, state, requests
+
+    return run
+
+
+def test_a_plain_reply_needs_no_review(converse):
+    reply, _, requests = converse([says("Which order?")])
+    assert reply.content == "Which order?"
+    assert len(requests) == 1
+
+
+def test_an_approved_change_goes_through_and_everything_is_charged(converse):
+    reply, _, _ = converse([calls("cancel", order_id="W1000"), verdict("approve")])
+    assert reply.tool_calls[0].name == "cancel"
+    assert reply.cost == pytest.approx(0.002)
+
+
+def test_an_invented_identifier_is_caught_without_a_model(converse):
+    reply, state, _ = converse([calls("cancel", order_id="W9999"), says("Which order do you mean?")])
+    assert reply.content == "Which order do you mean?"
+    assert reply.raw_data["guard"]["events"][0]["source"] == "code"
+    assert len(state.messages) == 2, "a call that was held back is not part of the conversation"
+
+
+def test_an_agent_that_insists_on_giving_up_has_to_carry_on(converse):
+    give_up = [calls(TRANSFER, summary="s"), verdict("reject", "check Wi-Fi calling")]
+    reply, _, requests = converse([*give_up, *give_up, *give_up, says("Please check Wi-Fi calling.")])
+    assert reply.content == "Please check Wi-Fi calling."
+    assert "tools" not in requests[-1]
+
+
+def test_a_justified_transfer_goes_through(converse):
+    reply, _, _ = converse([calls(TRANSFER, summary="s"), verdict("approve")])
+    assert reply.tool_calls[0].name == TRANSFER
+
+
+def test_an_unreadable_review_does_not_block(converse):
+    reply, _, _ = converse([calls("cancel", order_id="W1000"), says("hmm")])
+    assert reply.tool_calls[0].name == "cancel"
