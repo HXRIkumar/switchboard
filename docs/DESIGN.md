@@ -110,6 +110,31 @@ worked. Only the third needs a judge: a stronger model than the one being tested
 question per fact, with its reason written first. Every expected change is replayed on a fresh store
 to prove that the case can be solved.
 
+### A loop that learns from production, one confirmed step at a time
+
+[src/switchboard/loop](../src/switchboard/loop) turns finished conversations into cost records,
+grades and training data.
+
+```mermaid
+flowchart LR
+  S[(Finished runs)] --> R[relay] --> K{{Kafka<br/>support.turns}}
+  G[Conduit gateway] --> Q{{Kafka<br/>gateway.requests}}
+  K --> M[meter] --> P[(PostgreSQL)]
+  Q --> M
+  K --> J[grader<br/>samples, checks claims] --> P
+  P --> H[review<br/>a named person] --> T[(Training data)]
+```
+
+- The run is stored before the customer sees the reply, so the relay only has to find runs it has not
+  published. The runtime does not know that Kafka exists, and works without it.
+- Delivery is at least once. Each row has the id of its turn as the key, so a repeat changes nothing.
+- Workers commit the database first and Kafka second. The other order would lose a batch.
+- A message that cannot be read is set aside with its error, and the rest go on.
+- A model never adds to the training data. It only chooses what a person looks at.
+
+`make loop-chaos` kills the workers at random and checks the books. In one run 15 kills caused 400
+repeated messages, and all 3,000 turns were in the database once with the right total.
+
 ## When things go wrong
 
 | What happens | What the customer sees |
