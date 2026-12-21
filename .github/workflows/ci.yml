@@ -52,6 +52,20 @@ jobs:
         run: |
           { echo '### Recorded evaluation'; echo '```'; grep -vE '^pass ' eval.log || true; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
+  bench:
+    # The benchmark harness has its own environment, because tau2-bench pins other versions.
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: bench
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv sync --frozen
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run pytest
+
   web:
     runs-on: ubuntu-latest
     defaults:
