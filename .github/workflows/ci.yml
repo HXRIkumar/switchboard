@@ -66,6 +66,23 @@ jobs:
       - run: uv run ruff format --check .
       - run: uv run pytest
 
+  loop:
+    # The feedback loop against a real Kafka and PostgreSQL, with its workers killed at random.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv sync --frozen --extra loop
+      - run: docker compose -f docker-compose.loop.yml up -d --wait
+      - run: uv run --extra loop pytest tests/switchboard/test_loop.py -m "loop or not loop"
+      - name: No turn is lost or counted twice
+        run: |
+          set -o pipefail
+          uv run --extra loop python scripts/loop_chaos.py --turns 2000 | tee chaos.json
+      - if: always()
+        run: |
+          { echo '### Workers killed at random'; echo '```'; cat chaos.json || true; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
   web:
     runs-on: ubuntu-latest
     defaults:
