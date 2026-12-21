@@ -180,10 +180,18 @@ class GuardedAgent(LLMAgent):
         return (review.problem or review.reasoning) if review.verdict == "reject" else None
 
 
-def _create(tools, domain_policy, **kwargs) -> GuardedAgent:
-    return GuardedAgent(tools=tools, domain_policy=domain_policy, llm=kwargs["llm"], llm_args=kwargs.get("llm_args"))
+class PromptOnlyAgent(GuardedAgent):
+    """The same instructions without any check, to see how much of the difference is only wording."""
+
+    def _problem(self, draft, history, spent) -> tuple[None, str]:
+        return None, ""
 
 
 def register() -> None:
-    if registry.get_agent_factory("switchboard") is None:
-        registry.register_agent_factory(_create, "switchboard")
+    for name, agent in {"switchboard": GuardedAgent, "prompt_only": PromptOnlyAgent}.items():
+        if registry.get_agent_factory(name) is None:
+
+            def create(tools, domain_policy, agent=agent, **kwargs):
+                return agent(tools=tools, domain_policy=domain_policy, llm=kwargs["llm"], llm_args=kwargs.get("llm_args"))
+
+            registry.register_agent_factory(create, name)

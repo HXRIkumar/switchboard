@@ -27,6 +27,17 @@ def save_name(name: str, domain: str) -> str:
     return f"{name}__{domain}"
 
 
+def frozen_commit() -> str:
+    """The commit this code is at. A test run with uncommitted changes could not be traced back, so it is refused."""
+
+    def git(*args: str) -> str:
+        return subprocess.run(["git", "-C", str(ROOT), *args], check=True, capture_output=True, text=True).stdout.strip()
+
+    if git("status", "--porcelain", "--", "."):
+        sys.exit("the test split runs on committed code only")
+    return git("rev-parse", "HEAD")
+
+
 def run_one(a: argparse.Namespace) -> None:
     import tau2.utils.llm_utils as llm_utils
     from tau2.data_model.simulation import TextRunConfig
@@ -82,7 +93,7 @@ def run_one(a: argparse.Namespace) -> None:
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--name", required=True)
-    p.add_argument("--agent", choices=["llm_agent", "switchboard"], required=True)
+    p.add_argument("--agent", choices=["llm_agent", "switchboard", "prompt_only"], required=True)
     p.add_argument("--split", choices=["dev", "train", "test"], required=True)
     p.add_argument("--domain", choices=[*DOMAINS, "all"], default="all")
     p.add_argument("--trials", type=int, default=1)
@@ -102,6 +113,8 @@ def main() -> None:
     if a.domain != "all":
         return run_one(a)
     WORK.mkdir(exist_ok=True)
+    if a.split == "test":
+        (WORK / f"{a.name}.commit").write_text(frozen_commit())
     children = []
     for d in DOMAINS:
         log = (WORK / f"{save_name(a.name, d)}.log").open("w")
