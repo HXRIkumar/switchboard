@@ -5,7 +5,14 @@ the same model, tools and simulated customer:
 
 - `llm_agent`: the benchmark's own single agent.
 - `switchboard`: the same model, but a call that could change something is held until code and a
-  second reading of the policy have checked it ([agent.py](src/switchboard_bench/agent.py)).
+  second reading of the policy have checked it ([agent.py](src/switchboard_bench/agent.py)). A
+  transfer to a person has to show that the policy leaves nothing else to try.
+- `prompt_only`: Switchboard's instructions without its checks, to tell the two apart.
+
+The simulated customer differs from the benchmark's in one way. It gets two sentences that τ²-bench
+gives its voice customer and not its text customer: do not end the conversation before an action is
+done ([customer.py](src/switchboard_bench/customer.py)). So these numbers compare the agents here with
+each other, not with the public leaderboard.
 
 ```bash
 make data   # fetches the pinned benchmark into .work/

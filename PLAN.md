@@ -16,6 +16,20 @@ v1 answers "does this work on the store I built?". v2 answers three harder quest
 - One change per pull request, with CI.
 - A component stays only if it does a job. The reasons are in [ADR.md](ADR.md).
 
+## Targets
+
+Set on 2026-12-22, before any test task was run. They are aims, not forecasts. A missed target is
+reported with the real number and the reason.
+
+| | Target |
+| --- | --- |
+| Switchboard against the single agent, 100 τ²-bench test tasks | At least 5 points better on pass^1 (stretch: 10), with the 95% interval above zero, and better on pass^4. Pass^8 if the budget allows |
+| Fine-tuned 4B model | Better than the untuned one with the interval above zero, at least 98% valid tool calls (stretch: 99.5%), compared at 25%, 50% and 100% of the data, and published with a model card |
+| Small model first | Handles at least half of the turns, task success within 2 points of the large model, model cost at least 30% lower |
+| Gateway | Adds under 5 ms at p50 and under 15 ms at p95 with 64 users, no failed requests, compared with the Python version |
+| Feedback loop | No turn lost or counted twice when a worker is killed, metered cost within 1% of the gateway's own |
+| Kubernetes | Load test at 1, 8, 32 and 64 users, autoscaling shown, no failed requests when a pod is killed |
+
 ## Milestones
 
 | | Milestone | Done when |
