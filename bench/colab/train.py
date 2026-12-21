@@ -40,14 +40,20 @@ def encode(tokenizer, row: dict, max_len: int) -> dict | None:
     return {"input_ids": ids, "labels": labels}
 
 
-def collate(rows: list[dict], pad: int) -> dict:
-    width = max(len(r["input_ids"]) for r in rows)
-    fill = lambda values, with_: torch.tensor([v + [with_] * (width - len(v)) for v in values])  # noqa: E731
-    return {
-        "input_ids": fill([r["input_ids"] for r in rows], pad),
-        "labels": fill([r["labels"] for r in rows], -100),
-        "attention_mask": fill([[1] * len(r["input_ids"]) for r in rows], 0),
-    }
+def collate(rows: list[dict]) -> dict:
+    return {name: torch.tensor([values]) for name, values in rows[0].items()}
+
+
+class AnswerTrainer(Trainer):
+    """Scores only the positions the agent wrote. Scoring all of them needs 6 GB for one conversation, to throw 96% away."""
+
+    def compute_loss(self, model, inputs, return_outputs=False, num_items_in_batch=None):
+        labels = inputs.pop("labels")
+        at = (labels[0, 1:] != -100).nonzero().squeeze(1)
+        outputs = model(**inputs, logits_to_keep=at)
+        total = torch.nn.functional.cross_entropy(outputs.logits[0].float(), labels[0, at + 1], reduction="sum")
+        loss = total / (num_items_in_batch if num_items_in_batch is not None else len(at))
+        return (loss, outputs) if return_outputs else loss
 
 
 def main() -> None:
@@ -58,7 +64,6 @@ def main() -> None:
     p.add_argument("--epochs", type=float, default=3)
     p.add_argument("--rate", type=float, default=1e-4)
     p.add_argument("--rank", type=int, default=32)
-    p.add_argument("--batch", type=int, default=1)
     p.add_argument("--accumulate", type=int, default=8)
     p.add_argument("--max-len", type=int, default=16_384)
     p.add_argument("--max-steps", type=int, default=-1)
@@ -91,7 +96,7 @@ def main() -> None:
         if parameter.requires_grad:
             parameter.data = parameter.data.float()
     model.print_trainable_parameters()
-    trainer = Trainer(
+    trainer = AnswerTrainer(
         model=model,
         args=TrainingArguments(
             output_dir=str(a.out),
@@ -100,7 +105,7 @@ def main() -> None:
             learning_rate=a.rate,
             lr_scheduler_type="cosine",
             warmup_steps=5,
-            per_device_train_batch_size=a.batch,
+            per_device_train_batch_size=1,  # conversations differ too much in length to share a batch
             gradient_accumulation_steps=a.accumulate,
             gradient_checkpointing=True,
             bf16=dtype == torch.bfloat16,
@@ -113,7 +118,7 @@ def main() -> None:
             seed=0,
         ),
         train_dataset=data,
-        data_collator=lambda batch: collate(batch, tokenizer.pad_token_id),
+        data_collator=collate,
     )
     start = time.time()
     a.out.mkdir(parents=True, exist_ok=True)
