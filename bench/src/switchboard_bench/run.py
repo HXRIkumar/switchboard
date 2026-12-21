@@ -27,21 +27,46 @@ def save_name(name: str, domain: str) -> str:
     return f"{name}__{domain}"
 
 
+def frozen_commit() -> str:
+    """The commit this code is at. A test run with uncommitted changes could not be traced back, so it is refused."""
+
+    def git(*args: str) -> str:
+        return subprocess.run(["git", "-C", str(ROOT), *args], check=True, capture_output=True, text=True).stdout.strip()
+
+    if git("status", "--porcelain", "--", "."):
+        sys.exit("the test split runs on committed code only")
+    return git("rev-parse", "HEAD")
+
+
 def run_one(a: argparse.Namespace) -> None:
     import tau2.utils.llm_utils as llm_utils
     from tau2.data_model.simulation import TextRunConfig
     from tau2.run import run_domain
 
+    from switchboard_bench import customer
     from switchboard_bench.agent import register
     from switchboard_bench.meter import Meter
 
     register()
+    customer.install()
     llm_utils.completion = Meter(WORK / "spend.jsonl", a.cap, a.name).wrap(llm_utils.completion)
 
     def args(effort: str) -> dict:
         return {"reasoning_effort": effort, "allowed_openai_params": ["reasoning_effort"]}
 
-    agent_args = {"api_base": a.api_base, "api_key": "none", "temperature": 0.0} if a.api_base else args(a.effort)
+    def served(thinking: bool) -> dict:
+        extra = {"top_k": 20, "chat_template_kwargs": {"enable_thinking": thinking}}
+        return {"api_base": a.api_base, "api_key": "none", "temperature": 0.7, "top_p": 0.8, "max_tokens": 4096, "extra_body": extra}
+
+    agent_args = served(a.thinking) if a.api_base else args(a.effort)
+    user_args, scoring = args(a.user_effort), {}
+    if a.self_contained:
+        # Training data: the served model also plays the customer and grades, so no other model's text is involved.
+        from tau2.evaluator import evaluator_nl_assertions as nl
+
+        user_args, a.user_model = served(False), a.model
+        nl.DEFAULT_LLM_NL_ASSERTIONS, nl.DEFAULT_LLM_NL_ASSERTIONS_ARGS = a.model, {**served(True), "max_tokens": 8192}
+        scoring = {"communicate_scoring": {"scorer": "substring"}}
     ids = task_ids(DATA, a.domain, a.split)
     run_domain(
         TextRunConfig(
@@ -53,13 +78,14 @@ def run_one(a: argparse.Namespace) -> None:
             llm_args_agent=agent_args,
             user="user_simulator",
             llm_user=a.user_model,
-            llm_args_user=args("low"),
+            llm_args_user=user_args,
             num_trials=a.trials,
             max_concurrency=a.concurrency,
             timeout=900,
             save_to=save_name(a.name, a.domain),
             auto_resume=True,
             log_level="ERROR",
+            **scoring,
         )
     )
 
@@ -67,7 +93,7 @@ def run_one(a: argparse.Namespace) -> None:
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--name", required=True)
-    p.add_argument("--agent", choices=["llm_agent", "switchboard"], required=True)
+    p.add_argument("--agent", choices=["llm_agent", "switchboard", "prompt_only"], required=True)
     p.add_argument("--split", choices=["dev", "train", "test"], required=True)
     p.add_argument("--domain", choices=[*DOMAINS, "all"], default="all")
     p.add_argument("--trials", type=int, default=1)
@@ -75,13 +101,20 @@ def main() -> None:
     p.add_argument("--effort", default="low")
     p.add_argument("--model", default=LUNA)
     p.add_argument("--api-base", default="", help="an OpenAI-compatible server, for models we serve")
+    p.add_argument("--thinking", action="store_true", help="let a served model think before each step")
+    p.add_argument("--self-contained", action="store_true", help="the served model also plays the customer and grades")
     p.add_argument("--user-model", default=LUNA)
+    p.add_argument("--user-effort", default="medium", help="at low effort the simulated customer often strays from its script")
     p.add_argument("--concurrency", type=int, default=10, help="conversations at once, per domain")
     p.add_argument("--cap", type=float, default=9.0, help="total USD across all runs; nothing is sent beyond it")
     a = p.parse_args()
+    if a.self_contained and (not a.api_base or a.split == "test"):
+        p.error("--self-contained is for making training data with a served model, never for the test split")
     if a.domain != "all":
         return run_one(a)
     WORK.mkdir(exist_ok=True)
+    if a.split == "test":
+        (WORK / f"{a.name}.commit").write_text(frozen_commit())
     children = []
     for d in DOMAINS:
         log = (WORK / f"{save_name(a.name, d)}.log").open("w")

@@ -21,6 +21,21 @@ from switchboard_bench.guard import is_guarded, repeats, unseen_identifiers
 
 MAX_REVISIONS = 2
 
+INSTRUCTIONS = """You are a customer service agent. Follow the policy below exactly.
+
+In each turn, either write a message to the customer or call a tool, never both. Write messages in plain sentences.
+
+- Customers often ask for several things, sometimes one after another. Keep track of every one of them. Before you say goodbye, make sure each was done or clearly declined, and ask if there is anything else.
+- Look things up yourself before you ask the customer or say that something is impossible. If one record does not match, check the customer's other records.
+- When the exact thing is not possible, say so and offer the closest thing the policy allows.
+- When a request is against the policy, decline that request and carry on with the others.
+- A transfer ends the conversation, and everything still open is lost. Do everything you can do first, and ask what else is needed. Transfer only when the policy calls for it.
+- State details exactly as the tools return them. Do not add doubts or conditions that the policy and the tools do not contain.
+
+<policy>
+{policy}
+</policy>"""
+
 REVIEW = """You check one action of a customer service agent before it is carried out.
 
 <policy>
@@ -31,14 +46,37 @@ REVIEW = """You check one action of a customer service agent before it is carrie
 {tools}
 </tools>
 
-Read the conversation, then the proposed action. Check, in this order:
-1. Does the policy allow this action in this situation? Check every condition against tool results, not against what the customer claims.
-2. Where the policy requires the customer's confirmation, did they clearly confirm these exact details?
-3. Is every argument what the customer asked for and what the tool results show? Check that nothing they asked for is missing.
-4. If the action is a transfer to a person: is the request really outside what the agent can do?
+The agent carries out one action at a time. Judge this action alone. Other things the customer asked for are done in later steps, so never reject because they are still open. The only exception is a tool that works once per record: then everything the customer wants changed on that record has to be in this call.
 
-Reject only for a definite problem you can point to. Do not reject for style or because more could be asked.
-Answer with JSON only: {{"reasoning": "<two sentences at most>", "verdict": "approve" or "reject", "problem": "<what is wrong and what to do instead, or empty>"}}"""
+Read the conversation, then the proposed action. Check, in this order:
+1. Which record does the action change? Take its details from the tool result for that record, not from another record with similar details.
+2. Does the policy allow this action on it? Check every condition against tool results, not against what the customer claims.
+3. Where the policy requires the customer's confirmation: were these details put to them, and did they agree? Agreement in their own words is enough, and it can cover several actions at once.
+4. Do the arguments match what they agreed to and what the tool results show?
+
+Reject only for a definite violation, and quote the policy line or tool result it conflicts with. If you are unsure, approve.
+Answer with JSON only: {{"reasoning": "<two sentences at most>", "verdict": "approve" or "reject", "problem": "<what is wrong, and the correct next step, or empty>"}}"""
+
+TRANSFER_REVIEW = """A customer service agent wants to hand the conversation to a person. That ends it, and whatever is still open is lost.
+
+<policy>
+{policy}
+</policy>
+
+<tools>
+{tools}
+</tools>
+
+Read the conversation and work through this:
+1. List what the customer asked for, and what is still open.
+2. For each open point, list every step the policy gives for it that applies here, in the policy's order. Mark a step done only if the conversation shows it was carried out and what came of it. A step that was done before something else changed may need to be repeated.
+3. A request the policy forbids is not a reason for a transfer, unless the policy says so. It should be declined, and the rest carried on with.
+
+Approve only if the policy calls for a transfer now and no applicable step is left. A customer who asks for a person, or is annoyed, does not change what is left to try, unless the policy says so.
+Answer with JSON only: {{"reasoning": "<open points, and the steps not done yet>", "verdict": "approve" or "reject", "problem": "<the single next step the agent should take, precise enough to act on, or empty>"}}"""
+
+TRANSFER = "transfer_to_human_agents"
+MAX_REFUSED_TRANSFERS = 15  # in one conversation; after that a person takes over, whatever the review says
 
 
 class Review(BaseModel):
@@ -60,7 +98,16 @@ def transcript(messages: list[Any]) -> str:
     return "\n".join(lines)
 
 
+CARRY_ON = "Do not transfer. Write a message that takes the customer through the next step named above."
+
+
 class GuardedAgent(LLMAgent):
+    _refused_transfers = 0  # an agent object serves one conversation
+
+    @property
+    def system_prompt(self) -> str:
+        return INSTRUCTIONS.format(policy=self.domain_policy)
+
     def _generate_next_message(self, message, state) -> AssistantMessage:
         state.messages.extend(message.tool_messages if isinstance(message, MultiToolMessage) else [message])
         spent, events, notes = [], [], []
@@ -74,11 +121,18 @@ class GuardedAgent(LLMAgent):
                 break
             calls = [{"name": c.name, "arguments": c.arguments} for c in draft.tool_calls]
             events.append({"attempt": attempt, "source": source, "calls": calls, "problem": problem})
-            notes.append(
+            notes.append(  # only for this decision: it is not part of the conversation that is kept
                 SystemMessage(
                     role="system", content=f"Your call {json.dumps(calls)} was NOT carried out. Problem: {problem}\nDecide again what to do next."
                 )
             )
+        if problem and draft.tool_calls and draft.tool_calls[0].name == TRANSFER and self._refused_transfers < MAX_REFUSED_TRANSFERS:
+            # The model insists on giving up while there is something left to try. Without tools it has to go on.
+            self._refused_transfers += 1
+            state_of_play = [*state.system_messages, *state.messages, notes[-1], SystemMessage(role="system", content=CARRY_ON)]
+            draft = generate(model=self.llm, messages=state_of_play, call_name="agent_response", **self.llm_args)
+            spent.append(draft)
+            problem = None
         # The conversation is charged for everything it took, not only for the message that was sent.
         draft.cost = sum(m.cost or 0 for m in spent)
         draft.usage = {k: sum((m.usage or {}).get(k, 0) for m in spent) for k in ("prompt_tokens", "completion_tokens")}
@@ -110,11 +164,13 @@ class GuardedAgent(LLMAgent):
         reply = generate(
             model=self.llm,
             messages=[
-                SystemMessage(role="system", content=REVIEW.format(policy=self.domain_policy, tools=tools)),
+                SystemMessage(
+                    role="system", content=(TRANSFER_REVIEW if call.name == TRANSFER else REVIEW).format(policy=self.domain_policy, tools=tools)
+                ),
                 UserMessage(role="user", content=f"{transcript(history)}\n\nPROPOSED ACTION: {call.name}({json.dumps(call.arguments)})"),
             ],
             call_name="action_review",
-            **self.llm_args,
+            **self.llm_args | ({"reasoning_effort": "medium"} if "reasoning_effort" in self.llm_args else {}),
         )
         spent.append(reply)
         try:
@@ -124,10 +180,18 @@ class GuardedAgent(LLMAgent):
         return (review.problem or review.reasoning) if review.verdict == "reject" else None
 
 
-def _create(tools, domain_policy, **kwargs) -> GuardedAgent:
-    return GuardedAgent(tools=tools, domain_policy=domain_policy, llm=kwargs["llm"], llm_args=kwargs.get("llm_args"))
+class PromptOnlyAgent(GuardedAgent):
+    """The same instructions without any check, to see how much of the difference is only wording."""
+
+    def _problem(self, draft, history, spent) -> tuple[None, str]:
+        return None, ""
 
 
 def register() -> None:
-    if registry.get_agent_factory("switchboard") is None:
-        registry.register_agent_factory(_create, "switchboard")
+    for name, agent in {"switchboard": GuardedAgent, "prompt_only": PromptOnlyAgent}.items():
+        if registry.get_agent_factory(name) is None:
+
+            def create(tools, domain_policy, agent=agent, **kwargs):
+                return agent(tools=tools, domain_policy=domain_policy, llm=kwargs["llm"], llm_args=kwargs.get("llm_args"))
+
+            registry.register_agent_factory(create, name)
