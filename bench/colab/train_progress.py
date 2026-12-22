@@ -1,10 +1,17 @@
-import subprocess
+"""Runs on Colab: how far training is."""
 
-print(
-    subprocess.run(
-        r"date +%T; tr '\r' '\n' < /content/train.log | grep -E 'share|DONE|Error|tokens' | tail -8 | cut -c1-400; tr '\r' '\n' < /content/train.log | grep 'it/s\|s/it' | tail -1 | cut -c1-160; tr '\r' '\n' < /content/train.log | grep -o \"'loss': '*[0-9.]*\" | tail -3; nvidia-smi --query-gpu=name,memory.used,utilization.gpu --format=csv,noheader; ls /content/*.tgz 2>/dev/null",
-        shell=True,
-        capture_output=True,
-        text=True,
-    ).stdout
-)
+import re
+import subprocess
+import time
+from pathlib import Path
+
+log = Path("/content/train.log").read_text(errors="replace").replace("\r", "\n")
+lines = log.splitlines()
+print(time.strftime("%T"))
+for line in lines:
+    if line.startswith(("share", "longest", "DONE", "ALL DONE", '{"tasks')) or "Error" in line:
+        print(line[:330])
+steps = [line for line in lines if "s/it" in line or "it/s" in line]
+print(steps[-1][:120] if steps else "no steps yet")
+print("loss", re.findall(r"'loss': '?([0-9.]+)", log)[-6:])
+print(subprocess.run("ls /content/adapter-*.tgz 2>/dev/null | paste -s -", shell=True, capture_output=True, text=True).stdout.strip())
