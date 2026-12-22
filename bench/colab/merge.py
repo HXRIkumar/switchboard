@@ -17,15 +17,13 @@ from huggingface_hub import snapshot_download
 from safetensors import safe_open
 from safetensors.torch import load_file, save_file
 
-BASE = "Qwen/Qwen3.5-4B"
-
 
 def main(adapter: Path, out: Path) -> None:
     config = json.loads((adapter / "adapter_config.json").read_text())
     scale = config["lora_alpha"] / config["r"]
     lora = load_file(adapter / "adapter_model.safetensors")
     modules = {k.removesuffix(".lora_A.weight") for k in lora if k.endswith(".lora_A.weight")}
-    base = Path(snapshot_download(BASE))
+    base = Path(snapshot_download(config["base_model_name_or_path"]))
     out.mkdir(parents=True, exist_ok=True)
     for f in base.iterdir():
         if f.suffix != ".safetensors" and f.is_file():
