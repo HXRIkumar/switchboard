@@ -1,6 +1,6 @@
 import json
 
-from switchboard_bench.humans import compare, conversation, read
+from switchboard_bench.humans import compare, conversation, judge, read
 
 
 def test_a_chat_becomes_questions_with_the_agents_own_actions_as_answers():
@@ -28,9 +28,17 @@ def test_an_answer_is_read_the_way_it_was_meant():
     assert read("I do not know") == ("", [])
 
 
+def test_details_that_nobody_could_know_are_not_counted():
+    assert judge(("select-faq", ["boots_other_2"]), ("select-faq", ["boots_other_1"])) == (True, True)
+    assert judge(("offer-refund", ["40"]), ("offer-refund", ["14"])) == (True, False)
+    assert judge(("offer-refund", ["40"]), ("send-link", ["40"])) == (False, False)
+
+
 def test_models_are_compared_on_the_chats_both_answered(tmp_path):
     def write(name, right):
-        rows = [{"chat": str(c), "action": True, "both": c in right} for c in range(20 if name == "old" else 10)]
+        rows = [
+            {"chat": str(c), "right": ["pay", ["1"]], "answer": ["pay", ["1" if c in right else "2"]]} for c in range(20 if name == "old" else 10)
+        ]
         (tmp_path / name).write_text(json.dumps({"model": name, "results": rows}))
         return tmp_path / name
 
