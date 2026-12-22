@@ -132,7 +132,7 @@ def bars(chats: dict[str, dict], t: dict) -> str:
 def curve(small: dict, t: dict) -> str:
     """How many chats it takes, with the best untrained rival as the line to cross."""
     points = [(int(n), v) for n, v in small["curve"]["models"].items()]
-    rival, bar = small["curve"]["rival"], small["curve"]["rival_score"]
+    rival, bar = small["curve"]["rival"], small["curve"]["rival_score"][0]
     left, right, top, bottom, width, height = 64, 700, 88, 316, 800, 372
     x = {n: left + 36 + i * (right - left - 72) / (len(points) - 1) for i, (n, _) in enumerate(points)}
 
