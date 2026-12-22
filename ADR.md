@@ -110,3 +110,31 @@ they are equal. The runs on 25% and 50% use the data of the winner. The test tas
 
 **Cost.** The comparison uses GPU hours that would otherwise go into more attempts on the test tasks. With
 160 conversations a side, only a large difference will be clear, so the choice may come down to noise.
+
+## 11. Learn from its own attempts, not from a teacher
+
+Written after the untrained model was scored on the test tasks, and before any reinforcement learning.
+
+**What changed.** The untrained 4B with this repository's instructions solved 86.5% of the test tasks (82 to 91).
+The 9B teacher had solved 72% of its practice tasks, so it had little to teach: on the development tasks the model
+trained on its conversations was no different (80% and 77% after 140 attempts each). Decision 10, more data
+from a larger teacher, was dropped. The untrained model solved 98 of the 100 test tasks at least once in four attempts, but
+only 71 every time. What it lacks is reliability.
+
+**Chosen:** reinforcement learning on whole conversations (GRPO). The model attempts each practice task several times.
+The benchmark checks what was really changed in the shop's or airline's records. An attempt counts by how much better it
+went than the model's other attempts at the same task, and the words of better attempts become more likely. An unsolved
+attempt still earns up to 0.4 for the expected changes it did make, so that hard tasks give a signal too.
+
+- **The customer** is Qwen3.6-35B-A3B, under Apache 2.0. The 27B was tried and was a third as fast. In the test it is
+  `gpt-6-luna`, as in every other run, so the model is never tested with the customer it practised with.
+- **Invented tasks.** 57 retail tasks can be learned by heart. `invent.py` makes up new ones from the shop's own records,
+  with an answer that follows from the policy and is tried out once in the real environment. Customers who occur in a
+  test or development task are left out.
+- **Which version is published** is decided on the 40 development tasks: the highest pass^1 over all attempts, and the later
+  round if two are equal. That version is run once on the test tasks, with 4 attempts each. The model trained on the teacher's
+  conversations is run there as well, to show what each kind of training did.
+
+**Cost.** It needs far more GPU time than learning from a teacher, because every round starts with hundreds of new
+conversations. The signal is noisy, because a whole conversation shares one result, however small the mistake was.
+
