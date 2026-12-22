@@ -33,3 +33,46 @@ streams open and copies bytes, which suits goroutines and a small static binary.
 
 **What would change my mind.** The measured overhead. If the Python version adds no more latency at
 64 concurrent streams, the rewrite was not worth it, and the README will say so.
+
+## 5. Check hand-overs, not only changes
+
+**Chosen:** a transfer to a person has to pass a review that lists every step the policy gives and finds
+none left. An agent that still insists has to write to the customer about the next step.
+
+**Why.** The first design checked only changes, and did not beat a plain agent (56.2% against 58.8% on
+the development tasks). 40 of 41 failed telecom conversations ended in a transfer.
+
+**Cost.** More model calls per conversation. After 15 refused transfers the agent gets its way, so that
+a customer cannot be kept from a person for ever.
+
+**What would change my mind.** Real customers. The benchmark rewards solving a problem, and somebody who
+asks for a person may simply deserve one.
+
+## 6. A 9B teacher instead of 27B
+
+**Decided by what was available.** Decision 2 planned Qwen3.8-27B on an A100. Colab had none free in at
+least 12 requests over one night. On the L4 it did have, the 4-bit build of that model is 21 GB of 22.
+
+**Chosen:** Qwen3.5-9B, also under Apache 2.0, keeping only conversations the benchmark scored as solved.
+
+**Cost.** A weaker teacher solves fewer tasks, so there is less data and the hard tasks are missing from it.
+
+## 7. One change to the small model's chat template
+
+**Chosen:** the empty thinking block stays in every turn, in training and when serving the tuned model.
+
+**Why.** The original template drops it from earlier turns. A whole conversation is one training example,
+so most turns would be learned in a form that never occurs in use.
+
+**Cost.** The tuned model has to be served with the changed template, which is saved with it. The untuned
+model is compared with its original one.
+
+## 8. The relay reads the database, and the agent does not know about Kafka
+
+**Chosen:** a finished run is stored before the customer sees the reply. A separate process publishes
+runs that have not been published yet, and marks them after Kafka has confirmed.
+
+**Why.** Publishing from the agent would leave a gap between "stored" and "sent" in which a crash loses
+the turn. This way a crash can only cause a repeat, and readers drop repeats by the turn's id.
+
+**Cost.** Up to half a second of delay, and one more process.

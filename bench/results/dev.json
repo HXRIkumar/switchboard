@@ -1,0 +1,798 @@
+{
+ "runs": {
+  "dev4-single": {
+   "commit": null,
+   "tasks": 40,
+   "conversations": 80,
+   "broken": 0,
+   "usd_per_conversation": 0.00304,
+   "seconds": {
+    "p50": 74.5,
+    "p95": 231.2
+   },
+   "pass_hat": {
+    "1": {
+     "value": 0.65,
+     "interval": [
+      0.525,
+      0.775
+     ]
+    },
+    "2": {
+     "value": 0.525,
+     "interval": [
+      0.375,
+      0.675
+     ]
+    }
+   },
+   "pass_hat_by_domain": {
+    "retail": {
+     "1": {
+      "value": 0.8235294117647058,
+      "interval": [
+       0.6764705882352942,
+       0.9411764705882353
+      ]
+     },
+     "2": {
+      "value": 0.7058823529411765,
+      "interval": [
+       0.47058823529411764,
+       0.8823529411764706
+      ]
+     }
+    },
+    "airline": {
+     "1": {
+      "value": 0.75,
+      "interval": [
+       0.4166666666666667,
+       1.0
+      ]
+     },
+     "2": {
+      "value": 0.6666666666666666,
+      "interval": [
+       0.3333333333333333,
+       1.0
+      ]
+     }
+    },
+    "telecom": {
+     "1": {
+      "value": 0.4411764705882353,
+      "interval": [
+       0.23529411764705882,
+       0.6470588235294118
+      ]
+     },
+     "2": {
+      "value": 0.29411764705882354,
+      "interval": [
+       0.11764705882352941,
+       0.5294117647058824
+      ]
+     }
+    }
+   },
+   "failures": {
+    "retail": {
+     "gave_up": 1,
+     "wrong_action": 2,
+     "missing_action": 2,
+     "customer_left": 1
+    },
+    "airline": {
+     "gave_up": 2,
+     "not_told": 1
+    },
+    "telecom": {
+     "gave_up": 19
+    }
+   },
+   "calls_held_back": {},
+   "attempts": {
+    "retail/50": [
+     true,
+     true
+    ],
+    "retail/15": [
+     true,
+     true
+    ],
+    "retail/24": [
+     true,
+     false
+    ],
+    "retail/13": [
+     true,
+     true
+    ],
+    "retail/1": [
+     true,
+     false
+    ],
+    "retail/23": [
+     true,
+     true
+    ],
+    "retail/80": [
+     true,
+     true
+    ],
+    "retail/52": [
+     false,
+     false
+    ],
+    "retail/84": [
+     true,
+     true
+    ],
+    "retail/87": [
+     true,
+     true
+    ],
+    "retail/88": [
+     true,
+     true
+    ],
+    "retail/109": [
+     false,
+     true
+    ],
+    "retail/113": [
+     true,
+     true
+    ],
+    "retail/110": [
+     true,
+     true
+    ],
+    "retail/107": [
+     true,
+     true
+    ],
+    "retail/31": [
+     true,
+     true
+    ],
+    "retail/78": [
+     true,
+     false
+    ],
+    "airline/46": [
+     true,
+     true
+    ],
+    "airline/36": [
+     true,
+     true
+    ],
+    "airline/3": [
+     false,
+     true
+    ],
+    "airline/7": [
+     false,
+     false
+    ],
+    "airline/27": [
+     true,
+     true
+    ],
+    "airline/47": [
+     true,
+     true
+    ],
+    "telecom/[mobile_data_issue]bad_vpn|data_saver_mode_on|user_abroad_roaming_disabled_on[PERSONA:None]": [
+     false,
+     true
+    ],
+    "telecom/[mobile_data_issue]airplane_mode_on|bad_network_preference|user_abroad_roaming_enabled_off[PERSONA:Easy]": [
+     true,
+     true
+    ],
+    "telecom/[service_issue]airplane_mode_on|break_apn_settings|contract_end_suspension|unseat_sim_card[PERSONA:Easy]": [
+     true,
+     true
+    ],
+    "telecom/[service_issue]airplane_mode_on|overdue_bill_suspension|unseat_sim_card[PERSONA:Easy]": [
+     true,
+     false
+    ],
+    "telecom/[mobile_data_issue]bad_network_preference|bad_vpn|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]": [
+     true,
+     true
+    ],
+    "telecom/[mms_issue]bad_wifi_calling|break_apn_mms_setting|break_app_sms_permission|data_usage_exceeded[PERSONA:Hard]": [
+     false,
+     false
+    ],
+    "telecom/[mobile_data_issue]bad_network_preference|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]": [
+     true,
+     true
+    ],
+    "telecom/[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Hard]": [
+     true,
+     true
+    ],
+    "telecom/[mms_issue]break_app_sms_permission|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None]": [
+     false,
+     false
+    ],
+    "telecom/[mms_issue]bad_network_preference|break_app_sms_permission|data_mode_off|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:None]": [
+     false,
+     false
+    ],
+    "telecom/[mms_issue]bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_storage_permission|data_mode_off|data_usage_exceeded|unseat_sim_card[PERSONA:Easy]": [
+     false,
+     false
+    ],
+    "telecom/[mms_issue]bad_wifi_calling|break_apn_mms_setting|data_mode_off|data_usage_exceeded|unseat_sim_card[PERSONA:None]": [
+     true,
+     false
+    ],
+    "telecom/[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_sms_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:None]": [
+     true,
+     false
+    ],
+    "telecom/[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_app_sms_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_off[PERSONA:None]": [
+     false,
+     false
+    ],
+    "telecom/[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_both_permissions|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Hard]": [
+     false,
+     false
+    ],
+    "telecom/[service_issue]airplane_mode_on|break_apn_settings|unseat_sim_card[PERSONA:None]": [
+     false,
+     false
+    ],
+    "telecom/[mms_issue]break_app_storage_permission|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Easy]": [
+     false,
+     true
+    ]
+   }
+  },
+  "dev4-prompt": {
+   "commit": null,
+   "tasks": 40,
+   "conversations": 80,
+   "broken": 0,
+   "usd_per_conversation": 0.00245,
+   "seconds": {
+    "p50": 68.5,
+    "p95": 248.6
+   },
+   "pass_hat": {
+    "1": {
+     "value": 0.5125,
+     "interval": [
+      0.375,
+      0.6625
+     ]
+    },
+    "2": {
+     "value": 0.45,
+     "interval": [
+      0.3,
+      0.6
+     ]
+    }
+   },
+   "pass_hat_by_domain": {
+    "retail": {
+     "1": {
+      "value": 0.8529411764705882,
+      "interval": [
+       0.7058823529411765,
+       0.9705882352941176
+      ]
+     },
+     "2": {
+      "value": 0.7647058823529411,
+      "interval": [
+       0.5294117647058824,
+       0.9411764705882353
+      ]
+     }
+    },
+    "airline": {
+     "1": {
+      "value": 0.6666666666666666,
+      "interval": [
+       0.3333333333333333,
+       1.0
+      ]
+     },
+     "2": {
+      "value": 0.6666666666666666,
+      "interval": [
+       0.3333333333333333,
+       1.0
+      ]
+     }
+    },
+    "telecom": {
+     "1": {
+      "value": 0.11764705882352941,
+      "interval": [
+       0.0,
+       0.2647058823529412
+      ]
+     },
+     "2": {
+      "value": 0.058823529411764705,
+      "interval": [
+       0.0,
+       0.17647058823529413
+      ]
+     }
+    }
+   },
+   "failures": {
+    "retail": {
+     "gave_up": 2,
+     "wrong_action": 2,
+     "missing_action": 1
+    },
+    "airline": {
+     "gave_up": 2,
+     "not_told": 2
+    },
+    "telecom": {
+     "gave_up": 29,
+     "wrong_action": 1
+    }
+   },
+   "calls_held_back": {},
+   "attempts": {
+    "retail/24": [
+     true,
+     true
+    ],
+    "retail/50": [
+     true,
+     true
+    ],
+    "retail/13": [
+     true,
+     true
+    ],
+    "retail/15": [
+     true,
+     true
+    ],
+    "retail/1": [
+     true,
+     true
+    ],
+    "retail/80": [
+     true,
+     true
+    ],
+    "retail/52": [
+     false,
+     false
+    ],
+    "retail/23": [
+     true,
+     false
+    ],
+    "retail/78": [
+     true,
+     true
+    ],
+    "retail/84": [
+     true,
+     true
+    ],
+    "retail/87": [
+     true,
+     true
+    ],
+    "retail/88": [
+     true,
+     true
+    ],
+    "retail/31": [
+     true,
+     true
+    ],
+    "retail/109": [
+     true,
+     false
+    ],
+    "retail/113": [
+     true,
+     true
+    ],
+    "retail/110": [
+     true,
+     true
+    ],
+    "retail/107": [
+     true,
+     false
+    ],
+    "airline/46": [
+     true,
+     true
+    ],
+    "airline/36": [
+     true,
+     true
+    ],
+    "airline/27": [
+     true,
+     true
+    ],
+    "airline/47": [
+     true,
+     true
+    ],
+    "airline/3": [
+     false,
+     false
+    ],
+    "airline/7": [
+     false,
+     false
+    ],
+    "telecom/[service_issue]airplane_mode_on|break_apn_settings|contract_end_suspension|unseat_sim_card[PERSONA:Easy]": [
+     true,
+     true
+    ],
+    "telecom/[service_issue]airplane_mode_on|break_apn_settings|unseat_sim_card[PERSONA:None]": [
+     false,
+     false
+    ],
+    "telecom/[mobile_data_issue]airplane_mode_on|bad_network_preference|user_abroad_roaming_enabled_off[PERSONA:Easy]": [
+     false,
+     false
+    ],
+    "telecom/[mobile_data_issue]bad_vpn|data_saver_mode_on|user_abroad_roaming_disabled_on[PERSONA:None]": [
+     false,
+     true
+    ],
+    "telecom/[mms_issue]break_app_storage_permission|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Easy]": [
+     false,
+     false
+    ],
+    "telecom/[mobile_data_issue]bad_network_preference|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]": [
+     false,
+     false
+    ],
+    "telecom/[mobile_data_issue]bad_network_preference|bad_vpn|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]": [
+     false,
+     false
+    ],
+    "telecom/[mms_issue]bad_wifi_calling|break_apn_mms_setting|break_app_sms_permission|data_usage_exceeded[PERSONA:Hard]": [
+     false,
+     false
+    ],
+    "telecom/[service_issue]airplane_mode_on|overdue_bill_suspension|unseat_sim_card[PERSONA:Easy]": [
+     false,
+     false
+    ],
+    "telecom/[mms_issue]bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_storage_permission|data_mode_off|data_usage_exceeded|unseat_sim_card[PERSONA:Easy]": [
+     false,
+     false
+    ],
+    "telecom/[mms_issue]bad_network_preference|break_app_sms_permission|data_mode_off|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:None]": [
+     false,
+     false
+    ],
+    "telecom/[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_app_sms_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_off[PERSONA:None]": [
+     false,
+     false
+    ],
+    "telecom/[mms_issue]break_app_sms_permission|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None]": [
+     false,
+     false
+    ],
+    "telecom/[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Hard]": [
+     true,
+     false
+    ],
+    "telecom/[mms_issue]bad_wifi_calling|break_apn_mms_setting|data_mode_off|data_usage_exceeded|unseat_sim_card[PERSONA:None]": [
+     false,
+     false
+    ],
+    "telecom/[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_sms_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:None]": [
+     false,
+     false
+    ],
+    "telecom/[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_both_permissions|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Hard]": [
+     false,
+     false
+    ]
+   }
+  },
+  "dev4-guarded": {
+   "commit": null,
+   "tasks": 40,
+   "conversations": 80,
+   "broken": 0,
+   "usd_per_conversation": 0.00477,
+   "seconds": {
+    "p50": 85.8,
+    "p95": 243.9
+   },
+   "pass_hat": {
+    "1": {
+     "value": 0.825,
+     "interval": [
+      0.725,
+      0.9125
+     ]
+    },
+    "2": {
+     "value": 0.75,
+     "interval": [
+      0.625,
+      0.875
+     ]
+    }
+   },
+   "pass_hat_by_domain": {
+    "retail": {
+     "1": {
+      "value": 0.8235294117647058,
+      "interval": [
+       0.6470588235294118,
+       0.9705882352941176
+      ]
+     },
+     "2": {
+      "value": 0.7647058823529411,
+      "interval": [
+       0.5294117647058824,
+       0.9411764705882353
+      ]
+     }
+    },
+    "airline": {
+     "1": {
+      "value": 0.6666666666666666,
+      "interval": [
+       0.3333333333333333,
+       1.0
+      ]
+     },
+     "2": {
+      "value": 0.6666666666666666,
+      "interval": [
+       0.3333333333333333,
+       1.0
+      ]
+     }
+    },
+    "telecom": {
+     "1": {
+      "value": 0.8823529411764706,
+      "interval": [
+       0.7647058823529411,
+       0.9705882352941176
+      ]
+     },
+     "2": {
+      "value": 0.7647058823529411,
+      "interval": [
+       0.5294117647058824,
+       0.9411764705882353
+      ]
+     }
+    }
+   },
+   "failures": {
+    "retail": {
+     "wrong_action": 3,
+     "missing_action": 1,
+     "gave_up": 2
+    },
+    "airline": {
+     "not_told": 3,
+     "gave_up": 1
+    },
+    "telecom": {
+     "gave_up": 3,
+     "not_solved": 1
+    }
+   },
+   "calls_held_back": {
+    "review": 85,
+    "code": 3
+   },
+   "attempts": {
+    "retail/24": [
+     true,
+     true
+    ],
+    "retail/50": [
+     true,
+     true
+    ],
+    "retail/15": [
+     true,
+     true
+    ],
+    "retail/13": [
+     true,
+     true
+    ],
+    "retail/1": [
+     true,
+     true
+    ],
+    "retail/23": [
+     true,
+     true
+    ],
+    "retail/52": [
+     false,
+     false
+    ],
+    "retail/84": [
+     true,
+     true
+    ],
+    "retail/80": [
+     true,
+     true
+    ],
+    "retail/87": [
+     true,
+     true
+    ],
+    "retail/31": [
+     false,
+     true
+    ],
+    "retail/78": [
+     true,
+     true
+    ],
+    "retail/88": [
+     true,
+     true
+    ],
+    "retail/107": [
+     true,
+     true
+    ],
+    "retail/110": [
+     false,
+     false
+    ],
+    "retail/113": [
+     true,
+     true
+    ],
+    "retail/109": [
+     false,
+     true
+    ],
+    "airline/46": [
+     true,
+     true
+    ],
+    "airline/27": [
+     true,
+     true
+    ],
+    "airline/3": [
+     false,
+     false
+    ],
+    "airline/36": [
+     true,
+     true
+    ],
+    "airline/47": [
+     true,
+     true
+    ],
+    "airline/7": [
+     false,
+     false
+    ],
+    "telecom/[mobile_data_issue]airplane_mode_on|bad_network_preference|user_abroad_roaming_enabled_off[PERSONA:Easy]": [
+     true,
+     true
+    ],
+    "telecom/[mobile_data_issue]bad_network_preference|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]": [
+     true,
+     true
+    ],
+    "telecom/[service_issue]airplane_mode_on|overdue_bill_suspension|unseat_sim_card[PERSONA:Easy]": [
+     true,
+     true
+    ],
+    "telecom/[service_issue]airplane_mode_on|break_apn_settings|contract_end_suspension|unseat_sim_card[PERSONA:Easy]": [
+     true,
+     true
+    ],
+    "telecom/[mobile_data_issue]bad_network_preference|bad_vpn|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]": [
+     true,
+     true
+    ],
+    "telecom/[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Hard]": [
+     true,
+     true
+    ],
+    "telecom/[service_issue]airplane_mode_on|break_apn_settings|unseat_sim_card[PERSONA:None]": [
+     true,
+     true
+    ],
+    "telecom/[mobile_data_issue]bad_vpn|data_saver_mode_on|user_abroad_roaming_disabled_on[PERSONA:None]": [
+     true,
+     true
+    ],
+    "telecom/[mms_issue]break_app_sms_permission|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None]": [
+     false,
+     true
+    ],
+    "telecom/[mms_issue]bad_network_preference|break_app_sms_permission|data_mode_off|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:None]": [
+     true,
+     false
+    ],
+    "telecom/[mms_issue]bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_storage_permission|data_mode_off|data_usage_exceeded|unseat_sim_card[PERSONA:Easy]": [
+     true,
+     true
+    ],
+    "telecom/[mms_issue]bad_wifi_calling|break_apn_mms_setting|data_mode_off|data_usage_exceeded|unseat_sim_card[PERSONA:None]": [
+     true,
+     true
+    ],
+    "telecom/[mms_issue]bad_wifi_calling|break_apn_mms_setting|break_app_sms_permission|data_usage_exceeded[PERSONA:Hard]": [
+     false,
+     true
+    ],
+    "telecom/[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_app_sms_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_off[PERSONA:None]": [
+     true,
+     false
+    ],
+    "telecom/[mms_issue]break_app_storage_permission|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Easy]": [
+     true,
+     true
+    ],
+    "telecom/[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_sms_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:None]": [
+     true,
+     true
+    ],
+    "telecom/[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_both_permissions|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Hard]": [
+     true,
+     true
+    ]
+   }
+  }
+ },
+ "differences": {
+  "dev4-prompt minus dev4-single": {
+   "1": [
+    -0.1375,
+    -0.25,
+    -0.0375
+   ],
+   "2": [
+    -0.075,
+    -0.225,
+    0.075
+   ]
+  },
+  "dev4-guarded minus dev4-single": {
+   "1": [
+    0.175,
+    0.05,
+    0.3
+   ],
+   "2": [
+    0.225,
+    0.075,
+    0.375
+   ]
+  }
+ }
+}
