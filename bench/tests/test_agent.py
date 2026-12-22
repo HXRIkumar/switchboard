@@ -6,7 +6,7 @@ import types
 import pytest
 
 os.environ.setdefault("TAU2_DATA_DIR", "/nonexistent")
-from tau2.data_model.message import AssistantMessage, ToolCall, UserMessage
+from tau2.data_model.message import AssistantMessage, ToolCall, ToolMessage, UserMessage
 
 from switchboard_bench import agent as module
 from switchboard_bench.agent import TRANSFER, CoachedAgent, GuardedAgent, Models, PromptOnlyAgent
@@ -106,3 +106,15 @@ def test_the_coached_agent_makes_only_the_changes_in_its_key(converse):
     assert "<answer_key>" in requests[0]["messages"][0].content
     reply, _, _ = converse([calls(TRANSFER, summary="stuck"), says("Shall I cancel W1000?")], kind=CoachedAgent, task=task)
     assert reply.content == "Shall I cancel W1000?"
+
+
+def test_the_coached_agent_has_to_show_how_it_chose():
+    step = types.SimpleNamespace(name="swap", arguments={"order_id": "W1", "item_ids": ["old"], "new_item_ids": ["v2"]}, requestor="assistant")
+    task = types.SimpleNamespace(evaluation_criteria=types.SimpleNamespace(actions=[step]))
+    agent = CoachedAgent(tools=[], domain_policy="p", llm="m", llm_args={}, task=task)
+    history = [ToolMessage(id="1", role="tool", content='{"name": "Kettle", "variants": {"v1": {}, "v2": {}, "v3": {}, "v4": {}}}')]
+    assert "without showing" in agent._problem(says("The right one is v2 for $30."), history, [])[0]
+    assert agent._problem(says("v1 is sold out, v3 costs too much, so it is v2 for $30."), history, [])[0] is None
+    assert agent._problem(says("Which order is it?"), history, [])[0] is None
+    history.append(says("v1 is sold out, v3 costs too much, so it is v2 for $30."))
+    assert agent._problem(says("Shall I swap it for v2?"), history, [])[0] is None  # shown once is enough

@@ -217,6 +217,19 @@ Work properly all the same, as an example for a new colleague who does not have 
 </answer_key>"""
 
 
+def alternatives(result: str) -> set[str]:
+    """What could be chosen from in a tool result: the versions of a product, or the flights of a day."""
+    try:
+        found = json.loads(result)
+    except ValueError:
+        return set()
+    if isinstance(found, dict) and isinstance(found.get("variants"), dict):
+        return set(found["variants"])
+    if isinstance(found, list) and found and all(isinstance(f, dict) and "flight_number" in f for f in found):
+        return {f["flight_number"] for f in found}
+    return set()
+
+
 class CoachedAgent(PromptOnlyAgent):
     """Knows the right changes and shows how to get there. Its conversations are examples to learn from, never results."""
 
@@ -245,6 +258,26 @@ class CoachedAgent(PromptOnlyAgent):
     def _listed(steps: list[tuple[str, dict]]) -> str:
         return "\n".join(f"{i}. {name}({json.dumps(arguments)})" for i, (name, arguments) in enumerate(steps, 1))
 
+    def _unexplained(self, said: str, history: list[Any]) -> str | None:
+        """A choice has to be shown, not only its result. The student sees 20 versions of a product and no key: it can learn to
+        shortlist and compare, but not to guess."""
+        before = "\n".join(m.content or "" for m in history if isinstance(m, AssistantMessage))
+        chosen = [i for _, a in self._steps for i in a.get("new_item_ids") or []]
+        chosen += [f["flight_number"] for _, a in self._steps for f in a.get("flights") or []]
+        for pick in chosen:
+            if pick not in said or pick in before:
+                continue
+            others = {
+                o for m in history if isinstance(m, ToolMessage) for group in [alternatives(m.content or "")] if pick in group for o in group
+            } - {pick}
+            if sum(o in said for o in others) < min(2, len(others)):
+                return (
+                    f"You name {pick} without showing how you got there. Write the message again. For each choice, first list the two to five versions "
+                    "or flights that come closest to the wish, each with its id, options, price and whether it is available. Then say which of them "
+                    "fit the wish and which do not, and only then name the one that is right."
+                )
+        return None
+
     def _problem(self, draft, history, spent) -> tuple[str | None, str]:
         """Even with the key a model strays from it. A change that is not in the key is held back, so no example shows a wrong one."""
         calls = [c for c in draft.tool_calls or [] if is_guarded(c.name)]
@@ -254,7 +287,7 @@ class CoachedAgent(PromptOnlyAgent):
         if logins and not known and any(c.name not in logins for c in draft.tool_calls or []):
             return "First identify the customer, by email or by name and zip code, with the tool for it. Ask for what is missing.", "key"
         if not calls:
-            return None, ""
+            return (None, "") if draft.tool_calls else (self._unexplained(draft.content or "", history), "key")
         done = [c for m in history if isinstance(m, AssistantMessage) for c in m.tool_calls or [] if c.id not in failed]
         left = [(n, a) for n, a in self._steps if n != TRANSFER and not any(c.name == n and same(c.arguments, a) for c in done)]
         if calls[0].name == TRANSFER:
