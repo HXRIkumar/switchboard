@@ -240,9 +240,13 @@ class CoachedAgent(PromptOnlyAgent):
     def _problem(self, draft, history, spent) -> tuple[str | None, str]:
         """Even with the key a model strays from it. A change that is not in the key is held back, so no example shows a wrong one."""
         calls = [c for c in draft.tool_calls or [] if is_guarded(c.name)]
+        failed = {m.id for m in history if isinstance(m, ToolMessage) and m.error}
+        logins = [t.name for t in self.tools if t.name.startswith("find_user_id")]
+        known = any(c.name in logins and c.id not in failed for m in history if isinstance(m, AssistantMessage) for c in m.tool_calls or [])
+        if logins and not known and any(c.name not in logins for c in draft.tool_calls or []):
+            return "First identify the customer, by email or by name and zip code, with the tool for it. Ask for what is missing.", "key"
         if not calls:
             return None, ""
-        failed = {m.id for m in history if isinstance(m, ToolMessage) and m.error}
         done = [c for m in history if isinstance(m, AssistantMessage) for c in m.tool_calls or [] if c.id not in failed]
         left = [(n, a) for n, a in self._steps if not any(c.name == n and same(c.arguments, a) for c in done)]
         if calls[0].name == TRANSFER:
