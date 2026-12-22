@@ -43,6 +43,7 @@ RULEBOOK. The actions that belong to each kind of problem, in their usual order:
 
 Take names, ids, emails, amounts and addresses from the chat, in lower case. Give only the details that the chat provides, in the order of the list. An action without details has an empty list.
 Answer with JSON only: {{"action": "<name>", "values": ["<detail>", ...]}}"""
+NOT_COUNTED = {"select-faq"}  # its details are numbers in a list of answers that the rulebook does not show, so nobody could know them
 QUESTION = "\n\n[The agent now does something in the system. Which action, with which details?]"
 
 
@@ -98,6 +99,12 @@ def read(answer: str) -> tuple[str, list[str]]:
     return plain(got.get("action", "")) if isinstance(got, dict) else "", [plain(v) for v in values if v not in (None, "")]
 
 
+def judge(right: tuple[str, list[str]], answer: tuple[str, list[str]]) -> tuple[bool, bool]:
+    """Is it the action that the person took, and with the same details?"""
+    same = right[0] == answer[0]
+    return same, same and (right[0] in NOT_COUNTED or list(right[1]) == list(answer[1]))
+
+
 def ask(a: argparse.Namespace, messages: list[dict]) -> tuple[str, dict]:
     body = {"model": a.model, "messages": messages, "max_tokens": 200}
     if a.effort:
@@ -135,10 +142,8 @@ def score(a: argparse.Namespace) -> None:
     results = []
     for (chat, i, _, right), (answer, _) in zip(points, answers, strict=True):
         (action, values), (theirs, details) = read(right), read(answer)
-        same = action == theirs
-        results.append(
-            {"chat": chat, "step": i // 2, "right": [action, values], "answer": [theirs, details], "action": same, "both": same and values == details}
-        )
+        same, both = judge((action, values), (theirs, details))
+        results.append({"chat": chat, "step": i // 2, "right": [action, values], "answer": [theirs, details], "action": same, "both": both})
     used = {k: sum(u.get(k) or 0 for _, u in answers) for k in ("prompt_tokens", "completion_tokens")}
     used["cached_tokens"] = sum((u.get("prompt_tokens_details") or {}).get("cached_tokens") or 0 for _, u in answers)
     usd = price(a.model, used)
@@ -174,8 +179,8 @@ def compare(files: list[Path], draws: int = 5000) -> dict:
         got = json.loads(f.read_text())
         runs[got["model"]] = {k: defaultdict(list) for k in ("action", "both")}
         for r in got["results"]:
-            for k in ("action", "both"):
-                runs[got["model"]][k][r["chat"]].append(r[k])
+            for k, good in zip(("action", "both"), judge(r["right"], r["answer"]), strict=True):
+                runs[got["model"]][k][r["chat"]].append(good)
     first, out = next(iter(runs)), {}
     for name, run in runs.items():
         out[name] = {"chats": len(run["both"]), "actions": sum(map(len, run["both"].values()))}
