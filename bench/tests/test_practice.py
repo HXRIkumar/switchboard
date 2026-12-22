@@ -1,4 +1,5 @@
-from switchboard_bench.practice import PARTIAL, by_task, credit, lessons, next_tasks, same, summary, worth
+from switchboard_bench.guard import same
+from switchboard_bench.practice import PARTIAL, by_task, credit, lessons, next_tasks, summary, worth
 
 
 def sim(task="1", trial=0, reward=0.0, changes=(), ended="user_stop"):

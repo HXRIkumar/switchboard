@@ -19,7 +19,7 @@ import json
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from switchboard_bench.guard import is_guarded
+from switchboard_bench.guard import is_guarded, same
 from switchboard_bench.report import load
 from switchboard_bench.run import DATA, save_name
 from switchboard_bench.sft import example, name
@@ -76,17 +76,6 @@ def by_task(sims: list[dict]) -> dict[tuple[str, str], list[dict]]:
         if s.get("termination_reason") not in TECHNICAL:
             tasks[(s["domain"], str(s["task_id"]))].append(s)
     return dict(tasks)
-
-
-def same(one: dict, other: dict) -> bool:
-    """Equal arguments. Items that are returned or swapped together may be listed in any order."""
-
-    def plain(arguments: dict) -> str:
-        rest = {k: v for k, v in arguments.items() if k not in ("item_ids", "new_item_ids")}
-        items, new = arguments.get("item_ids") or [], arguments.get("new_item_ids")
-        return json.dumps([rest, sorted(zip(items, new, strict=False)) if new else sorted(items)], sort_keys=True)
-
-    return plain(one) == plain(other)
 
 
 def about(arguments: dict) -> str | None:

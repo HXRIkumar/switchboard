@@ -42,7 +42,10 @@ def encode(tokenizer, row: dict, max_len: int) -> dict | None:
 
 
 def collate(rows: list[dict]) -> dict:
-    return {name: torch.tensor([values]) for name, values in rows[0].items()}
+    """Shorter texts are filled up at the end. The model reads from left to right, so what comes after a text cannot change it."""
+    longest = max(len(r["input_ids"]) for r in rows)
+    fill = {"input_ids": 0, "labels": -100}
+    return {name: torch.tensor([r[name] + [nothing] * (longest - len(r[name])) for r in rows]) for name, nothing in fill.items()}
 
 
 def answer_loss(model, inputs: dict, slice_size: int = 256) -> torch.Tensor:
@@ -53,16 +56,16 @@ def answer_loss(model, inputs: dict, slice_size: int = 256) -> torch.Tensor:
     and each slice is computed again for the gradient instead of being kept.
     """
     lm = model.get_base_model()
-    labels = inputs["labels"]
-    hidden = lm.model(input_ids=inputs["input_ids"]).last_hidden_state[0, :-1]
-    at = (labels[0, 1:] != -100).nonzero().squeeze(1)
+    follows = inputs["labels"][:, 1:]
+    learned = follows != -100
+    hidden, targets = lm.model(input_ids=inputs["input_ids"]).last_hidden_state[:, :-1][learned], follows[learned]
 
     def score(h, y):
         return torch.nn.functional.cross_entropy(lm.lm_head(h).float(), y, reduction="sum")
 
     total = hidden.new_zeros((), dtype=torch.float32)
-    for some in at.split(slice_size):
-        total = total + checkpoint(score, hidden[some], labels[0, some + 1], use_reentrant=False)
+    for h, y in zip(hidden.split(slice_size), targets.split(slice_size), strict=True):
+        total = total + checkpoint(score, h, y, use_reentrant=False)
     return total
 
 
@@ -84,9 +87,11 @@ def main() -> None:
     p.add_argument("--accumulate", type=int, default=8)
     p.add_argument("--max-len", type=int, default=16_384)
     p.add_argument("--max-steps", type=int, default=-1)
+    p.add_argument("--base", default=BASE)
+    p.add_argument("--batch", type=int, default=1, help="texts at a time. More than one only pays off if they are short and of similar length")
     a = p.parse_args()
 
-    tokenizer = AutoTokenizer.from_pretrained(BASE)
+    tokenizer = AutoTokenizer.from_pretrained(a.base)
     tokenizer.chat_template = keep_thinking_block(tokenizer.chat_template)
     rows = [json.loads(line) for line in a.data.open()]
     # Shares are cut by task and nested: the 25% set is part of the 50% set, and so on.
@@ -96,6 +101,8 @@ def main() -> None:
     data = [e for r in chosen if (e := encode(tokenizer, r, a.max_len))]
     learned = sum(label != -100 for e in data for label in e["labels"])
     facts = {
+        "base": a.base,
+        "rank": a.rank,
         "tasks": len(kept),
         "conversations": len(data),
         "too_long": len(chosen) - len(data),
@@ -105,7 +112,7 @@ def main() -> None:
     print(json.dumps(facts), flush=True)
 
     dtype = torch.bfloat16 if torch.cuda.is_bf16_supported(including_emulation=False) else torch.float16
-    model = AutoModelForCausalLM.from_pretrained(BASE, dtype=dtype, device_map={"": 0}, attn_implementation="sdpa")
+    model = AutoModelForCausalLM.from_pretrained(a.base, dtype=dtype, device_map={"": 0}, attn_implementation="sdpa")
     model.config.use_cache = False
     model.enable_input_require_grads()
     model = get_peft_model(model, LoraConfig(r=a.rank, lora_alpha=2 * a.rank, target_modules="all-linear", task_type="CAUSAL_LM"))
@@ -122,7 +129,8 @@ def main() -> None:
             learning_rate=a.rate,
             lr_scheduler_type="cosine",
             warmup_steps=5,
-            per_device_train_batch_size=1,  # conversations differ too much in length to share a batch
+            per_device_train_batch_size=a.batch,  # one for whole conversations with tools, which differ too much in length
+            train_sampling_strategy="group_by_length" if a.batch > 1 else "random",
             gradient_accumulation_steps=a.accumulate,
             gradient_checkpointing=True,
             bf16=dtype == torch.bfloat16,
@@ -138,7 +146,7 @@ def main() -> None:
         data_collator=collate,
     )
     # The longest conversation first, on its own: if it does not fit, that is known now and not in an hour.
-    longest = {k: v.to("cuda") for k, v in collate([max(data, key=lambda e: len(e["input_ids"]))]).items()}
+    longest = {k: v.to("cuda") for k, v in collate(sorted(data, key=lambda e: -len(e["input_ids"]))[: a.batch]).items()}
     model.gradient_checkpointing_enable()
     model.train()
     with torch.autocast("cuda", dtype=dtype):

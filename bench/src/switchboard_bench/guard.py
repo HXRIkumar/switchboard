@@ -40,3 +40,14 @@ def repeats(name: str, arguments: dict[str, Any], done: Iterable[tuple[str, dict
     """The same change was already made in this conversation."""
     key = json.dumps(arguments, sort_keys=True)
     return any(name == n and key == json.dumps(a, sort_keys=True) for n, a in done)
+
+
+def same(one: dict, other: dict) -> bool:
+    """Equal arguments. Items that are returned or swapped together may be listed in any order."""
+
+    def plain(arguments: dict) -> str:
+        rest = {k: v for k, v in arguments.items() if k not in ("item_ids", "new_item_ids")}
+        items, new = arguments.get("item_ids") or [], arguments.get("new_item_ids")
+        return json.dumps([rest, sorted(zip(items, new, strict=False)) if new else sorted(items)], sort_keys=True)
+
+    return plain(one) == plain(other)

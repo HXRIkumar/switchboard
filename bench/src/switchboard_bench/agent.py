@@ -17,7 +17,7 @@ from tau2.data_model.message import AssistantMessage, MultiToolMessage, SystemMe
 from tau2.registry import registry
 from tau2.utils.llm_utils import extract_json_from_llm_response, generate
 
-from switchboard_bench.guard import is_guarded, repeats, unseen_identifiers
+from switchboard_bench.guard import is_guarded, repeats, same, unseen_identifiers
 
 MAX_REVISIONS = 2
 
@@ -201,11 +201,117 @@ class PromptOnlyAgent(GuardedAgent):
         return None, ""
 
 
+COACH = """
+
+<answer_key>
+You already know how this conversation has to end. {changes}
+
+Work properly all the same, as an example for a new colleague who does not have this key:
+- Identify the customer, and look up every record and every product with the tools before you use anything from it.
+- When a wish is about choosing between versions of a product or between flights, compare them openly in your message to the customer: what they have now, which ones fit the wish and which do not and why, what they cost, and which one it will be.
+- When a request is against the policy, say which rule forbids it, and offer what is allowed.
+- Put all details of a change to the customer and wait for their yes before you make it. If they change their mind before that, go along. The key already contains what they want in the end.
+- Do every change in the key and no other. Items of one order go into one call, because an order can only be changed once.
+- Keep your messages short: a few sentences, or a small list. After the last change, ask if there is anything else.
+- The customer knows nothing about this key. Never mention it, and never use anything from it that you have not looked up or heard in the conversation.
+</answer_key>"""
+
+
+def alternatives(result: str) -> set[str]:
+    """What could be chosen from in a tool result: the versions of a product, or the flights of a day."""
+    try:
+        found = json.loads(result)
+    except ValueError:
+        return set()
+    if isinstance(found, dict) and isinstance(found.get("variants"), dict):
+        return set(found["variants"])
+    if isinstance(found, list) and found and all(isinstance(f, dict) and "flight_number" in f for f in found):
+        return {f["flight_number"] for f in found}
+    return set()
+
+
+class CoachedAgent(PromptOnlyAgent):
+    """Knows the right changes and shows how to get there. Its conversations are examples to learn from, never results."""
+
+    def __init__(self, *args: Any, task: Any, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        self._steps = steps = [
+            (a.name, a.arguments) for a in (task.evaluation_criteria.actions or []) if is_guarded(a.name) and a.requestor == "assistant"
+        ]
+        self._changes = f"These are the only changes that are right, in the order in which the customer will ask for them:\n{self._listed(steps)}"
+        theirs = [(a.name, a.arguments) for a in (task.evaluation_criteria.actions or []) if a.requestor == "user"]
+        if theirs:  # phone support: the customer makes the changes, on their own phone
+            self._changes = (
+                "The problem is solved once the customer has done these steps on their phone. Guide them there along the policy's own path, "
+                f"one check at a time, and have them test after each repair:\n{self._listed(theirs)}"
+            )
+            if steps:
+                self._changes += f"\nYou yourself make these changes on the way:\n{self._listed(steps)}"
+        elif not steps:
+            self._changes = "No change is right here: the policy forbids what the customer asks for, or the customer does not want it in the end."
+
+    @property
+    def system_prompt(self) -> str:
+        return super().system_prompt + COACH.format(changes=self._changes)
+
+    @staticmethod
+    def _listed(steps: list[tuple[str, dict]]) -> str:
+        return "\n".join(f"{i}. {name}({json.dumps(arguments)})" for i, (name, arguments) in enumerate(steps, 1))
+
+    def _unexplained(self, said: str, history: list[Any]) -> str | None:
+        """A choice has to be shown, not only its result. The student sees 20 versions of a product and no key: it can learn to
+        shortlist and compare, but not to guess."""
+        before = "\n".join(m.content or "" for m in history if isinstance(m, AssistantMessage))
+        chosen = [i for _, a in self._steps for i in a.get("new_item_ids") or []]
+        chosen += [f["flight_number"] for _, a in self._steps for f in a.get("flights") or []]
+        for pick in chosen:
+            if pick not in said or pick in before:
+                continue
+            others = {
+                o for m in history if isinstance(m, ToolMessage) for group in [alternatives(m.content or "")] if pick in group for o in group
+            } - {pick}
+            if sum(o in said for o in others) < min(2, len(others)):
+                return (
+                    f"You name {pick} without showing how you got there. Write the message again. For each choice, first list the two to five versions "
+                    "or flights that come closest to the wish, each with its id, options, price and whether it is available. Then say which of them "
+                    "fit the wish and which do not, and only then name the one that is right."
+                )
+        return None
+
+    def _problem(self, draft, history, spent) -> tuple[str | None, str]:
+        """Even with the key a model strays from it. A change that is not in the key is held back, so no example shows a wrong one."""
+        calls = [c for c in draft.tool_calls or [] if is_guarded(c.name)]
+        failed = {m.id for m in history if isinstance(m, ToolMessage) and m.error}
+        logins = [t.name for t in self.tools if t.name.startswith("find_user_id")]
+        known = any(c.name in logins and c.id not in failed for m in history if isinstance(m, AssistantMessage) for c in m.tool_calls or [])
+        if logins and not known and any(c.name not in logins for c in draft.tool_calls or []):
+            return "First identify the customer, by email or by name and zip code, with the tool for it. Ask for what is missing.", "key"
+        if not calls:
+            return (None, "") if draft.tool_calls else (self._unexplained(draft.content or "", history), "key")
+        done = [c for m in history if isinstance(m, AssistantMessage) for c in m.tool_calls or [] if c.id not in failed]
+        left = [(n, a) for n, a in self._steps if n != TRANSFER and not any(c.name == n and same(c.arguments, a) for c in done)]
+        if calls[0].name == TRANSFER:
+            if not left and any(n == TRANSFER for n, _ in self._steps):
+                return None, ""  # the policy really calls for a person here
+            return (
+                "Do not transfer. " + (f"Still to do:\n{self._listed(left)}" if left else "Everything is done, so ask if there is anything else.")
+            ), "key"
+        if len(calls) == 1 and any(calls[0].name == n and same(calls[0].arguments, a) for n, a in left):
+            return None, ""
+        todo = (
+            f"Right and still to do:\n{self._listed(left)}\nIf you have told the customer something else, correct that first."
+            if left
+            else "Nothing is left to change."
+        )
+        return f"This is not one of the right changes. {todo}", "key"
+
+
 def register(models: Models | None = None) -> None:
-    for name, agent in {"switchboard": GuardedAgent, "prompt_only": PromptOnlyAgent}.items():
+    for name, agent in {"switchboard": GuardedAgent, "prompt_only": PromptOnlyAgent, "coached": CoachedAgent}.items():
         if registry.get_agent_factory(name) is None:
 
             def create(tools, domain_policy, agent=agent, **kwargs):
-                return agent(tools=tools, domain_policy=domain_policy, llm=kwargs["llm"], llm_args=kwargs.get("llm_args"), models=models)
+                extra = {"task": kwargs["task"]} if agent is CoachedAgent else {}
+                return agent(tools=tools, domain_policy=domain_policy, llm=kwargs["llm"], llm_args=kwargs.get("llm_args"), models=models, **extra)
 
             registry.register_agent_factory(create, name)
