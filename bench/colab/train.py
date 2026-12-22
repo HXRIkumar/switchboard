@@ -84,9 +84,10 @@ def main() -> None:
     p.add_argument("--accumulate", type=int, default=8)
     p.add_argument("--max-len", type=int, default=16_384)
     p.add_argument("--max-steps", type=int, default=-1)
+    p.add_argument("--base", default=BASE)
     a = p.parse_args()
 
-    tokenizer = AutoTokenizer.from_pretrained(BASE)
+    tokenizer = AutoTokenizer.from_pretrained(a.base)
     tokenizer.chat_template = keep_thinking_block(tokenizer.chat_template)
     rows = [json.loads(line) for line in a.data.open()]
     # Shares are cut by task and nested: the 25% set is part of the 50% set, and so on.
@@ -96,6 +97,8 @@ def main() -> None:
     data = [e for r in chosen if (e := encode(tokenizer, r, a.max_len))]
     learned = sum(label != -100 for e in data for label in e["labels"])
     facts = {
+        "base": a.base,
+        "rank": a.rank,
         "tasks": len(kept),
         "conversations": len(data),
         "too_long": len(chosen) - len(data),
@@ -105,7 +108,7 @@ def main() -> None:
     print(json.dumps(facts), flush=True)
 
     dtype = torch.bfloat16 if torch.cuda.is_bf16_supported(including_emulation=False) else torch.float16
-    model = AutoModelForCausalLM.from_pretrained(BASE, dtype=dtype, device_map={"": 0}, attn_implementation="sdpa")
+    model = AutoModelForCausalLM.from_pretrained(a.base, dtype=dtype, device_map={"": 0}, attn_implementation="sdpa")
     model.config.use_cache = False
     model.enable_input_require_grads()
     model = get_peft_model(model, LoraConfig(r=a.rank, lora_alpha=2 * a.rank, target_modules="all-linear", task_type="CAUSAL_LM"))
