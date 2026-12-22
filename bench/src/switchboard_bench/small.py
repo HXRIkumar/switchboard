@@ -19,6 +19,7 @@ from switchboard_bench.report import attempts, load
 from switchboard_bench.run import DATA, ROOT, WORK, save_name
 from switchboard_bench.splits import DOMAINS
 from switchboard_bench.stats import interval, paired_difference, pass_hat_k
+from switchboard_bench.sure import measure
 
 NAMES = {
     "final-luna": "GPT-6 Luna",
@@ -86,6 +87,7 @@ def main() -> None:
     p.add_argument("--test", nargs="*", default=[])
     p.add_argument("--curve", nargs="*", default=[], help="NUMBER=FILE: what the model scored that learned from this number of chats")
     p.add_argument("--rival", type=Path, help="for the curve: the larger model's file")
+    p.add_argument("--sure", type=Path, nargs=2, metavar=("DEVELOPMENT", "TEST"), help="answers with their confidence: the first set the cut-off")
     p.add_argument("--facts", type=Path, help="how the models were trained: a JSON file that is copied in")
     a = p.parse_args()
     path = ROOT / "results" / "small-model.json"
@@ -104,6 +106,8 @@ def main() -> None:
         result["curve"] = curve(a.curve, a.rival)
     if a.exam:
         result["exam"] = runs(a.exam)
+    if a.sure:
+        result["sure"] = measure(*a.sure)
     if a.first_exam:
         result["first exam"] = runs(a.first_exam)
     if a.test:

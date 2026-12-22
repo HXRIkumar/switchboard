@@ -162,6 +162,37 @@ def curve(small: dict, t: dict) -> str:
     return frame(width, height, "How many chats does it take?", subtitle, t, body)
 
 
+def trust(small: dict, t: dict) -> str:
+    """How often the model is right if it acts alone on the answers it is most sure about, from few of them to all."""
+    s = small["sure"]
+    left, right, top, bottom, width, height, floor = 64, 700, 88, 316, 800, 372, 0.7
+
+    def x(v: float) -> float:
+        return left + v * (right - left)
+
+    def y(v: float) -> float:
+        return bottom - (v - floor) / (1 - floor) * (bottom - top)
+
+    body = []
+    for v in (0.7, 0.8, 0.9, 1):
+        body.append(f"<line x1='{left}' x2='{right}' y1='{y(v):.1f}' y2='{y(v):.1f}' stroke='{t['grid']}'/>")
+        body.append(text(left - 10, y(v) + 4, f"{v:.0%}", t["soft"], 12, "end"))
+    body += [text(x(v), bottom + 22, f"{v:.0%}", t["soft"], 12, "middle") for v in (0, 0.25, 0.5, 0.75, 1)]
+    line = " ".join(f"{x(a):.1f},{y(b):.1f}" for a, b in s["curve"])
+    body.append(f"<polyline points='{line}' fill='none' stroke='{t['ours']}' stroke-width='2' stroke-linejoin='round'/>")
+    share, good = s["alone"][0], s["right_when_sure"][0]
+    body.append(
+        f"<line x1='{x(share):.1f}' x2='{x(share):.1f}' y1='{y(good):.1f}' y2='{bottom}' stroke='{t['base']}' stroke-width='2' stroke-dasharray='6 5'/>"
+    )
+    body.append(f"<circle cx='{x(share):.1f}' cy='{y(good):.1f}' r='6' fill='{t['ours']}' stroke='{t['surface']}' stroke-width='2'/>")
+    body.append(text(x(share) + 12, y(good) - 10, f"{share:.0%} of the actions, {good:.1%} right", t["ink"], 13, weight=600))
+    body.append(text(x(share) - 10, bottom - 12, "cut-off, set on other chats", t["soft"], 12, "end"))
+    end = s["curve"][-1][1]
+    body.append(text(x(1) + 8, y(end) + 4, f"{end:.1%}", t["ink"], 13, weight=600))
+    body.append(text((left + right) / 2, bottom + 44, "share of the actions that it does alone, the surest first", t["soft"], 12, "middle"))
+    return frame(width, height, "It knows when it is unsure", f"How often the 2B is right when it acts alone, in {s['chats']:,} test chats.", t, body)
+
+
 def main(label: str, base: str = "", ours: str = "") -> None:
     folder: Path = ROOT.parent / "docs" / "images"
     if label == "small":
@@ -170,6 +201,8 @@ def main(label: str, base: str = "", ours: str = "") -> None:
             (folder / f"chats-{mode}.svg").write_text(bars(small["chats"], theme))
             if "curve" in small:
                 (folder / f"chats-curve-{mode}.svg").write_text(curve(small, theme))
+            if "sure" in small:
+                (folder / f"chats-alone-{mode}.svg").write_text(trust(small, theme))
         return
     results = json.loads((ROOT / "results" / f"{label}.json").read_text())["runs"]
     runs = {"base": results[base], "ours": results[ours]}

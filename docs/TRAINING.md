@@ -44,7 +44,30 @@ sentences. Without those 58, the trained 2B is at 83.4% and GPT-6 Luna at 72.4%.
 **It runs on a laptop.** Compressed to 1.3 GB, and on a MacBook with an M4, it gave the same quality. Half of its answers took
 less than 0.85 seconds, and 95% less than 1.8.
 
-### 2. A hard exam
+### 2. How much could it do alone?
+
+A model that is wrong 17% of the time cannot work alone. But it knows when it is unsure. The probability that it gives to its own
+answer tells right from wrong quite well:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/chats-alone-dark.svg">
+  <img src="images/chats-alone-light.svg" width="800" alt="How often the 2B is right by the share of actions that it does alone, the surest first. It stays above 95% up to 60% of the actions and falls to 83% for all of them.">
+</picture>
+
+<!-- ALONE:START -->
+| In the test chats | |
+| --- | ---: |
+| Actions it is sure about, and does alone | 65.7% (64% to 68%) |
+| **Right, when it is sure** | **93.9% (93% to 95%)** |
+| Right, when it is not sure and a person should look first | 62.7% (59% to 66%) |
+<!-- ALONE:END -->
+
+I set the cut-off on the 200 chats I develop on, so that 95% of the answers above it were right. In the test chats it was a little
+less. Asking GPT-6 Luna when the small model is unsure would not help: on the chats I develop on, it was right in only 48% of those
+cases. They are the hard ones, and a person should decide. (The model answered the test chats a second time for this, because the
+first pass had not kept the probabilities.)
+
+### 3. A hard exam
 
 τ²-bench has only 57 shop tasks and 24 airline tasks to practise on, and a good model already solves most of them. So I wrote
 a [generator](../bench/src/switchboard_bench/invent.py) that makes harder ones from the shop's and the airline's own records:
@@ -64,7 +87,7 @@ from another seed, which every model took once. For completeness, this is the fi
 *Still running. The numbers follow.*
 <!-- FIRSTEXAM:END -->
 
-### 3. The public benchmark
+### 4. The public benchmark
 
 <!-- SMALLTEST:START -->
 *Still running. The numbers follow.*

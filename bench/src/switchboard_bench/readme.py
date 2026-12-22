@@ -98,6 +98,20 @@ def chat_gaps(small: dict) -> str:
     return "\n".join(rows)
 
 
+def alone(small: dict) -> str:
+    """How much the small model could do without a person looking first."""
+    s = small["sure"]
+    return "\n".join(
+        [
+            "| In the test chats | |",
+            "| --- | ---: |",
+            f"| Actions it is sure about, and does alone | {share(s['alone'])} |",
+            f"| **Right, when it is sure** | **{share(s['right_when_sure'])}** |",
+            f"| Right, when it is not sure and a person should look first | {share(s['right_when_unsure'])} |",
+        ]
+    )
+
+
 def agents(group: dict, about: str) -> str:
     """How many tasks a model solves as the whole agent, once and every time."""
     domains = {d: n for d, n in DOMAINS.items() if any(d in m["solved_by_domain"] for m in group.values())}
@@ -131,6 +145,10 @@ def blocks() -> dict[str, str]:
     made = {"BENCH": render(json.loads((ROOT / "results" / "test.json").read_text()))}
     if "chats" in small:
         made |= {"CHATS": chats(small), "CHATGAPS": chat_gaps(small)}
+    if "sure" in small:
+        s = small["sure"]
+        line = f"it does {s['alone'][0]:.0%} of the actions alone, and {s['right_when_sure'][0]:.0%} of those are right. A person looks at the rest."
+        made |= {"ALONE": alone(small), "ALONELINE": f"It also knows when it is unsure. With a cut-off that I set on other chats, {line}"}
     if "exam" in small:
         made["EXAM"] = agents(small["exam"], "100 invented tasks with two to four requests each, from customers that no training conversation had.")
     if "first exam" in small:
