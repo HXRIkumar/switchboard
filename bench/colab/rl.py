@@ -2,10 +2,10 @@
 
     python rl.py --batch rl-0.jsonl --out /content/adapter-rl1 [--start /content/adapter-rl0/final]
 
-Every conversation comes with an advantage: how much better it went than the model's other attempts at the same task.
-The update makes the agent's words in better attempts more likely, and in worse attempts less likely.
-How far a word may move is limited as in PPO, and the round ends early when the model has moved too far
-from the one that held the conversations, because then they no longer say much about it.
+Every message of the agent comes with a weight: how much better this part went than in the model's other attempts at the
+same task (see practice.py). The update makes the words with a weight above zero more likely, and the others less likely.
+How far a word may move is limited as in PPO, and the round ends early when the model has moved too far from the one
+that held the conversations, because then they no longer say much about it.
 """
 
 import argparse
@@ -26,14 +26,21 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 TEMPERATURE = 0.7  # the conversations were sampled at this temperature, so words are scored at it as well
 
 
-def without_greeting(row: dict, e: dict) -> dict:
-    """The first message is a fixed greeting that the model did not write, so nothing can be learned from it."""
-    if row["messages"][1]["role"] == "assistant":
-        at = next(i for i, label in enumerate(e["labels"]) if label != -100)
-        while e["labels"][at] != -100:
-            e["labels"][at] = -100
-            at += 1
-    return e
+def weigh(e: dict, row: dict) -> dict | None:
+    """Gives every token the agent wrote the weight of its message. The first message is a fixed greeting that the model did not
+    write, so nothing can be learned from it."""
+    ids, labels, weights, message = e["input_ids"], list(e["labels"]), [], -1
+    for i, label in enumerate(labels):
+        if label == -100:
+            continue
+        message += labels[i - 1] == -100
+        if message == 0 and row["messages"][1]["role"] == "assistant":
+            labels[i] = None
+        elif message < len(row["weights"]):
+            weights.append(row["weights"][message])
+    if message + 1 != len(row["weights"]):
+        return None  # the text does not have as many messages as the conversation, so the weights cannot be placed
+    return {"input_ids": ids, "labels": [-100 if label is None else label for label in labels], "weights": torch.tensor(weights)}
 
 
 def word_scores(model, e: dict, slice_size: int = 256) -> torch.Tensor:
@@ -49,9 +56,9 @@ def word_scores(model, e: dict, slice_size: int = 256) -> torch.Tensor:
     return torch.cat([checkpoint(score, hidden[some], labels[some + 1], use_reentrant=False) for some in at.split(slice_size)])
 
 
-def surrogate(new: torch.Tensor, old: torch.Tensor, advantage: float, clip: float) -> torch.Tensor:
+def surrogate(new: torch.Tensor, old: torch.Tensor, weights: torch.Tensor, clip: float) -> torch.Tensor:
     ratio = (new - old).exp()
-    return torch.minimum(ratio * advantage, ratio.clamp(1 - clip, 1 + clip) * advantage)
+    return torch.minimum(ratio * weights, ratio.clamp(1 - clip, 1 + clip) * weights)
 
 
 def main() -> None:
@@ -60,12 +67,15 @@ def main() -> None:
     p.add_argument("--start", default="", help="adapter to continue from; without one the untrained model is the start")
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--base", default=BASE)
-    p.add_argument("--rate", type=float, default=1e-4)
+    p.add_argument("--rate", type=float, default=2e-5, help="at 1e-4 the first round reached --max-shift after 40%% of its conversations")
     p.add_argument("--rank", type=int, default=32)
     p.add_argument("--accumulate", type=int, default=16, help="conversations per step, never splitting a task")
     p.add_argument("--epochs", type=int, default=1)
     p.add_argument("--clip", type=float, default=0.2)
     p.add_argument("--max-shift", type=float, default=0.02, help="stop when the mean log-probability has moved this far (KL)")
+    p.add_argument(
+        "--watch", type=float, default=0.3, help="share of the tasks on which the shift is measured. Knowing the old scores takes a pass of its own"
+    )
     p.add_argument("--max-len", type=int, default=16_384)
     a = p.parse_args()
     random.seed(0)
@@ -77,8 +87,9 @@ def main() -> None:
     rows = [json.loads(line) for line in a.batch.open()]
     data = []
     for r in rows:
-        if e := encode(tokenizer, r, a.max_len):
-            data.append(without_greeting(r, e) | {"advantage": r["advantage"], "task": r["id"].rsplit("/", 1)[0]})
+        if (e := encode(tokenizer, r, a.max_len)) and (e := weigh(e, r)):
+            data.append(e | {"task": r["id"].rsplit("/", 1)[0]})
+    watched = {t for t in {e["task"] for e in data} if random.Random(t).random() < a.watch}
 
     cuda = torch.cuda.is_available()
     model = AutoModelForCausalLM.from_pretrained(a.base, dtype=torch.bfloat16, device_map={"": 0 if cuda else "cpu"}, attn_implementation="sdpa")
@@ -97,16 +108,16 @@ def main() -> None:
 
     with torch.no_grad(), autocast:
         for e in data:
-            e["old"] = word_scores(model, e).cpu()
-    everything = torch.cat([e["old"] for e in data])
+            e["old"] = word_scores(model, e).cpu() if e["task"] in watched else None
+    everything = torch.cat([e["old"] for e in data if e["old"] is not None])
     facts = {
         "batch": a.batch.name,
         "start": a.start,
         "conversations": len(data),
-        "too_long": len(rows) - len(data),
+        "left_out": len(rows) - len(data),
         "tasks": len({e["task"] for e in data}),
         "tokens": sum(len(e["input_ids"]) for e in data),
-        "learned_tokens": len(everything),
+        "learned_tokens": sum(len(e["weights"]) for e in data),
         "mean_score": round(everything.mean().item(), 4),
         "surprising": round((everything < -5).float().mean().item(), 5),  # high if the text differs from what the model sampled
         "scored_after_s": round(time.time() - began),
@@ -127,18 +138,21 @@ def main() -> None:
         if current and (len(current) >= a.accumulate // 2 or not batches):
             batches.append(current)
         for batch in batches:
-            words = sum(len(e["old"]) for e in batch)
-            shift = clipped = gain = 0.0
+            words, seen = sum(len(e["weights"]) for e in batch), max(1, sum(len(e["weights"]) for e in batch if e["old"] is not None))
+            shift = clipped = lift = 0.0
             for e in batch:
                 with autocast:
                     new = word_scores(model, e)
-                    old = e["old"].to(new.device)
-                    better = surrogate(new, old, e["advantage"], a.clip)
-                    (-better.sum() / words).backward()
+                    weights = e["weights"].to(new.device)
+                    # In one pass with small steps the model hardly moves, so its scores of the moment stand in for the old ones.
+                    old = new.detach() if e["old"] is None else e["old"].to(new.device)
+                    (-surrogate(new, old, weights, a.clip).sum() / words).backward()
+                if e["old"] is None:
+                    continue
                 with torch.no_grad():
-                    shift += (old - new).sum().item() / words
-                    clipped += ((new - old).exp() - 1).abs().gt(a.clip).sum().item() / words
-                    gain += (better.sum().item() - e["advantage"] * len(old)) / words
+                    shift += (old - new).sum().item() / seen
+                    clipped += ((new - old).exp() - 1).abs().gt(a.clip).sum().item() / seen
+                    lift += (weights * (new - old)).sum().item() / seen
             if shift > a.max_shift:  # this batch was only looked at: the model it would have changed has moved too far already
                 print(f"stopped before step {len(steps) + 1}: shift {shift:.4f}", flush=True)
                 optimizer.zero_grad(set_to_none=True)
@@ -148,7 +162,9 @@ def main() -> None:
             norm = torch.nn.utils.clip_grad_norm_(learned, 1.0).item()
             optimizer.step()
             optimizer.zero_grad(set_to_none=True)
-            steps.append({"shift": round(shift, 5), "clipped": round(clipped, 4), "gain": round(gain, 6), "gradient": round(norm, 4)})
+            # Measured before the step, so in the first epoch on tasks that this round has not learned from yet: above zero means
+            # that what was learned from other tasks also makes the better attempts at these ones more likely than the worse ones.
+            steps.append({"lift": round(lift, 6), "shift": round(shift, 5), "clipped": round(clipped, 4), "gradient": round(norm, 4)})
             print(f"epoch {epoch + 1} step {len(steps)}/{len(batches) * a.epochs} {json.dumps(steps[-1])} {time.time() - began:.0f} s", flush=True)
         else:
             continue
