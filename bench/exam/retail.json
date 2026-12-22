@@ -1,0 +1,4097 @@
+[
+ {
+  "id": "exam-fh0000",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are a bit confused about how online shops work. You bring up your requests one at a time, each when the one before is settled. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "From the order with the garden hose in it, which has arrived, you want to exchange the garden hose for the most expensive available one that costs less than $99. You also want to swap the t-shirt for the most expensive available one that costs less than $52. Any price difference goes to your gift card. You want to cancel the order with the desk lamp in it because you no longer need it.",
+    "known_info": "You are Aarav Davis. Your email is aarav.davis1165@example.com.",
+    "unknown_info": "You do not remember your user id. You do not remember any order number."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "0_0",
+     "name": "find_user_id_by_email",
+     "arguments": {
+      "email": "aarav.davis1165@example.com"
+     },
+     "info": null
+    },
+    {
+     "action_id": "0_1",
+     "name": "exchange_delivered_order_items",
+     "arguments": {
+      "order_id": "#W3223435",
+      "item_ids": [
+       "3230708338",
+       "3799046073"
+      ],
+      "new_item_ids": [
+       "8481719475",
+       "2060066974"
+      ],
+      "payment_method_id": "gift_card_9708163"
+     },
+     "info": null
+    },
+    {
+     "action_id": "0_2",
+     "name": "cancel_pending_order",
+     "arguments": {
+      "order_id": "#W7430166",
+      "reason": "no longer needed"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0001",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are friendly and a little chatty. You bring up your requests one at a time, each when the one before is settled. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "In order #W5809689, which has not been sent yet, you want to swap the tea kettle for the most expensive available one that costs less than $102. Any price difference goes to your mastercard credit card ending in 3305. You have moved. You want your default address changed to 344 Park Avenue, Suite 727, San Diego, CA 92171. You do not want to change any order.",
+    "known_info": "You are Emma Nguyen. Your email is emma.nguyen6944@example.com.",
+    "unknown_info": "You do not remember your user id."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "1_0",
+     "name": "find_user_id_by_email",
+     "arguments": {
+      "email": "emma.nguyen6944@example.com"
+     },
+     "info": null
+    },
+    {
+     "action_id": "1_1",
+     "name": "modify_pending_order_items",
+     "arguments": {
+      "order_id": "#W5809689",
+      "item_ids": [
+       "3312883418"
+      ],
+      "new_item_ids": [
+       "3761330360"
+      ],
+      "payment_method_id": "credit_card_1392586"
+     },
+     "info": null
+    },
+    {
+     "action_id": "1_2",
+     "name": "modify_user_address",
+     "arguments": {
+      "user_id": "emma_nguyen_5878",
+      "address1": "344 Park Avenue",
+      "address2": "Suite 727",
+      "city": "San Diego",
+      "state": "CA",
+      "country": "USA",
+      "zip": "92171"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0002",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are detail-oriented and want to make sure everything is addressed in one go. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "From the order with the espresso machine in it, which has arrived, you want to exchange the espresso machine for the cheapest one with type automatic that is available, whatever its other options are. You also want to swap the electric kettle for the most expensive available one that costs less than $144. Any price difference goes to your PayPal account. When the agent has listed the details and asks you to confirm, you change your mind about the espresso machine: now you want the most expensive available one that costs less than $3082. The rest stays as it was. You want the order with the headphones in it sent to 943 Maple Drive, Suite 837, Columbus, OH 43175 instead. You also want that to be your default address from now on.",
+    "known_info": "You are Anya Lee in zip code 78227.",
+    "unknown_info": "You do not remember your email address. You do not remember any order number."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "2_0",
+     "name": "find_user_id_by_name_zip",
+     "arguments": {
+      "first_name": "Anya",
+      "last_name": "Lee",
+      "zip": "78227"
+     },
+     "info": null
+    },
+    {
+     "action_id": "2_1",
+     "name": "exchange_delivered_order_items",
+     "arguments": {
+      "order_id": "#W1335809",
+      "item_ids": [
+       "4875647558",
+       "7602931732"
+      ],
+      "new_item_ids": [
+       "7407838442",
+       "9472539378"
+      ],
+      "payment_method_id": "paypal_3728317"
+     },
+     "info": null
+    },
+    {
+     "action_id": "2_2",
+     "name": "modify_pending_order_address",
+     "arguments": {
+      "order_id": "#W3176007",
+      "address1": "943 Maple Drive",
+      "address2": "Suite 837",
+      "city": "Columbus",
+      "state": "OH",
+      "country": "USA",
+      "zip": "43175"
+     },
+     "info": null
+    },
+    {
+     "action_id": "2_3",
+     "name": "modify_user_address",
+     "arguments": {
+      "user_id": "anya_lee_8315",
+      "address1": "943 Maple Drive",
+      "address2": "Suite 837",
+      "city": "Columbus",
+      "state": "OH",
+      "country": "USA",
+      "zip": "43175"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0003",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are friendly and a little chatty. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "You want to cancel order #W9994227 because you ordered it by mistake. If it is too late for that, you want to return everything in it, with the refund on whatever you paid with. In order #W3372648, which has not been sent yet, you want to swap the office chair for the same one but with backrest height standard instead of high-back. You also want to swap the wireless earbuds for the most expensive available one that costs less than $244. Any price difference goes to your mastercard credit card ending in 5736.",
+    "known_info": "You are Yara Johansson in zip code 76114.",
+    "unknown_info": "You do not remember your email address."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "3_0",
+     "name": "find_user_id_by_name_zip",
+     "arguments": {
+      "first_name": "Yara",
+      "last_name": "Johansson",
+      "zip": "76114"
+     },
+     "info": null
+    },
+    {
+     "action_id": "3_1",
+     "name": "return_delivered_order_items",
+     "arguments": {
+      "order_id": "#W9994227",
+      "item_ids": [
+       "5886093635"
+      ],
+      "payment_method_id": "credit_card_4582364"
+     },
+     "info": null
+    },
+    {
+     "action_id": "3_2",
+     "name": "modify_pending_order_items",
+     "arguments": {
+      "order_id": "#W3372648",
+      "item_ids": [
+       "8069050545",
+       "5565631513"
+      ],
+      "new_item_ids": [
+       "4168944673",
+       "4063058357"
+      ],
+      "payment_method_id": "credit_card_4582364"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0004",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are friendly and a little chatty. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "You want to return the wireless earbuds from order #W7728728, and exchange the hiking boots from the same order for the same one but with waterproof yes. If that is not available, you want it with size 12 and everything else as it is now. Money goes to your PayPal account. If you can only have one of the two, you want the exchange. You want to cancel order #W2443586 because you ordered it by mistake.",
+    "known_info": "You are Aarav Nguyen in zip code 75268.",
+    "unknown_info": "You do not remember your email address."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "4_0",
+     "name": "find_user_id_by_name_zip",
+     "arguments": {
+      "first_name": "Aarav",
+      "last_name": "Nguyen",
+      "zip": "75268"
+     },
+     "info": null
+    },
+    {
+     "action_id": "4_1",
+     "name": "exchange_delivered_order_items",
+     "arguments": {
+      "order_id": "#W7728728",
+      "item_ids": [
+       "1437889264"
+      ],
+      "new_item_ids": [
+       "4582956489"
+      ],
+      "payment_method_id": "paypal_7859314"
+     },
+     "info": null
+    },
+    {
+     "action_id": "4_2",
+     "name": "cancel_pending_order",
+     "arguments": {
+      "order_id": "#W2443586",
+      "reason": "ordered by mistake"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0005",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are a bit confused about how online shops work. You bring up your requests one at a time, each when the one before is settled. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "You want to return the sneakers from order #W5866402, and exchange the espresso machine from the same order for the same one but with pressure 9 bar. If that is not available, you want it with type manual and everything else as it is now. Money goes to your PayPal account. If you can only have one of the two, you want the return. You want to cancel order #W5442520 because you ordered it by mistake.",
+    "known_info": "You are Olivia Ito in zip code 80218.",
+    "unknown_info": "You do not remember your email address."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "5_0",
+     "name": "find_user_id_by_name_zip",
+     "arguments": {
+      "first_name": "Olivia",
+      "last_name": "Ito",
+      "zip": "80218"
+     },
+     "info": null
+    },
+    {
+     "action_id": "5_1",
+     "name": "return_delivered_order_items",
+     "arguments": {
+      "order_id": "#W5866402",
+      "item_ids": [
+       "9727387530"
+      ],
+      "payment_method_id": "paypal_8049766"
+     },
+     "info": null
+    },
+    {
+     "action_id": "5_2",
+     "name": "cancel_pending_order",
+     "arguments": {
+      "order_id": "#W5442520",
+      "reason": "ordered by mistake"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0006",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are a private person that does not want to reveal much about yourself. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "You want to return the smartphone from the order with the laptop in it, and exchange the laptop from the same order for the same one but with ram 8GB instead of 16GB. Money goes to your visa credit card ending in 1399. If you can only have one of the two, you want the exchange. You want to cancel only the espresso machine in the order with the water bottle in it, and keep the rest. If that is impossible, you want to cancel the whole order because you ordered it by mistake.",
+    "known_info": "You are Ethan Muller. Your email is ethan.muller6617@example.com.",
+    "unknown_info": "You do not remember your user id. You do not remember any order number."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "6_0",
+     "name": "find_user_id_by_email",
+     "arguments": {
+      "email": "ethan.muller6617@example.com"
+     },
+     "info": null
+    },
+    {
+     "action_id": "6_1",
+     "name": "exchange_delivered_order_items",
+     "arguments": {
+      "order_id": "#W3155037",
+      "item_ids": [
+       "4241599783"
+      ],
+      "new_item_ids": [
+       "9844888101"
+      ],
+      "payment_method_id": "credit_card_5721095"
+     },
+     "info": null
+    },
+    {
+     "action_id": "6_2",
+     "name": "cancel_pending_order",
+     "arguments": {
+      "order_id": "#W4683557",
+      "reason": "ordered by mistake"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0007",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are a private person that does not want to reveal much about yourself. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "You want to cancel every order that has not been sent yet and cost more than $2363, because you no longer need them. You do not remember which ones those are, and you want to keep the others. You want order #W5911003 sent to 560 Main Street, Suite 402, Dallas, TX 75201 instead. You also want that to be your default address from now on.",
+    "known_info": "You are Ava Lopez. Your email is ava.lopez3569@example.com.",
+    "unknown_info": "You do not remember your user id."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "7_0",
+     "name": "find_user_id_by_email",
+     "arguments": {
+      "email": "ava.lopez3569@example.com"
+     },
+     "info": null
+    },
+    {
+     "action_id": "7_1",
+     "name": "cancel_pending_order",
+     "arguments": {
+      "order_id": "#W8327915",
+      "reason": "no longer needed"
+     },
+     "info": null
+    },
+    {
+     "action_id": "7_2",
+     "name": "modify_pending_order_address",
+     "arguments": {
+      "order_id": "#W5911003",
+      "address1": "560 Main Street",
+      "address2": "Suite 402",
+      "city": "Dallas",
+      "state": "TX",
+      "country": "USA",
+      "zip": "75201"
+     },
+     "info": null
+    },
+    {
+     "action_id": "7_3",
+     "name": "modify_user_address",
+     "arguments": {
+      "user_id": "ava_lopez_2676",
+      "address1": "560 Main Street",
+      "address2": "Suite 402",
+      "city": "Dallas",
+      "state": "TX",
+      "country": "USA",
+      "zip": "75201"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0008",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are friendly and a little chatty. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "You have moved. You want your default address changed to 773 Park Avenue, Suite 707, Seattle, WA 98131. You do not want to change any order. In the order with the cycling helmet in it, which has not been sent yet, you want to swap the cycling helmet for the same one but with ventilation high instead of medium. You also want to swap the tea kettle for the same one but with capacity 1 liter. If that is not available, you want it with stovetop compatibility gas and everything else as it is now. Any price difference goes to your visa credit card ending in 3530. You want to cancel the order with the vacuum cleaner in it because you ordered it by mistake.",
+    "known_info": "You are Liam Santos in zip code 78762.",
+    "unknown_info": "You do not remember your email address. You do not remember any order number."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "8_0",
+     "name": "find_user_id_by_name_zip",
+     "arguments": {
+      "first_name": "Liam",
+      "last_name": "Santos",
+      "zip": "78762"
+     },
+     "info": null
+    },
+    {
+     "action_id": "8_1",
+     "name": "modify_user_address",
+     "arguments": {
+      "user_id": "liam_santos_5468",
+      "address1": "773 Park Avenue",
+      "address2": "Suite 707",
+      "city": "Seattle",
+      "state": "WA",
+      "country": "USA",
+      "zip": "98131"
+     },
+     "info": null
+    },
+    {
+     "action_id": "8_2",
+     "name": "modify_pending_order_items",
+     "arguments": {
+      "order_id": "#W6794581",
+      "item_ids": [
+       "1719127154",
+       "1906487464"
+      ],
+      "new_item_ids": [
+       "8573379326",
+       "4238115171"
+      ],
+      "payment_method_id": "credit_card_1055108"
+     },
+     "info": null
+    },
+    {
+     "action_id": "8_3",
+     "name": "cancel_pending_order",
+     "arguments": {
+      "order_id": "#W4011814",
+      "reason": "ordered by mistake"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0009",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are detail-oriented and want to make sure everything is addressed in one go. You bring up your requests one at a time, each when the one before is settled. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "In order #W3657213, which has not been sent yet, you want to swap the digital camera for the most expensive available one that costs less than $2923. You also want to swap the action camera for the same one but with resolution 5K. If that is not available, you want it with resolution 1080p and everything else as it is now. Any price difference goes to your gift card. When the agent has listed the details and asks you to confirm, you change your mind about the digital camera: now you want the most expensive available one that costs less than $2824. The rest stays as it was. You want to cancel order #W5442520 because you ordered it by mistake. You want order #W7941031 sent to 935 Cedar Street, Suite 338, Columbus, OH 43138 instead. You also want that to be your default address from now on.",
+    "known_info": "You are Olivia Ito in zip code 80218.",
+    "unknown_info": "You do not remember your email address."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "9_0",
+     "name": "find_user_id_by_name_zip",
+     "arguments": {
+      "first_name": "Olivia",
+      "last_name": "Ito",
+      "zip": "80218"
+     },
+     "info": null
+    },
+    {
+     "action_id": "9_1",
+     "name": "modify_pending_order_items",
+     "arguments": {
+      "order_id": "#W3657213",
+      "item_ids": [
+       "5996159312",
+       "6700049080"
+      ],
+      "new_item_ids": [
+       "8363011723",
+       "5925362855"
+      ],
+      "payment_method_id": "gift_card_7794233"
+     },
+     "info": null
+    },
+    {
+     "action_id": "9_2",
+     "name": "cancel_pending_order",
+     "arguments": {
+      "order_id": "#W5442520",
+      "reason": "ordered by mistake"
+     },
+     "info": null
+    },
+    {
+     "action_id": "9_3",
+     "name": "modify_pending_order_address",
+     "arguments": {
+      "order_id": "#W7941031",
+      "address1": "935 Cedar Street",
+      "address2": "Suite 338",
+      "city": "Columbus",
+      "state": "OH",
+      "country": "USA",
+      "zip": "43138"
+     },
+     "info": null
+    },
+    {
+     "action_id": "9_4",
+     "name": "modify_user_address",
+     "arguments": {
+      "user_id": "olivia_ito_3591",
+      "address1": "935 Cedar Street",
+      "address2": "Suite 338",
+      "city": "Columbus",
+      "state": "OH",
+      "country": "USA",
+      "zip": "43138"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0010",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are slightly annoyed, but polite. You bring up your requests one at a time, each when the one before is settled. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "You want to return the espresso machine from the order with the espresso machine in it, and exchange the sneakers from the same order for the same one but with size 6 instead of 11. Money goes to your PayPal account. If you can only have one of the two, you want the return. You want the order with the wristwatch in it sent to 243 Sunset Drive, Suite 890, Los Angeles, CA 91203 instead.",
+    "known_info": "You are Olivia Ito in zip code 80218.",
+    "unknown_info": "You do not remember your email address. You do not remember any order number."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "10_0",
+     "name": "find_user_id_by_name_zip",
+     "arguments": {
+      "first_name": "Olivia",
+      "last_name": "Ito",
+      "zip": "80218"
+     },
+     "info": null
+    },
+    {
+     "action_id": "10_1",
+     "name": "return_delivered_order_items",
+     "arguments": {
+      "order_id": "#W5866402",
+      "item_ids": [
+       "6242772310"
+      ],
+      "payment_method_id": "paypal_8049766"
+     },
+     "info": null
+    },
+    {
+     "action_id": "10_2",
+     "name": "modify_pending_order_address",
+     "arguments": {
+      "order_id": "#W7941031",
+      "address1": "243 Sunset Drive",
+      "address2": "Suite 890",
+      "city": "Los Angeles",
+      "state": "CA",
+      "country": "USA",
+      "zip": "91203"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0011",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are slightly annoyed, but polite. You bring up your requests one at a time, each when the one before is settled. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "From the order with the wireless earbuds in it, which has arrived, you want to exchange the wireless earbuds for the same one but with battery life 6 hours. If that is not available, you want it with water resistance IPX7 and everything else as it is now. You also want to swap the garden hose for the most expensive available one that costs less than $98. Any price difference goes to your mastercard credit card ending in 2786. When the agent has listed the details and asks you to confirm, you change your mind about the wireless earbuds: now you want the same one but with battery life 6 hours. If that is not available, you want it with color white and everything else as it is now. The rest stays as it was. In the order with the sunglasses in it, which has not been sent yet, you want to swap the sunglasses for the most expensive available one that costs less than $288. You also want to swap the makeup kit for the same one but with brand Brand B instead of Brand A. Any price difference goes to your mastercard credit card ending in 2786.",
+    "known_info": "You are Olivia Hernandez. Your email is olivia.hernandez9440@example.com.",
+    "unknown_info": "You do not remember your user id. You do not remember any order number."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "11_0",
+     "name": "find_user_id_by_email",
+     "arguments": {
+      "email": "olivia.hernandez9440@example.com"
+     },
+     "info": null
+    },
+    {
+     "action_id": "11_1",
+     "name": "exchange_delivered_order_items",
+     "arguments": {
+      "order_id": "#W5671546",
+      "item_ids": [
+       "4063058357",
+       "3230708338"
+      ],
+      "new_item_ids": [
+       "2052249669",
+       "3369928769"
+      ],
+      "payment_method_id": "credit_card_2583849"
+     },
+     "info": null
+    },
+    {
+     "action_id": "11_2",
+     "name": "modify_pending_order_items",
+     "arguments": {
+      "order_id": "#W6811468",
+      "item_ids": [
+       "9045948550",
+       "6509212169"
+      ],
+      "new_item_ids": [
+       "4548300368",
+       "7902309762"
+      ],
+      "payment_method_id": "credit_card_2583849"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0012",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are a bit confused about how online shops work. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "You want to cancel the order with the digital camera in it because you no longer need it. From the order with the sneakers in it, which has arrived, you want to exchange the portable charger for the same one but with capacity 5000mAh. If that is not available, you want it with color blue and everything else as it is now. You also want to swap the tablet for the most expensive available one that costs less than $942. Any price difference goes to your gift card. When the agent has listed the details and asks you to confirm, you change your mind about the portable charger: now you want the most expensive available one that costs less than $106. The rest stays as it was. You have moved. You want your default address changed to 320 Cedar Avenue, Suite 201, Chicago, IL 60651. You do not want to change any order.",
+    "known_info": "You are Juan Gonzalez. Your email is juan.gonzalez7208@example.com.",
+    "unknown_info": "You do not remember your user id. You do not remember any order number."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "12_0",
+     "name": "find_user_id_by_email",
+     "arguments": {
+      "email": "juan.gonzalez7208@example.com"
+     },
+     "info": null
+    },
+    {
+     "action_id": "12_1",
+     "name": "cancel_pending_order",
+     "arguments": {
+      "order_id": "#W2438921",
+      "reason": "no longer needed"
+     },
+     "info": null
+    },
+    {
+     "action_id": "12_2",
+     "name": "exchange_delivered_order_items",
+     "arguments": {
+      "order_id": "#W8046874",
+      "item_ids": [
+       "8349903180",
+       "8551474201"
+      ],
+      "new_item_ids": [
+       "7866854614",
+       "4913411651"
+      ],
+      "payment_method_id": "gift_card_2446065"
+     },
+     "info": null
+    },
+    {
+     "action_id": "12_3",
+     "name": "modify_user_address",
+     "arguments": {
+      "user_id": "juan_gonzalez_6489",
+      "address1": "320 Cedar Avenue",
+      "address2": "Suite 201",
+      "city": "Chicago",
+      "state": "IL",
+      "country": "USA",
+      "zip": "60651"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0013",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are friendly and a little chatty. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "From the order with the smart thermostat in it, which has arrived, you want to exchange the makeup kit for the most expensive available one that costs less than $238. You also want to swap the smart thermostat for the same one but with compatibility Amazon Alexa instead of Google Assistant. Any price difference goes to your mastercard credit card ending in 1178. You want the order with the sunglasses in it sent to 363 Cedar Avenue, Suite 894, Phoenix, AZ 85063 instead. You also want that to be your default address from now on.",
+    "known_info": "You are Chen Anderson in zip code 19158.",
+    "unknown_info": "You do not remember your email address. You do not remember any order number."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "13_0",
+     "name": "find_user_id_by_name_zip",
+     "arguments": {
+      "first_name": "Chen",
+      "last_name": "Anderson",
+      "zip": "19158"
+     },
+     "info": null
+    },
+    {
+     "action_id": "13_1",
+     "name": "exchange_delivered_order_items",
+     "arguments": {
+      "order_id": "#W1701126",
+      "item_ids": [
+       "7902309762",
+       "2791467853"
+      ],
+      "new_item_ids": [
+       "3017803871",
+       "6243148452"
+      ],
+      "payment_method_id": "credit_card_9389219"
+     },
+     "info": null
+    },
+    {
+     "action_id": "13_2",
+     "name": "modify_pending_order_address",
+     "arguments": {
+      "order_id": "#W1348788",
+      "address1": "363 Cedar Avenue",
+      "address2": "Suite 894",
+      "city": "Phoenix",
+      "state": "AZ",
+      "country": "USA",
+      "zip": "85063"
+     },
+     "info": null
+    },
+    {
+     "action_id": "13_3",
+     "name": "modify_user_address",
+     "arguments": {
+      "user_id": "chen_anderson_8078",
+      "address1": "363 Cedar Avenue",
+      "address2": "Suite 894",
+      "city": "Phoenix",
+      "state": "AZ",
+      "country": "USA",
+      "zip": "85063"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0014",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are friendly and a little chatty. You bring up your requests one at a time, each when the one before is settled. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "In the order with the grill in it, which has not been sent yet, you want to swap the bluetooth speaker for the same one but with color black. If that is not available, you want it with color blue and everything else as it is now. You also want to swap the laptop for the cheapest one with storage 256GB SSD that is available, whatever its other options are. Any price difference goes to your gift card. When the agent has listed the details and asks you to confirm, you change your mind about the bluetooth speaker: now you want the same one but with color green. If that is not available, you want it with water resistance yes and everything else as it is now. The rest stays as it was. From the order with the smart thermostat in it, which has arrived, you want to exchange the hiking boots for the most expensive available one that costs less than $246. You also want to swap the wireless earbuds for the most expensive available one that costs less than $238. Any price difference goes to your gift card. When the agent has listed the details and asks you to confirm, you change your mind about the hiking boots: now you want the most expensive available one that costs less than $245. The rest stays as it was.",
+    "known_info": "You are Harper Ahmed in zip code 19147.",
+    "unknown_info": "You do not remember your email address. You do not remember any order number."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "14_0",
+     "name": "find_user_id_by_name_zip",
+     "arguments": {
+      "first_name": "Harper",
+      "last_name": "Ahmed",
+      "zip": "19147"
+     },
+     "info": null
+    },
+    {
+     "action_id": "14_1",
+     "name": "modify_pending_order_items",
+     "arguments": {
+      "order_id": "#W7857572",
+      "item_ids": [
+       "1689914594",
+       "6056040996"
+      ],
+      "new_item_ids": [
+       "7751905257",
+       "2216662955"
+      ],
+      "payment_method_id": "gift_card_4529075"
+     },
+     "info": null
+    },
+    {
+     "action_id": "14_2",
+     "name": "exchange_delivered_order_items",
+     "arguments": {
+      "order_id": "#W5911118",
+      "item_ids": [
+       "1437889264",
+       "2499294441"
+      ],
+      "new_item_ids": [
+       "3812493782",
+       "2052249669"
+      ],
+      "payment_method_id": "gift_card_4529075"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0015",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are a bit confused about how online shops work. You bring up your requests one at a time, each when the one before is settled. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "You have moved. You want your default address changed to 892 Lakeview Drive, Suite 301, New York, NY 10133. You do not want to change any order. You want to return the jigsaw puzzle from the order with the jigsaw puzzle in it, and exchange the wristwatch from the same order for the most expensive available one that costs less than $2026. Money goes to your PayPal account. If you can only have one of the two, you want the exchange.",
+    "known_info": "You are Liam Anderson in zip code 43107.",
+    "unknown_info": "You do not remember your email address. You do not remember any order number."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "15_0",
+     "name": "find_user_id_by_name_zip",
+     "arguments": {
+      "first_name": "Liam",
+      "last_name": "Anderson",
+      "zip": "43107"
+     },
+     "info": null
+    },
+    {
+     "action_id": "15_1",
+     "name": "modify_user_address",
+     "arguments": {
+      "user_id": "liam_anderson_5973",
+      "address1": "892 Lakeview Drive",
+      "address2": "Suite 301",
+      "city": "New York",
+      "state": "NY",
+      "country": "USA",
+      "zip": "10133"
+     },
+     "info": null
+    },
+    {
+     "action_id": "15_2",
+     "name": "exchange_delivered_order_items",
+     "arguments": {
+      "order_id": "#W1544028",
+      "item_ids": [
+       "8886009523"
+      ],
+      "new_item_ids": [
+       "1994478369"
+      ],
+      "payment_method_id": "paypal_6282316"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0016",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are slightly annoyed, but polite. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "From order #W5911118, which has arrived, you want to exchange the hiking boots for the same one but with waterproof yes. If that is not available, you want it with size 8 and everything else as it is now. You also want to swap the smart thermostat for the most expensive available one that costs less than $261. Any price difference goes to your gift card. In order #W7857572, which has not been sent yet, you want to swap the mechanical keyboard for the same one but with size 60%. If that is not available, you want it with backlight white and everything else as it is now. You also want to swap the bluetooth speaker for the most expensive available one that costs less than $290. Any price difference goes to your gift card.",
+    "known_info": "You are Harper Ahmed in zip code 19147.",
+    "unknown_info": "You do not remember your email address."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "16_0",
+     "name": "find_user_id_by_name_zip",
+     "arguments": {
+      "first_name": "Harper",
+      "last_name": "Ahmed",
+      "zip": "19147"
+     },
+     "info": null
+    },
+    {
+     "action_id": "16_1",
+     "name": "exchange_delivered_order_items",
+     "arguments": {
+      "order_id": "#W5911118",
+      "item_ids": [
+       "1437889264",
+       "4953074738"
+      ],
+      "new_item_ids": [
+       "3613716226",
+       "3377900078"
+      ],
+      "payment_method_id": "gift_card_4529075"
+     },
+     "info": null
+    },
+    {
+     "action_id": "16_2",
+     "name": "modify_pending_order_items",
+     "arguments": {
+      "order_id": "#W7857572",
+      "item_ids": [
+       "7658724607",
+       "1689914594"
+      ],
+      "new_item_ids": [
+       "9991484137",
+       "4716977452"
+      ],
+      "payment_method_id": "gift_card_4529075"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0017",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are detail-oriented and want to make sure everything is addressed in one go. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "You want order #W6811468 sent to 674 Elm Street, Suite 936, San Diego, CA 92136 instead. You also want that to be your default address from now on. You want to return the wireless earbuds from order #W5671546, and exchange the garden hose from the same order for the cheapest one with material latex that is available, whatever its other options are. Money goes to your mastercard credit card ending in 2786. If you can only have one of the two, you want the return.",
+    "known_info": "You are Olivia Hernandez in zip code 20395.",
+    "unknown_info": "You do not remember your email address."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "17_0",
+     "name": "find_user_id_by_name_zip",
+     "arguments": {
+      "first_name": "Olivia",
+      "last_name": "Hernandez",
+      "zip": "20395"
+     },
+     "info": null
+    },
+    {
+     "action_id": "17_1",
+     "name": "modify_pending_order_address",
+     "arguments": {
+      "order_id": "#W6811468",
+      "address1": "674 Elm Street",
+      "address2": "Suite 936",
+      "city": "San Diego",
+      "state": "CA",
+      "country": "USA",
+      "zip": "92136"
+     },
+     "info": null
+    },
+    {
+     "action_id": "17_2",
+     "name": "modify_user_address",
+     "arguments": {
+      "user_id": "olivia_hernandez_5066",
+      "address1": "674 Elm Street",
+      "address2": "Suite 936",
+      "city": "San Diego",
+      "state": "CA",
+      "country": "USA",
+      "zip": "92136"
+     },
+     "info": null
+    },
+    {
+     "action_id": "17_3",
+     "name": "return_delivered_order_items",
+     "arguments": {
+      "order_id": "#W5671546",
+      "item_ids": [
+       "4063058357"
+      ],
+      "payment_method_id": "credit_card_2583849"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0018",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are detail-oriented and want to make sure everything is addressed in one go. You bring up your requests one at a time, each when the one before is settled. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "In order #W3130288, which has not been sent yet, you want to swap the bookshelf (material glass, color white, height 3 ft) for the same one but with height 4 ft. If that is not available, you want it with color black and everything else as it is now. You also want to swap the smart watch for the most expensive available one that costs less than $324. Any price difference goes to your PayPal account. You want to return everything from order #W5544629. You want the refund on your mastercard credit card ending in 2992. If the agent says that this is impossible, you take it on your PayPal account.",
+    "known_info": "You are Mia Moore. Your email is mia.moore8091@example.com.",
+    "unknown_info": "You do not remember your user id."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "18_0",
+     "name": "find_user_id_by_email",
+     "arguments": {
+      "email": "mia.moore8091@example.com"
+     },
+     "info": null
+    },
+    {
+     "action_id": "18_1",
+     "name": "modify_pending_order_items",
+     "arguments": {
+      "order_id": "#W3130288",
+      "item_ids": [
+       "2989722512",
+       "2540052208"
+      ],
+      "new_item_ids": [
+       "1768466237",
+       "5694328282"
+      ],
+      "payment_method_id": "paypal_5181300"
+     },
+     "info": null
+    },
+    {
+     "action_id": "18_2",
+     "name": "return_delivered_order_items",
+     "arguments": {
+      "order_id": "#W5544629",
+      "item_ids": [
+       "6735339143",
+       "1583904702"
+      ],
+      "payment_method_id": "paypal_5181300"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0019",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are a private person that does not want to reveal much about yourself. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "In the order with the wall clock in it, which has not been sent yet, you want to swap the wall clock for the most expensive available one that costs less than $192. Any price difference goes to your mastercard credit card ending in 4061. From the order with the e-reader in it, which has arrived, you want to exchange the smart watch for the same one but with color gold. If that is not available, you want it with band material leather and everything else as it is now. You also want to swap the bookshelf for the same one but with height 6 ft instead of 4 ft. Any price difference goes to your mastercard credit card ending in 4061.",
+    "known_info": "You are Sofia Moore in zip code 20030.",
+    "unknown_info": "You do not remember your email address. You do not remember any order number."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "19_0",
+     "name": "find_user_id_by_name_zip",
+     "arguments": {
+      "first_name": "Sofia",
+      "last_name": "Moore",
+      "zip": "20030"
+     },
+     "info": null
+    },
+    {
+     "action_id": "19_1",
+     "name": "modify_pending_order_items",
+     "arguments": {
+      "order_id": "#W1812830",
+      "item_ids": [
+       "7791931443"
+      ],
+      "new_item_ids": [
+       "6508153405"
+      ],
+      "payment_method_id": "credit_card_1893409"
+     },
+     "info": null
+    },
+    {
+     "action_id": "19_2",
+     "name": "exchange_delivered_order_items",
+     "arguments": {
+      "order_id": "#W3338814",
+      "item_ids": [
+       "2860956907",
+       "7539442683"
+      ],
+      "new_item_ids": [
+       "1007724142",
+       "3778705663"
+      ],
+      "payment_method_id": "credit_card_1893409"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0020",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are a bit confused about how online shops work. You bring up your requests one at a time, each when the one before is settled. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "You want to pay for order #W4604258 with your mastercard credit card ending in 2340 instead. From order #W6174054, which has arrived, you want to exchange the dumbbell set for the same one but with material iron. If that is not available, you want it with weight range 30-50 lbs and everything else as it is now. You also want to swap the vacuum cleaner for the same one but with features pet hair removal instead of cordless. Any price difference goes to your mastercard credit card ending in 2340.",
+    "known_info": "You are Anya Patel in zip code 77256.",
+    "unknown_info": "You do not remember your email address."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "20_0",
+     "name": "find_user_id_by_name_zip",
+     "arguments": {
+      "first_name": "Anya",
+      "last_name": "Patel",
+      "zip": "77256"
+     },
+     "info": null
+    },
+    {
+     "action_id": "20_1",
+     "name": "modify_pending_order_payment",
+     "arguments": {
+      "order_id": "#W4604258",
+      "payment_method_id": "credit_card_4142574"
+     },
+     "info": null
+    },
+    {
+     "action_id": "20_2",
+     "name": "exchange_delivered_order_items",
+     "arguments": {
+      "order_id": "#W6174054",
+      "item_ids": [
+       "6130713659",
+       "9970989750"
+      ],
+      "new_item_ids": [
+       "4422467033",
+       "3526747930"
+      ],
+      "payment_method_id": "credit_card_4142574"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0021",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are in a hurry and keep your messages short. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "From the order with the vacuum cleaner in it, which has arrived, you want to exchange the makeup kit for the most expensive available one that costs less than $259. You also want to swap the smart watch for the same one but with color gold instead of black. Any price difference goes to your mastercard credit card ending in 2169. You have moved. You want your default address changed to 710 Sunset Drive, Suite 176, Phoenix, AZ 85034. You do not want to change any order. You want to cancel the order with the air purifier in it because you no longer need it. If that is impossible, you leave it as it is.",
+    "known_info": "You are Yara Davis in zip code 92122.",
+    "unknown_info": "You do not remember your email address. You do not remember any order number."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "21_0",
+     "name": "find_user_id_by_name_zip",
+     "arguments": {
+      "first_name": "Yara",
+      "last_name": "Davis",
+      "zip": "92122"
+     },
+     "info": null
+    },
+    {
+     "action_id": "21_1",
+     "name": "exchange_delivered_order_items",
+     "arguments": {
+      "order_id": "#W3952055",
+      "item_ids": [
+       "7902309762",
+       "1007724142"
+      ],
+      "new_item_ids": [
+       "5012998807",
+       "9408160950"
+      ],
+      "payment_method_id": "credit_card_1248375"
+     },
+     "info": null
+    },
+    {
+     "action_id": "21_2",
+     "name": "modify_user_address",
+     "arguments": {
+      "user_id": "yara_davis_8348",
+      "address1": "710 Sunset Drive",
+      "address2": "Suite 176",
+      "city": "Phoenix",
+      "state": "AZ",
+      "country": "USA",
+      "zip": "85034"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0022",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are in a hurry and keep your messages short. You bring up your requests one at a time, each when the one before is settled. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "In the order with the water bottle in it, which has not been sent yet, you want to swap the water bottle for the cheapest one with color blue that is available, whatever its other options are. You also want to swap the wall clock for the most expensive available one that costs less than $197. Any price difference goes to your visa credit card ending in 1399. When the agent has listed the details and asks you to confirm, you change your mind about the water bottle: now you want the most expensive available one that costs less than $52. The rest stays as it was. You want to return everything from the order with the laptop in it. You want the refund on whatever you paid with.",
+    "known_info": "You are Ethan Muller in zip code 98128.",
+    "unknown_info": "You do not remember your email address. You do not remember any order number."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "22_0",
+     "name": "find_user_id_by_name_zip",
+     "arguments": {
+      "first_name": "Ethan",
+      "last_name": "Muller",
+      "zip": "98128"
+     },
+     "info": null
+    },
+    {
+     "action_id": "22_1",
+     "name": "modify_pending_order_items",
+     "arguments": {
+      "order_id": "#W4683557",
+      "item_ids": [
+       "7533802601",
+       "6508153405"
+      ],
+      "new_item_ids": [
+       "3229676465",
+       "6534134392"
+      ],
+      "payment_method_id": "credit_card_5721095"
+     },
+     "info": null
+    },
+    {
+     "action_id": "22_2",
+     "name": "return_delivered_order_items",
+     "arguments": {
+      "order_id": "#W3155037",
+      "item_ids": [
+       "3952176596",
+       "4241599783"
+      ],
+      "payment_method_id": "credit_card_5721095"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0023",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are a bit confused about how online shops work. You bring up your requests one at a time, each when the one before is settled. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "You want to return everything from the order with the e-reader in it. You want the refund on whatever you paid with. In the order with the wall clock in it, which has not been sent yet, you want to swap the wall clock for the most expensive available one that costs less than $197. Any price difference goes to your mastercard credit card ending in 4061.",
+    "known_info": "You are Sofia Moore. Your email is sofia.moore4274@example.com.",
+    "unknown_info": "You do not remember your user id. You do not remember any order number."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "23_0",
+     "name": "find_user_id_by_email",
+     "arguments": {
+      "email": "sofia.moore4274@example.com"
+     },
+     "info": null
+    },
+    {
+     "action_id": "23_1",
+     "name": "return_delivered_order_items",
+     "arguments": {
+      "order_id": "#W3338814",
+      "item_ids": [
+       "2860956907",
+       "4273929280",
+       "7539442683",
+       "1151293680"
+      ],
+      "payment_method_id": "credit_card_1893409"
+     },
+     "info": null
+    },
+    {
+     "action_id": "23_2",
+     "name": "modify_pending_order_items",
+     "arguments": {
+      "order_id": "#W1812830",
+      "item_ids": [
+       "7791931443"
+      ],
+      "new_item_ids": [
+       "6534134392"
+      ],
+      "payment_method_id": "credit_card_1893409"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0024",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are detail-oriented and want to make sure everything is addressed in one go. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "From the order with the digital camera in it, which has arrived, you want to exchange the water bottle for the same one but with color black. If that is not available, you want it with color red and everything else as it is now. You also want to swap the digital camera for the cheapest one with resolution 24MP that is available, whatever its other options are. Any price difference goes to your gift card. When the agent has listed the details and asks you to confirm, you change your mind about the water bottle: now you want the cheapest one with capacity 1000ml that is available, whatever its other options are. The rest stays as it was. You want to pay for the order with the skateboard in it with your mastercard credit card ending in 9677 instead.",
+    "known_info": "You are Ava Lopez in zip code 92168.",
+    "unknown_info": "You do not remember your email address. You do not remember any order number."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "24_0",
+     "name": "find_user_id_by_name_zip",
+     "arguments": {
+      "first_name": "Ava",
+      "last_name": "Lopez",
+      "zip": "92168"
+     },
+     "info": null
+    },
+    {
+     "action_id": "24_1",
+     "name": "exchange_delivered_order_items",
+     "arguments": {
+      "order_id": "#W2941275",
+      "item_ids": [
+       "7843064651",
+       "1804581713"
+      ],
+      "new_item_ids": [
+       "7661609223",
+       "4326528037"
+      ],
+      "payment_method_id": "gift_card_4855547"
+     },
+     "info": null
+    },
+    {
+     "action_id": "24_2",
+     "name": "modify_pending_order_payment",
+     "arguments": {
+      "order_id": "#W8327915",
+      "payment_method_id": "credit_card_7772870"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0025",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are in a hurry and keep your messages short. You bring up your requests one at a time, each when the one before is settled. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "You want to cancel the order with the tea kettle in it because you no longer need it. From the order with the makeup kit in it, which has arrived, you want to exchange the makeup kit for the same one but with skin tone dark instead of light. Any price difference goes to your mastercard credit card ending in 2340. You want to return the vacuum cleaner from the order with the vacuum cleaner in it, and exchange the fleece jacket from the same order for the most expensive available one that costs less than $154. Money goes to your gift card. If you can only have one of the two, you want the return.",
+    "known_info": "You are Anya Patel in zip code 77256.",
+    "unknown_info": "You do not remember your email address. You do not remember any order number."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "25_0",
+     "name": "find_user_id_by_name_zip",
+     "arguments": {
+      "first_name": "Anya",
+      "last_name": "Patel",
+      "zip": "77256"
+     },
+     "info": null
+    },
+    {
+     "action_id": "25_1",
+     "name": "cancel_pending_order",
+     "arguments": {
+      "order_id": "#W4604258",
+      "reason": "no longer needed"
+     },
+     "info": null
+    },
+    {
+     "action_id": "25_2",
+     "name": "exchange_delivered_order_items",
+     "arguments": {
+      "order_id": "#W6131421",
+      "item_ids": [
+       "6509212169"
+      ],
+      "new_item_ids": [
+       "1573035764"
+      ],
+      "payment_method_id": "credit_card_4142574"
+     },
+     "info": null
+    },
+    {
+     "action_id": "25_3",
+     "name": "return_delivered_order_items",
+     "arguments": {
+      "order_id": "#W6174054",
+      "item_ids": [
+       "9970989750"
+      ],
+      "payment_method_id": "gift_card_6566420"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0026",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are a private person that does not want to reveal much about yourself. You bring up your requests one at a time, each when the one before is settled. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "In the order with the desk lamp in it, which has not been sent yet, you want to swap the hiking boots for the same one but with size 12. If that is not available, you want it with material leather and everything else as it is now. You also want to swap the coffee maker (color black, capacity 4 cups, type espresso, features timer) for the most expensive available one that costs less than $259. Any price difference goes to your PayPal account. You have moved. You want your default address changed to 312 Chestnut Street, Suite 305, Jacksonville, FL 32145. You do not want to change any order.",
+    "known_info": "You are Omar Anderson in zip code 85011.",
+    "unknown_info": "You do not remember your email address. You do not remember any order number."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "26_0",
+     "name": "find_user_id_by_name_zip",
+     "arguments": {
+      "first_name": "Omar",
+      "last_name": "Anderson",
+      "zip": "85011"
+     },
+     "info": null
+    },
+    {
+     "action_id": "26_1",
+     "name": "modify_pending_order_items",
+     "arguments": {
+      "order_id": "#W2091016",
+      "item_ids": [
+       "6546364613",
+       "5952720925"
+      ],
+      "new_item_ids": [
+       "6159919747",
+       "9862136885"
+      ],
+      "payment_method_id": "paypal_2055565"
+     },
+     "info": null
+    },
+    {
+     "action_id": "26_2",
+     "name": "modify_user_address",
+     "arguments": {
+      "user_id": "omar_anderson_5940",
+      "address1": "312 Chestnut Street",
+      "address2": "Suite 305",
+      "city": "Jacksonville",
+      "state": "FL",
+      "country": "USA",
+      "zip": "32145"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0027",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are detail-oriented and want to make sure everything is addressed in one go. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "You have moved. You want your default address changed to 190 Cedar Avenue, Suite 809, Columbus, OH 43296. You do not want to change any order. You want to cancel the order with the tea kettle in it because you ordered it by mistake.",
+    "known_info": "You are Anya Patel in zip code 77256.",
+    "unknown_info": "You do not remember your email address. You do not remember any order number."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "27_0",
+     "name": "find_user_id_by_name_zip",
+     "arguments": {
+      "first_name": "Anya",
+      "last_name": "Patel",
+      "zip": "77256"
+     },
+     "info": null
+    },
+    {
+     "action_id": "27_1",
+     "name": "modify_user_address",
+     "arguments": {
+      "user_id": "anya_patel_3710",
+      "address1": "190 Cedar Avenue",
+      "address2": "Suite 809",
+      "city": "Columbus",
+      "state": "OH",
+      "country": "USA",
+      "zip": "43296"
+     },
+     "info": null
+    },
+    {
+     "action_id": "27_2",
+     "name": "cancel_pending_order",
+     "arguments": {
+      "order_id": "#W4604258",
+      "reason": "ordered by mistake"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0028",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are detail-oriented and want to make sure everything is addressed in one go. You bring up your requests one at a time, each when the one before is settled. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "You want to return the sneakers from order #W5866402, and exchange the espresso machine from the same order for the same one but with capacity 1.5L instead of 1L. Money goes to your PayPal account. If you can only have one of the two, you want the return. You want to pay for order #W7941031 with your gift card instead. If there is not enough on it, you want to use your PayPal account.",
+    "known_info": "You are Olivia Ito. Your email is olivia.ito5204@example.com.",
+    "unknown_info": "You do not remember your user id."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "28_0",
+     "name": "find_user_id_by_email",
+     "arguments": {
+      "email": "olivia.ito5204@example.com"
+     },
+     "info": null
+    },
+    {
+     "action_id": "28_1",
+     "name": "return_delivered_order_items",
+     "arguments": {
+      "order_id": "#W5866402",
+      "item_ids": [
+       "9727387530"
+      ],
+      "payment_method_id": "paypal_8049766"
+     },
+     "info": null
+    },
+    {
+     "action_id": "28_2",
+     "name": "modify_pending_order_payment",
+     "arguments": {
+      "order_id": "#W7941031",
+      "payment_method_id": "paypal_8049766"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0029",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are a private person that does not want to reveal much about yourself. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "In order #W1348788, which has not been sent yet, you want to swap the headphones for the same one but with connectivity wireless instead of wired. You also want to swap the sunglasses for the most expensive available one that costs less than $297. Any price difference goes to your mastercard credit card ending in 1178. You want to return everything from order #W1701126. You want the refund on your gift card, not on what you paid with.",
+    "known_info": "You are Chen Anderson in zip code 19158.",
+    "unknown_info": "You do not remember your email address."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "29_0",
+     "name": "find_user_id_by_name_zip",
+     "arguments": {
+      "first_name": "Chen",
+      "last_name": "Anderson",
+      "zip": "19158"
+     },
+     "info": null
+    },
+    {
+     "action_id": "29_1",
+     "name": "modify_pending_order_items",
+     "arguments": {
+      "order_id": "#W1348788",
+      "item_ids": [
+       "2025713343",
+       "9045948550"
+      ],
+      "new_item_ids": [
+       "9805150490",
+       "2198125883"
+      ],
+      "payment_method_id": "credit_card_9389219"
+     },
+     "info": null
+    },
+    {
+     "action_id": "29_2",
+     "name": "return_delivered_order_items",
+     "arguments": {
+      "order_id": "#W1701126",
+      "item_ids": [
+       "7918497119",
+       "7902309762",
+       "2791467853"
+      ],
+      "payment_method_id": "gift_card_3434432"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0030",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are slightly annoyed, but polite. You bring up your requests one at a time, each when the one before is settled. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "You want to return everything from order #W3155037. You want the refund on whatever you paid with. From order #W4398027, which has arrived, you want to exchange the perfume for the cheapest one with scent family oriental that is available, whatever its other options are. You also want to swap the jigsaw puzzle for the most expensive available one that costs less than $47. Any price difference goes to your visa credit card ending in 1399.",
+    "known_info": "You are Ethan Muller in zip code 98128.",
+    "unknown_info": "You do not remember your email address."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "30_0",
+     "name": "find_user_id_by_name_zip",
+     "arguments": {
+      "first_name": "Ethan",
+      "last_name": "Muller",
+      "zip": "98128"
+     },
+     "info": null
+    },
+    {
+     "action_id": "30_1",
+     "name": "return_delivered_order_items",
+     "arguments": {
+      "order_id": "#W3155037",
+      "item_ids": [
+       "4241599783",
+       "3952176596"
+      ],
+      "payment_method_id": "credit_card_5721095"
+     },
+     "info": null
+    },
+    {
+     "action_id": "30_2",
+     "name": "exchange_delivered_order_items",
+     "arguments": {
+      "order_id": "#W4398027",
+      "item_ids": [
+       "1725100896",
+       "5546244844"
+      ],
+      "new_item_ids": [
+       "1325156478",
+       "5645314103"
+      ],
+      "payment_method_id": "credit_card_5721095"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0031",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are slightly annoyed, but polite. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "You have moved. You want your default address changed to 318 Laurel Lane, Suite 297, Fort Worth, TX 76197. You do not want to change any order. From order #W8033354, which has arrived, you want to exchange the air purifier for the same one but with filter type carbon. If that is not available, you want it with features quiet operation and everything else as it is now. You also want to swap the smart watch for the most expensive available one that costs less than $357. Any price difference goes to your PayPal account.",
+    "known_info": "You are Olivia Brown in zip code 43118.",
+    "unknown_info": "You do not remember your email address."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "31_0",
+     "name": "find_user_id_by_name_zip",
+     "arguments": {
+      "first_name": "Olivia",
+      "last_name": "Brown",
+      "zip": "43118"
+     },
+     "info": null
+    },
+    {
+     "action_id": "31_1",
+     "name": "modify_user_address",
+     "arguments": {
+      "user_id": "olivia_brown_4616",
+      "address1": "318 Laurel Lane",
+      "address2": "Suite 297",
+      "city": "Fort Worth",
+      "state": "TX",
+      "country": "USA",
+      "zip": "76197"
+     },
+     "info": null
+    },
+    {
+     "action_id": "31_2",
+     "name": "exchange_delivered_order_items",
+     "arguments": {
+      "order_id": "#W8033354",
+      "item_ids": [
+       "1327854740",
+       "1631806422"
+      ],
+      "new_item_ids": [
+       "3076708684",
+       "2681513500"
+      ],
+      "payment_method_id": "paypal_4598117"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0032",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are slightly annoyed, but polite. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "You want to cancel every order that has not been sent yet and cost more than $1156, because you no longer need them. You do not remember which ones those are, and you want to keep the others. You want order #W2989580 sent to 289 Willow Lane, Suite 172, Chicago, IL 60625 instead.",
+    "known_info": "You are Anya Lee in zip code 78227.",
+    "unknown_info": "You do not remember your email address."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "32_0",
+     "name": "find_user_id_by_name_zip",
+     "arguments": {
+      "first_name": "Anya",
+      "last_name": "Lee",
+      "zip": "78227"
+     },
+     "info": null
+    },
+    {
+     "action_id": "32_1",
+     "name": "cancel_pending_order",
+     "arguments": {
+      "order_id": "#W3176007",
+      "reason": "no longer needed"
+     },
+     "info": null
+    },
+    {
+     "action_id": "32_2",
+     "name": "modify_pending_order_address",
+     "arguments": {
+      "order_id": "#W2989580",
+      "address1": "289 Willow Lane",
+      "address2": "Suite 172",
+      "city": "Chicago",
+      "state": "IL",
+      "country": "USA",
+      "zip": "60625"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0033",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are friendly and a little chatty. You bring up your requests one at a time, each when the one before is settled. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "In order #W8645374, which has not been sent yet, you want to swap the hiking boots for the same one but with waterproof yes instead of no. You also want to swap the smart watch for the same one but with band material silicone. If that is not available, you want it with color black and everything else as it is now. Any price difference goes to your gift card. You have moved. You want your default address changed to 257 Maple Drive, Suite 338, Washington, DC 20509. You do not want to change any order. You want to cancel order #W7293142 because you no longer need it. If it is too late for that, you want to return everything in it, with the refund on whatever you paid with.",
+    "known_info": "You are Noah Sanchez in zip code 20056.",
+    "unknown_info": "You do not remember your email address."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "33_0",
+     "name": "find_user_id_by_name_zip",
+     "arguments": {
+      "first_name": "Noah",
+      "last_name": "Sanchez",
+      "zip": "20056"
+     },
+     "info": null
+    },
+    {
+     "action_id": "33_1",
+     "name": "modify_pending_order_items",
+     "arguments": {
+      "order_id": "#W8645374",
+      "item_ids": [
+       "5676696062",
+       "9408160950"
+      ],
+      "new_item_ids": [
+       "6159919747",
+       "1007724142"
+      ],
+      "payment_method_id": "gift_card_9909795"
+     },
+     "info": null
+    },
+    {
+     "action_id": "33_2",
+     "name": "modify_user_address",
+     "arguments": {
+      "user_id": "noah_sanchez_2690",
+      "address1": "257 Maple Drive",
+      "address2": "Suite 338",
+      "city": "Washington",
+      "state": "DC",
+      "country": "USA",
+      "zip": "20509"
+     },
+     "info": null
+    },
+    {
+     "action_id": "33_3",
+     "name": "return_delivered_order_items",
+     "arguments": {
+      "order_id": "#W7293142",
+      "item_ids": [
+       "2185126308",
+       "4537595158",
+       "9025753381",
+       "6956751343",
+       "3694871183"
+      ],
+      "payment_method_id": "gift_card_9909795"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0034",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are a private person that does not want to reveal much about yourself. You bring up your requests one at a time, each when the one before is settled. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "You want to cancel the order with the wall clock in it because you no longer need it. If that is impossible, you leave it as it is. You want to return everything except the hiking boots from the order with the smart thermostat in it. You want the refund on whatever you paid with.",
+    "known_info": "You are Harper Ahmed in zip code 19147.",
+    "unknown_info": "You do not remember your email address. You do not remember any order number."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "34_0",
+     "name": "find_user_id_by_name_zip",
+     "arguments": {
+      "first_name": "Harper",
+      "last_name": "Ahmed",
+      "zip": "19147"
+     },
+     "info": null
+    },
+    {
+     "action_id": "34_1",
+     "name": "return_delivered_order_items",
+     "arguments": {
+      "order_id": "#W5911118",
+      "item_ids": [
+       "5120532699",
+       "4953074738",
+       "2499294441",
+       "7958300294"
+      ],
+      "payment_method_id": "gift_card_4529075"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0035",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are slightly annoyed, but polite. You bring up your requests one at a time, each when the one before is settled. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "From order #W1654332, which has arrived, you want to exchange the mechanical keyboard for the same one but with backlight white. If that is not available, you want it with switch type tactile and everything else as it is now. Any price difference goes to your mastercard credit card ending in 4971. In order #W9667707, which has not been sent yet, you want to swap the e-reader for the same one but with storage 8GB instead of 32GB. You also want to swap the makeup kit for the same one but with skin tone medium. If that is not available, you want it with brand Brand A and everything else as it is now. Any price difference goes to your mastercard credit card ending in 4971.",
+    "known_info": "You are Isabella Santos. Your email is isabella.santos9317@example.com.",
+    "unknown_info": "You do not remember your user id."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "35_0",
+     "name": "find_user_id_by_email",
+     "arguments": {
+      "email": "isabella.santos9317@example.com"
+     },
+     "info": null
+    },
+    {
+     "action_id": "35_1",
+     "name": "exchange_delivered_order_items",
+     "arguments": {
+      "order_id": "#W1654332",
+      "item_ids": [
+       "9665000388"
+      ],
+      "new_item_ids": [
+       "7658724607"
+      ],
+      "payment_method_id": "credit_card_4056740"
+     },
+     "info": null
+    },
+    {
+     "action_id": "35_2",
+     "name": "modify_pending_order_items",
+     "arguments": {
+      "order_id": "#W9667707",
+      "item_ids": [
+       "7609274509",
+       "1763705424"
+      ],
+      "new_item_ids": [
+       "9494281769",
+       "1573035764"
+      ],
+      "payment_method_id": "credit_card_4056740"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0036",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are slightly annoyed, but polite. You bring up your requests one at a time, each when the one before is settled. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "In the order with the smart watch in it, which has not been sent yet, you want to swap the perfume for the same one but with scent family fresh. If that is not available, you want it with size 30ml and everything else as it is now. You also want to swap the hiking boots for the same one but with size 11 instead of 10. Any price difference goes to your visa credit card ending in 3356. You want to return everything from the order with the desk lamp in it. You want the refund on your visa credit card ending in 3356. If the agent says that this is impossible, you take it on your PayPal account.",
+    "known_info": "You are Harper Brown. Your email is harper.brown3965@example.com.",
+    "unknown_info": "You do not remember your user id. You do not remember any order number."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "36_0",
+     "name": "find_user_id_by_email",
+     "arguments": {
+      "email": "harper.brown3965@example.com"
+     },
+     "info": null
+    },
+    {
+     "action_id": "36_1",
+     "name": "modify_pending_order_items",
+     "arguments": {
+      "order_id": "#W2273069",
+      "item_ids": [
+       "3399869890",
+       "2185126308"
+      ],
+      "new_item_ids": [
+       "5081446110",
+       "5676696062"
+      ],
+      "payment_method_id": "credit_card_3240550"
+     },
+     "info": null
+    },
+    {
+     "action_id": "36_2",
+     "name": "return_delivered_order_items",
+     "arguments": {
+      "order_id": "#W1840144",
+      "item_ids": [
+       "6534134392",
+       "6017636844",
+       "8590708195",
+       "8590708195",
+       "8384507844"
+      ],
+      "payment_method_id": "paypal_2306935"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0037",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are in a hurry and keep your messages short. You bring up your requests one at a time, each when the one before is settled. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "From the order with the pet bed in it, which has arrived, you want to exchange the wireless earbuds for the most expensive available one that costs less than $258. You also want to swap the mechanical keyboard for the same one but with size 60%. If that is not available, you want it with size 80% and everything else as it is now. Any price difference goes to your gift card. You have moved. You want your default address changed to 977 Willow Lane, Suite 445, Columbus, OH 43088. You do not want to change any order.",
+    "known_info": "You are Noah Sanchez in zip code 20056.",
+    "unknown_info": "You do not remember your email address. You do not remember any order number."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "37_0",
+     "name": "find_user_id_by_name_zip",
+     "arguments": {
+      "first_name": "Noah",
+      "last_name": "Sanchez",
+      "zip": "20056"
+     },
+     "info": null
+    },
+    {
+     "action_id": "37_1",
+     "name": "exchange_delivered_order_items",
+     "arguments": {
+      "order_id": "#W7293142",
+      "item_ids": [
+       "3694871183",
+       "9025753381"
+      ],
+      "new_item_ids": [
+       "9580569596",
+       "2299424241"
+      ],
+      "payment_method_id": "gift_card_9909795"
+     },
+     "info": null
+    },
+    {
+     "action_id": "37_2",
+     "name": "modify_user_address",
+     "arguments": {
+      "user_id": "noah_sanchez_2690",
+      "address1": "977 Willow Lane",
+      "address2": "Suite 445",
+      "city": "Columbus",
+      "state": "OH",
+      "country": "USA",
+      "zip": "43088"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0038",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are a private person that does not want to reveal much about yourself. You bring up your requests one at a time, each when the one before is settled. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "You want to cancel every order that has not been sent yet and cost more than $1156, because you no longer need them. You do not remember which ones those are, and you want to keep the others. You want to return the electric kettle from order #W1335809, and exchange the hiking boots from the same order for the same one but with material synthetic. If that is not available, you want it with size 11 and everything else as it is now. Money goes to your PayPal account. If you can only have one of the two, you want the exchange.",
+    "known_info": "You are Anya Lee in zip code 78227.",
+    "unknown_info": "You do not remember your email address."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "38_0",
+     "name": "find_user_id_by_name_zip",
+     "arguments": {
+      "first_name": "Anya",
+      "last_name": "Lee",
+      "zip": "78227"
+     },
+     "info": null
+    },
+    {
+     "action_id": "38_1",
+     "name": "cancel_pending_order",
+     "arguments": {
+      "order_id": "#W3176007",
+      "reason": "no longer needed"
+     },
+     "info": null
+    },
+    {
+     "action_id": "38_2",
+     "name": "exchange_delivered_order_items",
+     "arguments": {
+      "order_id": "#W1335809",
+      "item_ids": [
+       "2185126308"
+      ],
+      "new_item_ids": [
+       "5676696062"
+      ],
+      "payment_method_id": "paypal_3728317"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0039",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are detail-oriented and want to make sure everything is addressed in one go. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "You want to cancel every order that has not been sent yet and cost more than $1507, because you no longer need them. You do not remember which ones those are, and you want to keep the others. From order #W3223435, which has arrived, you want to exchange the electric kettle for the cheapest one with material stainless steel that is available, whatever its other options are. You also want to swap the garden hose for the cheapest one with length 50ft that is available, whatever its other options are. Any price difference goes to your gift card. When the agent has listed the details and asks you to confirm, you change your mind about the electric kettle: now you want the most expensive available one that costs less than $154. The rest stays as it was.",
+    "known_info": "You are Aarav Davis in zip code 76150.",
+    "unknown_info": "You do not remember your email address."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "39_0",
+     "name": "find_user_id_by_name_zip",
+     "arguments": {
+      "first_name": "Aarav",
+      "last_name": "Davis",
+      "zip": "76150"
+     },
+     "info": null
+    },
+    {
+     "action_id": "39_1",
+     "name": "cancel_pending_order",
+     "arguments": {
+      "order_id": "#W3196599",
+      "reason": "no longer needed"
+     },
+     "info": null
+    },
+    {
+     "action_id": "39_2",
+     "name": "exchange_delivered_order_items",
+     "arguments": {
+      "order_id": "#W3223435",
+      "item_ids": [
+       "3015420423",
+       "3230708338"
+      ],
+      "new_item_ids": [
+       "4458619711",
+       "5206946487"
+      ],
+      "payment_method_id": "gift_card_9708163"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0040",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are a private person that does not want to reveal much about yourself. You bring up your requests one at a time, each when the one before is settled. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "You have moved. You want your default address changed to 224 Elm Street, Suite 491, New York, NY 10108. You do not want to change any order. From the order with the luggage set in it, which has arrived, you want to exchange the luggage set for the same one but with color silver. If that is not available, you want it with material softshell and everything else as it is now. You also want to swap the dumbbell set for the same one but with material rubber. If that is not available, you want it with weight range 5-25 lbs and everything else as it is now. Any price difference goes to your visa credit card ending in 6169.",
+    "known_info": "You are Ethan Moore in zip code 75339.",
+    "unknown_info": "You do not remember your email address. You do not remember any order number."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "40_0",
+     "name": "find_user_id_by_name_zip",
+     "arguments": {
+      "first_name": "Ethan",
+      "last_name": "Moore",
+      "zip": "75339"
+     },
+     "info": null
+    },
+    {
+     "action_id": "40_1",
+     "name": "modify_user_address",
+     "arguments": {
+      "user_id": "ethan_moore_9003",
+      "address1": "224 Elm Street",
+      "address2": "Suite 491",
+      "city": "New York",
+      "state": "NY",
+      "country": "USA",
+      "zip": "10108"
+     },
+     "info": null
+    },
+    {
+     "action_id": "40_2",
+     "name": "exchange_delivered_order_items",
+     "arguments": {
+      "order_id": "#W6026015",
+      "item_ids": [
+       "8964750292",
+       "6130713659"
+      ],
+      "new_item_ids": [
+       "7160999700",
+       "3275928196"
+      ],
+      "payment_method_id": "credit_card_5788451"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0041",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are detail-oriented and want to make sure everything is addressed in one go. You bring up your requests one at a time, each when the one before is settled. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "You have moved. You want your default address changed to 838 Elm Street, Suite 224, Denver, CO 80266. You do not want to change any order. In order #W2443586, which has not been sent yet, you want to swap the mechanical keyboard for the same one but with switch type tactile instead of clicky. You also want to swap the garden hose for the same one but with material rubber. If that is not available, you want it with color blue and everything else as it is now. Any price difference goes to your gift card.",
+    "known_info": "You are Aarav Nguyen in zip code 75268.",
+    "unknown_info": "You do not remember your email address."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "41_0",
+     "name": "find_user_id_by_name_zip",
+     "arguments": {
+      "first_name": "Aarav",
+      "last_name": "Nguyen",
+      "zip": "75268"
+     },
+     "info": null
+    },
+    {
+     "action_id": "41_1",
+     "name": "modify_user_address",
+     "arguments": {
+      "user_id": "aarav_nguyen_7344",
+      "address1": "838 Elm Street",
+      "address2": "Suite 224",
+      "city": "Denver",
+      "state": "CO",
+      "country": "USA",
+      "zip": "80266"
+     },
+     "info": null
+    },
+    {
+     "action_id": "41_2",
+     "name": "modify_pending_order_items",
+     "arguments": {
+      "order_id": "#W2443586",
+      "item_ids": [
+       "9690244451",
+       "3369928769"
+      ],
+      "new_item_ids": [
+       "4402162122",
+       "9829827210"
+      ],
+      "payment_method_id": "gift_card_2742113"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0042",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are a bit confused about how online shops work. You bring up your requests one at a time, each when the one before is settled. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "From the order with the wireless earbuds in it, which has arrived, you want to exchange the wireless earbuds for the most expensive available one that costs less than $244. You also want to swap the hiking boots for the same one but with waterproof yes. If that is not available, you want it with size 8 and everything else as it is now. Any price difference goes to your PayPal account. In the order with the mechanical keyboard in it, which has not been sent yet, you want to swap the garden hose for the same one but with length 50ft. If that is not available, you want it with color blue and everything else as it is now. You also want to swap the hiking boots for the most expensive available one that costs less than $246. Any price difference goes to your PayPal account. When the agent has listed the details and asks you to confirm, you change your mind about the garden hose: now you want the same one but with length 50ft. If that is not available, you want it with material latex and everything else as it is now. The rest stays as it was.",
+    "known_info": "You are Aarav Nguyen in zip code 75268.",
+    "unknown_info": "You do not remember your email address. You do not remember any order number."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "42_0",
+     "name": "find_user_id_by_name_zip",
+     "arguments": {
+      "first_name": "Aarav",
+      "last_name": "Nguyen",
+      "zip": "75268"
+     },
+     "info": null
+    },
+    {
+     "action_id": "42_1",
+     "name": "exchange_delivered_order_items",
+     "arguments": {
+      "order_id": "#W7728728",
+      "item_ids": [
+       "8555936349",
+       "1437889264"
+      ],
+      "new_item_ids": [
+       "4063058357",
+       "3613716226"
+      ],
+      "payment_method_id": "paypal_7859314"
+     },
+     "info": null
+    },
+    {
+     "action_id": "42_2",
+     "name": "modify_pending_order_items",
+     "arguments": {
+      "order_id": "#W2443586",
+      "item_ids": [
+       "3369928769",
+       "1437889264"
+      ],
+      "new_item_ids": [
+       "3230708338",
+       "5676696062"
+      ],
+      "payment_method_id": "paypal_7859314"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0043",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are friendly and a little chatty. You bring up your requests one at a time, each when the one before is settled. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "You want order #W1080318 sent to 604 Pine Lane, Suite 907, Phoenix, AZ 85033 instead. You also want that to be your default address from now on. You want to cancel order #W8557584 because you ordered it by mistake.",
+    "known_info": "You are Omar Kim in zip code 32214.",
+    "unknown_info": "You do not remember your email address."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "43_0",
+     "name": "find_user_id_by_name_zip",
+     "arguments": {
+      "first_name": "Omar",
+      "last_name": "Kim",
+      "zip": "32214"
+     },
+     "info": null
+    },
+    {
+     "action_id": "43_1",
+     "name": "modify_pending_order_address",
+     "arguments": {
+      "order_id": "#W1080318",
+      "address1": "604 Pine Lane",
+      "address2": "Suite 907",
+      "city": "Phoenix",
+      "state": "AZ",
+      "country": "USA",
+      "zip": "85033"
+     },
+     "info": null
+    },
+    {
+     "action_id": "43_2",
+     "name": "modify_user_address",
+     "arguments": {
+      "user_id": "omar_kim_3528",
+      "address1": "604 Pine Lane",
+      "address2": "Suite 907",
+      "city": "Phoenix",
+      "state": "AZ",
+      "country": "USA",
+      "zip": "85033"
+     },
+     "info": null
+    },
+    {
+     "action_id": "43_3",
+     "name": "cancel_pending_order",
+     "arguments": {
+      "order_id": "#W8557584",
+      "reason": "ordered by mistake"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0044",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are a bit confused about how online shops work. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "You have moved. You want your default address changed to 977 Willow Lane, Suite 445, Columbus, OH 43088. You do not want to change any order. In order #W7857572, which has not been sent yet, you want to swap the bluetooth speaker for the same one but with color black. If that is not available, you want it with battery life 20 hours and everything else as it is now. You also want to swap the cycling helmet for the cheapest one with size L that is available, whatever its other options are. Any price difference goes to your gift card.",
+    "known_info": "You are Harper Ahmed. Your email is harper.ahmed7911@example.com.",
+    "unknown_info": "You do not remember your user id."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "44_0",
+     "name": "find_user_id_by_email",
+     "arguments": {
+      "email": "harper.ahmed7911@example.com"
+     },
+     "info": null
+    },
+    {
+     "action_id": "44_1",
+     "name": "modify_user_address",
+     "arguments": {
+      "user_id": "harper_ahmed_4844",
+      "address1": "977 Willow Lane",
+      "address2": "Suite 445",
+      "city": "Columbus",
+      "state": "OH",
+      "country": "USA",
+      "zip": "43088"
+     },
+     "info": null
+    },
+    {
+     "action_id": "44_2",
+     "name": "modify_pending_order_items",
+     "arguments": {
+      "order_id": "#W7857572",
+      "item_ids": [
+       "1689914594",
+       "3264130640"
+      ],
+      "new_item_ids": [
+       "1052700637",
+       "6697922351"
+      ],
+      "payment_method_id": "gift_card_4529075"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0045",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are detail-oriented and want to make sure everything is addressed in one go. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "You want to cancel order #W2443586 because you no longer need it. You want to return everything from order #W7728728. You want the refund on whatever you paid with.",
+    "known_info": "You are Aarav Nguyen in zip code 75268.",
+    "unknown_info": "You do not remember your email address."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "45_0",
+     "name": "find_user_id_by_name_zip",
+     "arguments": {
+      "first_name": "Aarav",
+      "last_name": "Nguyen",
+      "zip": "75268"
+     },
+     "info": null
+    },
+    {
+     "action_id": "45_1",
+     "name": "cancel_pending_order",
+     "arguments": {
+      "order_id": "#W2443586",
+      "reason": "no longer needed"
+     },
+     "info": null
+    },
+    {
+     "action_id": "45_2",
+     "name": "return_delivered_order_items",
+     "arguments": {
+      "order_id": "#W7728728",
+      "item_ids": [
+       "8555936349",
+       "1437889264"
+      ],
+      "payment_method_id": "paypal_7859314"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0046",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are friendly and a little chatty. You bring up your requests one at a time, each when the one before is settled. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "You want to return everything from the order with the espresso machine in it. You want the refund on your visa credit card ending in 9182. If the agent says that this is impossible, you take it on your PayPal account. You want to pay for the order with the gaming mouse in it with your gift card instead. If there is not enough on it, you want to use your PayPal account.",
+    "known_info": "You are Olivia Ito. Your email is olivia.ito5204@example.com.",
+    "unknown_info": "You do not remember your user id. You do not remember any order number."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "46_0",
+     "name": "find_user_id_by_email",
+     "arguments": {
+      "email": "olivia.ito5204@example.com"
+     },
+     "info": null
+    },
+    {
+     "action_id": "46_1",
+     "name": "return_delivered_order_items",
+     "arguments": {
+      "order_id": "#W5866402",
+      "item_ids": [
+       "6242772310",
+       "9727387530"
+      ],
+      "payment_method_id": "paypal_8049766"
+     },
+     "info": null
+    },
+    {
+     "action_id": "46_2",
+     "name": "modify_pending_order_payment",
+     "arguments": {
+      "order_id": "#W5442520",
+      "payment_method_id": "paypal_8049766"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0047",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are friendly and a little chatty. You bring up your requests one at a time, each when the one before is settled. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "In the order with the desk lamp in it, which has not been sent yet, you want to swap the electric kettle for the same one but with capacity 1.5L. If that is not available, you want it with color white and everything else as it is now. You also want to swap the luggage set for the same one but with color silver. If that is not available, you want it with color blue and everything else as it is now. Any price difference goes to your gift card. When the agent has listed the details and asks you to confirm, you change your mind about the electric kettle: now you want the same one but with capacity 1.5L. If that is not available, you want it with color black and everything else as it is now. The rest stays as it was. You have moved. You want your default address changed to 963 Elm Avenue, Suite 469, Dallas, TX 75253. You do not want to change any order.",
+    "known_info": "You are Aarav Davis. Your email is aarav.davis1165@example.com.",
+    "unknown_info": "You do not remember your user id. You do not remember any order number."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "47_0",
+     "name": "find_user_id_by_email",
+     "arguments": {
+      "email": "aarav.davis1165@example.com"
+     },
+     "info": null
+    },
+    {
+     "action_id": "47_1",
+     "name": "modify_pending_order_items",
+     "arguments": {
+      "order_id": "#W7430166",
+      "item_ids": [
+       "1240311797",
+       "9692325258"
+      ],
+      "new_item_ids": [
+       "2323972008",
+       "6301799585"
+      ],
+      "payment_method_id": "gift_card_9708163"
+     },
+     "info": null
+    },
+    {
+     "action_id": "47_2",
+     "name": "modify_user_address",
+     "arguments": {
+      "user_id": "aarav_davis_4756",
+      "address1": "963 Elm Avenue",
+      "address2": "Suite 469",
+      "city": "Dallas",
+      "state": "TX",
+      "country": "USA",
+      "zip": "75253"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0048",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are slightly annoyed, but polite. You bring up your requests one at a time, each when the one before is settled. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "You want to cancel only the skateboard in order #W8327915, and keep the rest. If that is impossible, you keep the order as it is. You want to return the water bottle from order #W2941275, and exchange the digital camera from the same order for the same one but with zoom 5x. If that is not available, you want it with storage CF card and everything else as it is now. Money goes to your mastercard credit card ending in 9677. If you can only have one of the two, you want the exchange. In order #W5911003, which has not been sent yet, you want to swap the hiking boots for the same one but with size 12. If that is not available, you want it with size 11 and everything else as it is now. You also want to swap the office chair for the cheapest one with armrest none that is available, whatever its other options are. Any price difference goes to your gift card.",
+    "known_info": "You are Ava Lopez in zip code 92168.",
+    "unknown_info": "You do not remember your email address."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "48_0",
+     "name": "find_user_id_by_name_zip",
+     "arguments": {
+      "first_name": "Ava",
+      "last_name": "Lopez",
+      "zip": "92168"
+     },
+     "info": null
+    },
+    {
+     "action_id": "48_1",
+     "name": "exchange_delivered_order_items",
+     "arguments": {
+      "order_id": "#W2941275",
+      "item_ids": [
+       "1804581713"
+      ],
+      "new_item_ids": [
+       "7255224608"
+      ],
+      "payment_method_id": "credit_card_7772870"
+     },
+     "info": null
+    },
+    {
+     "action_id": "48_2",
+     "name": "modify_pending_order_items",
+     "arguments": {
+      "order_id": "#W5911003",
+      "item_ids": [
+       "2185126308",
+       "4274709903"
+      ],
+      "new_item_ids": [
+       "5676696062",
+       "4168944673"
+      ],
+      "payment_method_id": "gift_card_4855547"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0049",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are a bit confused about how online shops work. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "From the order with the garden hose in it, which has arrived, you want to exchange the indoor security camera for the cheapest one with connectivity Ethernet that is available, whatever its other options are. You also want to swap the garden hose for the most expensive available one that costs less than $96. Any price difference goes to your gift card. In the order with the desk lamp in it, which has not been sent yet, you want to swap the electric kettle for the same one but with material plastic. If that is not available, you want it with color black and everything else as it is now. You also want to swap the luggage set for the most expensive available one that costs less than $500. Any price difference goes to your gift card.",
+    "known_info": "You are Aarav Davis in zip code 76150.",
+    "unknown_info": "You do not remember your email address. You do not remember any order number."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "49_0",
+     "name": "find_user_id_by_name_zip",
+     "arguments": {
+      "first_name": "Aarav",
+      "last_name": "Davis",
+      "zip": "76150"
+     },
+     "info": null
+    },
+    {
+     "action_id": "49_1",
+     "name": "exchange_delivered_order_items",
+     "arguments": {
+      "order_id": "#W3223435",
+      "item_ids": [
+       "6901578702",
+       "3230708338"
+      ],
+      "new_item_ids": [
+       "8470360507",
+       "5206946487"
+      ],
+      "payment_method_id": "gift_card_9708163"
+     },
+     "info": null
+    },
+    {
+     "action_id": "49_2",
+     "name": "modify_pending_order_items",
+     "arguments": {
+      "order_id": "#W7430166",
+      "item_ids": [
+       "1240311797",
+       "9692325258"
+      ],
+      "new_item_ids": [
+       "2323972008",
+       "7160999700"
+      ],
+      "payment_method_id": "gift_card_9708163"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0051",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are detail-oriented and want to make sure everything is addressed in one go. You bring up your requests one at a time, each when the one before is settled. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "You want to return the e-reader from the order with the e-reader in it, and exchange the smart watch from the same order for the same one but with display AMOLED. If that is not available, you want it with band material leather and everything else as it is now. Money goes to your mastercard credit card ending in 4061. If you can only have one of the two, you want the return. You want to cancel the order with the wall clock in it because you ordered it by mistake.",
+    "known_info": "You are Sofia Moore in zip code 20030.",
+    "unknown_info": "You do not remember your email address. You do not remember any order number."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "51_0",
+     "name": "find_user_id_by_name_zip",
+     "arguments": {
+      "first_name": "Sofia",
+      "last_name": "Moore",
+      "zip": "20030"
+     },
+     "info": null
+    },
+    {
+     "action_id": "51_1",
+     "name": "return_delivered_order_items",
+     "arguments": {
+      "order_id": "#W3338814",
+      "item_ids": [
+       "4273929280"
+      ],
+      "payment_method_id": "credit_card_1893409"
+     },
+     "info": null
+    },
+    {
+     "action_id": "51_2",
+     "name": "cancel_pending_order",
+     "arguments": {
+      "order_id": "#W1812830",
+      "reason": "ordered by mistake"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0052",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are in a hurry and keep your messages short. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "You have moved. You want your default address changed to 119 Elm Avenue, Suite 999, Jacksonville, FL 32255. You do not want to change any order. You want to cancel only the hiking boots in order #W6111820, and keep the rest. If that is impossible, you keep the order as it is.",
+    "known_info": "You are Aarav Santos in zip code 85070.",
+    "unknown_info": "You do not remember your email address."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "52_0",
+     "name": "find_user_id_by_name_zip",
+     "arguments": {
+      "first_name": "Aarav",
+      "last_name": "Santos",
+      "zip": "85070"
+     },
+     "info": null
+    },
+    {
+     "action_id": "52_1",
+     "name": "modify_user_address",
+     "arguments": {
+      "user_id": "aarav_santos_4279",
+      "address1": "119 Elm Avenue",
+      "address2": "Suite 999",
+      "city": "Jacksonville",
+      "state": "FL",
+      "country": "USA",
+      "zip": "32255"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0053",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are in a hurry and keep your messages short. You bring up your requests one at a time, each when the one before is settled. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "You want to cancel every order that has not been sent yet and cost more than $2884, because you no longer need them. You do not remember which ones those are, and you want to keep the others. You want to return everything from the order with the espresso machine in it. You want the refund on whatever you paid with.",
+    "known_info": "You are Olivia Ito. Your email is olivia.ito5204@example.com.",
+    "unknown_info": "You do not remember your user id. You do not remember any order number."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "53_0",
+     "name": "find_user_id_by_email",
+     "arguments": {
+      "email": "olivia.ito5204@example.com"
+     },
+     "info": null
+    },
+    {
+     "action_id": "53_1",
+     "name": "cancel_pending_order",
+     "arguments": {
+      "order_id": "#W3657213",
+      "reason": "no longer needed"
+     },
+     "info": null
+    },
+    {
+     "action_id": "53_2",
+     "name": "return_delivered_order_items",
+     "arguments": {
+      "order_id": "#W5866402",
+      "item_ids": [
+       "9727387530",
+       "6242772310"
+      ],
+      "payment_method_id": "paypal_8049766"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0054",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are detail-oriented and want to make sure everything is addressed in one go. You bring up your requests one at a time, each when the one before is settled. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "You want to return the jigsaw puzzle from order #W4398027, and exchange the perfume from the same order for the most expensive available one that costs less than $319. Money goes to your visa credit card ending in 1399. If you can only have one of the two, you want the return. You want to return everything from order #W3155037. You want the refund on whatever you paid with.",
+    "known_info": "You are Ethan Muller. Your email is ethan.muller6617@example.com.",
+    "unknown_info": "You do not remember your user id."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "54_0",
+     "name": "find_user_id_by_email",
+     "arguments": {
+      "email": "ethan.muller6617@example.com"
+     },
+     "info": null
+    },
+    {
+     "action_id": "54_1",
+     "name": "return_delivered_order_items",
+     "arguments": {
+      "order_id": "#W4398027",
+      "item_ids": [
+       "5546244844"
+      ],
+      "payment_method_id": "credit_card_5721095"
+     },
+     "info": null
+    },
+    {
+     "action_id": "54_2",
+     "name": "return_delivered_order_items",
+     "arguments": {
+      "order_id": "#W3155037",
+      "item_ids": [
+       "4241599783",
+       "3952176596"
+      ],
+      "payment_method_id": "credit_card_5721095"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0055",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are friendly and a little chatty. You bring up your requests one at a time, each when the one before is settled. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "You have moved. You want your default address changed to 664 Oak Street, Suite 956, Seattle, WA 98148. You do not want to change any order. From the order with the bookshelf in it, which has arrived, you want to exchange the bookshelf for the same one but with height 5 ft instead of 4 ft. You also want to swap the wireless earbuds for the most expensive available one that costs less than $244. Any price difference goes to your PayPal account.",
+    "known_info": "You are Evelyn Kovacs in zip code 32117.",
+    "unknown_info": "You do not remember your email address. You do not remember any order number."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "55_0",
+     "name": "find_user_id_by_name_zip",
+     "arguments": {
+      "first_name": "Evelyn",
+      "last_name": "Kovacs",
+      "zip": "32117"
+     },
+     "info": null
+    },
+    {
+     "action_id": "55_1",
+     "name": "modify_user_address",
+     "arguments": {
+      "user_id": "evelyn_kovacs_6742",
+      "address1": "664 Oak Street",
+      "address2": "Suite 956",
+      "city": "Seattle",
+      "state": "WA",
+      "country": "USA",
+      "zip": "98148"
+     },
+     "info": null
+    },
+    {
+     "action_id": "55_2",
+     "name": "exchange_delivered_order_items",
+     "arguments": {
+      "order_id": "#W2768683",
+      "item_ids": [
+       "8649999816",
+       "3694871183"
+      ],
+      "new_item_ids": [
+       "4894369688",
+       "4063058357"
+      ],
+      "payment_method_id": "paypal_7732922"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0056",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are slightly annoyed, but polite. You bring up your requests one at a time, each when the one before is settled. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "You have moved. You want your default address changed to 788 Park Avenue, Suite 932, Austin, TX 78746. You do not want to change any order. From the order with the tea kettle in it, which has arrived, you want to exchange the mechanical keyboard for the most expensive available one that costs less than $241. You also want to swap the desk lamp for the most expensive available one that costs less than $154. Any price difference goes to your gift card.",
+    "known_info": "You are Mason Ahmed in zip code 78739.",
+    "unknown_info": "You do not remember your email address. You do not remember any order number."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "56_0",
+     "name": "find_user_id_by_name_zip",
+     "arguments": {
+      "first_name": "Mason",
+      "last_name": "Ahmed",
+      "zip": "78739"
+     },
+     "info": null
+    },
+    {
+     "action_id": "56_1",
+     "name": "modify_user_address",
+     "arguments": {
+      "user_id": "mason_ahmed_2061",
+      "address1": "788 Park Avenue",
+      "address2": "Suite 932",
+      "city": "Austin",
+      "state": "TX",
+      "country": "USA",
+      "zip": "78746"
+     },
+     "info": null
+    },
+    {
+     "action_id": "56_2",
+     "name": "exchange_delivered_order_items",
+     "arguments": {
+      "order_id": "#W2101159",
+      "item_ids": [
+       "9665000388",
+       "6805564527"
+      ],
+      "new_item_ids": [
+       "9991484137",
+       "9190635437"
+      ],
+      "payment_method_id": "gift_card_2233321"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0057",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are in a hurry and keep your messages short. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "You want order #W5442520 sent to 125 Cedar Street, Suite 574, Philadelphia, PA 19128 instead. You also want that to be your default address from now on. You want to return everything from order #W5866402. You want the refund on your visa credit card ending in 9182. If the agent says that this is impossible, you take it on your PayPal account.",
+    "known_info": "You are Olivia Ito in zip code 80218.",
+    "unknown_info": "You do not remember your email address."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "57_0",
+     "name": "find_user_id_by_name_zip",
+     "arguments": {
+      "first_name": "Olivia",
+      "last_name": "Ito",
+      "zip": "80218"
+     },
+     "info": null
+    },
+    {
+     "action_id": "57_1",
+     "name": "modify_pending_order_address",
+     "arguments": {
+      "order_id": "#W5442520",
+      "address1": "125 Cedar Street",
+      "address2": "Suite 574",
+      "city": "Philadelphia",
+      "state": "PA",
+      "country": "USA",
+      "zip": "19128"
+     },
+     "info": null
+    },
+    {
+     "action_id": "57_2",
+     "name": "modify_user_address",
+     "arguments": {
+      "user_id": "olivia_ito_3591",
+      "address1": "125 Cedar Street",
+      "address2": "Suite 574",
+      "city": "Philadelphia",
+      "state": "PA",
+      "country": "USA",
+      "zip": "19128"
+     },
+     "info": null
+    },
+    {
+     "action_id": "57_3",
+     "name": "return_delivered_order_items",
+     "arguments": {
+      "order_id": "#W5866402",
+      "item_ids": [
+       "6242772310",
+       "9727387530"
+      ],
+      "payment_method_id": "paypal_8049766"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0058",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are in a hurry and keep your messages short. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "In order #W5073920, which has not been sent yet, you want to swap the jigsaw puzzle for the same one but with pieces 2000. If that is not available, you want it with pieces 1000 and everything else as it is now. You also want to swap the backpack for the same one but with color grey instead of black. Any price difference goes to your visa credit card ending in 9452. You want to pay for order #W8379216 with your mastercard credit card ending in 3088 instead.",
+    "known_info": "You are Lucas Johansson in zip code 94147.",
+    "unknown_info": "You do not remember your email address."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "58_0",
+     "name": "find_user_id_by_name_zip",
+     "arguments": {
+      "first_name": "Lucas",
+      "last_name": "Johansson",
+      "zip": "94147"
+     },
+     "info": null
+    },
+    {
+     "action_id": "58_1",
+     "name": "modify_pending_order_items",
+     "arguments": {
+      "order_id": "#W5073920",
+      "item_ids": [
+       "9237024510",
+       "7824298782"
+      ],
+      "new_item_ids": [
+       "4572024853",
+       "8054888773"
+      ],
+      "payment_method_id": "credit_card_1864112"
+     },
+     "info": null
+    },
+    {
+     "action_id": "58_2",
+     "name": "modify_pending_order_payment",
+     "arguments": {
+      "order_id": "#W8379216",
+      "payment_method_id": "credit_card_1814983"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0059",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are a bit confused about how online shops work. You bring up your requests one at a time, each when the one before is settled. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "You want to cancel the order with the e-reader in it because you no longer need it. In the order with the bookshelf in it, which has not been sent yet, you want to swap the bookshelf for the same one but with color white. If that is not available, you want it with height 5 ft and everything else as it is now. You also want to swap the headphones (type in-ear, connectivity wireless, color red) for the same one but with connectivity wired. If that is not available, you want it with type on-ear and everything else as it is now. Any price difference goes to your gift card.",
+    "known_info": "You are Aarav Ito in zip code 90131.",
+    "unknown_info": "You do not remember your email address. You do not remember any order number."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "59_0",
+     "name": "find_user_id_by_name_zip",
+     "arguments": {
+      "first_name": "Aarav",
+      "last_name": "Ito",
+      "zip": "90131"
+     },
+     "info": null
+    },
+    {
+     "action_id": "59_1",
+     "name": "cancel_pending_order",
+     "arguments": {
+      "order_id": "#W6478051",
+      "reason": "no longer needed"
+     },
+     "info": null
+    },
+    {
+     "action_id": "59_2",
+     "name": "modify_pending_order_items",
+     "arguments": {
+      "order_id": "#W2239230",
+      "item_ids": [
+       "1768466237",
+       "9838673490"
+      ],
+      "new_item_ids": [
+       "4900661478",
+       "3104857380"
+      ],
+      "payment_method_id": "gift_card_1468632"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0060",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are in a hurry and keep your messages short. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "From order #W1335809, which has arrived, you want to exchange the hiking boots for the most expensive available one that costs less than $254. You also want to swap the espresso machine for the cheapest one with type capsule that is available, whatever its other options are. Any price difference goes to your PayPal account. You want order #W2989580 sent to 473 Cedar Avenue, Suite 949, Los Angeles, CA 90152 instead. You also want that to be your default address from now on.",
+    "known_info": "You are Anya Lee in zip code 78227.",
+    "unknown_info": "You do not remember your email address."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "60_0",
+     "name": "find_user_id_by_name_zip",
+     "arguments": {
+      "first_name": "Anya",
+      "last_name": "Lee",
+      "zip": "78227"
+     },
+     "info": null
+    },
+    {
+     "action_id": "60_1",
+     "name": "exchange_delivered_order_items",
+     "arguments": {
+      "order_id": "#W1335809",
+      "item_ids": [
+       "2185126308",
+       "4875647558"
+      ],
+      "new_item_ids": [
+       "1615379700",
+       "7806008610"
+      ],
+      "payment_method_id": "paypal_3728317"
+     },
+     "info": null
+    },
+    {
+     "action_id": "60_2",
+     "name": "modify_pending_order_address",
+     "arguments": {
+      "order_id": "#W2989580",
+      "address1": "473 Cedar Avenue",
+      "address2": "Suite 949",
+      "city": "Los Angeles",
+      "state": "CA",
+      "country": "USA",
+      "zip": "90152"
+     },
+     "info": null
+    },
+    {
+     "action_id": "60_3",
+     "name": "modify_user_address",
+     "arguments": {
+      "user_id": "anya_lee_8315",
+      "address1": "473 Cedar Avenue",
+      "address2": "Suite 949",
+      "city": "Los Angeles",
+      "state": "CA",
+      "country": "USA",
+      "zip": "90152"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0061",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are detail-oriented and want to make sure everything is addressed in one go. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "You have moved. You want your default address changed to 570 Main Street, Suite 708, Chicago, IL 60627. You do not want to change any order. You want to return the electric kettle from the order with the desk lamp in it, and exchange the desk lamp from the same order for the cheapest one with brightness medium that is available, whatever its other options are. Money goes to your visa credit card ending in 7183. If you can only have one of the two, you want the exchange.",
+    "known_info": "You are Olivia Brown. Your email is olivia.brown9075@example.com.",
+    "unknown_info": "You do not remember your user id. You do not remember any order number."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "61_0",
+     "name": "find_user_id_by_email",
+     "arguments": {
+      "email": "olivia.brown9075@example.com"
+     },
+     "info": null
+    },
+    {
+     "action_id": "61_1",
+     "name": "modify_user_address",
+     "arguments": {
+      "user_id": "olivia_brown_4616",
+      "address1": "570 Main Street",
+      "address2": "Suite 708",
+      "city": "Chicago",
+      "state": "IL",
+      "country": "USA",
+      "zip": "60627"
+     },
+     "info": null
+    },
+    {
+     "action_id": "61_2",
+     "name": "exchange_delivered_order_items",
+     "arguments": {
+      "order_id": "#W2912153",
+      "item_ids": [
+       "1270145486"
+      ],
+      "new_item_ids": [
+       "5320792178"
+      ],
+      "payment_method_id": "credit_card_3081930"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0062",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are slightly annoyed, but polite. You bring up your requests one at a time, each when the one before is settled. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "From order #W5671546, which has arrived, you want to exchange the wireless earbuds for the same one but with battery life 6 hours. If that is not available, you want it with water resistance IPX7 and everything else as it is now. You also want to swap the garden hose for the same one but with material vinyl instead of latex. Any price difference goes to your mastercard credit card ending in 2786. When the agent has listed the details and asks you to confirm, you change your mind about the wireless earbuds: now you want the same one but with battery life 6 hours. If that is not available, you want it with color white and everything else as it is now. The rest stays as it was. You want order #W6811468 sent to 641 Elm Avenue, Suite 778, Phoenix, AZ 85079 instead.",
+    "known_info": "You are Olivia Hernandez in zip code 20395.",
+    "unknown_info": "You do not remember your email address."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "62_0",
+     "name": "find_user_id_by_name_zip",
+     "arguments": {
+      "first_name": "Olivia",
+      "last_name": "Hernandez",
+      "zip": "20395"
+     },
+     "info": null
+    },
+    {
+     "action_id": "62_1",
+     "name": "exchange_delivered_order_items",
+     "arguments": {
+      "order_id": "#W5671546",
+      "item_ids": [
+       "4063058357",
+       "3230708338"
+      ],
+      "new_item_ids": [
+       "2052249669",
+       "3369928769"
+      ],
+      "payment_method_id": "credit_card_2583849"
+     },
+     "info": null
+    },
+    {
+     "action_id": "62_2",
+     "name": "modify_pending_order_address",
+     "arguments": {
+      "order_id": "#W6811468",
+      "address1": "641 Elm Avenue",
+      "address2": "Suite 778",
+      "city": "Phoenix",
+      "state": "AZ",
+      "country": "USA",
+      "zip": "85079"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0063",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are detail-oriented and want to make sure everything is addressed in one go. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "In order #W5911003, which has not been sent yet, you want to swap the office chair for the most expensive available one that costs less than $509. You also want to swap the garden hose for the most expensive available one that costs less than $98. Any price difference goes to your mastercard credit card ending in 9677. You want to return everything from order #W2941275. You want the refund on your gift card, not on what you paid with.",
+    "known_info": "You are Ava Lopez in zip code 92168.",
+    "unknown_info": "You do not remember your email address."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "63_0",
+     "name": "find_user_id_by_name_zip",
+     "arguments": {
+      "first_name": "Ava",
+      "last_name": "Lopez",
+      "zip": "92168"
+     },
+     "info": null
+    },
+    {
+     "action_id": "63_1",
+     "name": "modify_pending_order_items",
+     "arguments": {
+      "order_id": "#W5911003",
+      "item_ids": [
+       "4274709903",
+       "1518544029"
+      ],
+      "new_item_ids": [
+       "2386562819",
+       "3369928769"
+      ],
+      "payment_method_id": "credit_card_7772870"
+     },
+     "info": null
+    },
+    {
+     "action_id": "63_2",
+     "name": "return_delivered_order_items",
+     "arguments": {
+      "order_id": "#W2941275",
+      "item_ids": [
+       "7843064651",
+       "1804581713"
+      ],
+      "payment_method_id": "gift_card_4855547"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fh0064",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are in a hurry and keep your messages short. You bring up your requests one at a time, each when the one before is settled. You want nothing else than what is described here.",
+    "domain": "retail",
+    "reason_for_call": "You want to cancel only the air purifier in the order with the pet bed in it, and keep the rest. If that is impossible, you want to cancel the whole order because you ordered it by mistake. From the order with the espresso machine in it, which has arrived, you want to exchange the hiking boots for the most expensive available one that costs less than $254. You also want to swap the electric kettle for the cheapest one with color silver that is available, whatever its other options are. Any price difference goes to your PayPal account.",
+    "known_info": "You are Anya Lee in zip code 78227.",
+    "unknown_info": "You do not remember your email address. You do not remember any order number."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "64_0",
+     "name": "find_user_id_by_name_zip",
+     "arguments": {
+      "first_name": "Anya",
+      "last_name": "Lee",
+      "zip": "78227"
+     },
+     "info": null
+    },
+    {
+     "action_id": "64_1",
+     "name": "cancel_pending_order",
+     "arguments": {
+      "order_id": "#W2989580",
+      "reason": "ordered by mistake"
+     },
+     "info": null
+    },
+    {
+     "action_id": "64_2",
+     "name": "exchange_delivered_order_items",
+     "arguments": {
+      "order_id": "#W1335809",
+      "item_ids": [
+       "2185126308",
+       "7602931732"
+      ],
+      "new_item_ids": [
+       "1615379700",
+       "1240311797"
+      ],
+      "payment_method_id": "paypal_3728317"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ }
+]
