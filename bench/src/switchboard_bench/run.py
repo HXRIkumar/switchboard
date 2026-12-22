@@ -73,8 +73,9 @@ def run_one(a: argparse.Namespace) -> None:
         from tau2.evaluator import evaluator_nl_assertions as nl
 
         partner = a.customer_api_base or a.api_base
-        user_args, a.user_model = served(False, partner), a.model
-        nl.DEFAULT_LLM_NL_ASSERTIONS, nl.DEFAULT_LLM_NL_ASSERTIONS_ARGS = a.model, {**served(True, partner), "max_tokens": 8192}
+        a.user_model = "openai/served" if a.customer_api_base else a.model
+        user_args = served(False, partner)
+        nl.DEFAULT_LLM_NL_ASSERTIONS, nl.DEFAULT_LLM_NL_ASSERTIONS_ARGS = a.user_model, {**served(True, partner), "max_tokens": 8192}
         scoring = {"communicate_scoring": {"scorer": "substring"}}
     # Small model first: the served model acts, the large one reviews, and takes over a step that was held back.
     register(Models(LUNA, args(a.effort), LUNA, args(a.effort)) if a.large_review else None)
@@ -123,7 +124,9 @@ def main() -> None:
     p.add_argument("--thinking", action="store_true", help="let a served model think before each step")
     p.add_argument("--large-review", action="store_true", help="the large model reviews the served one, and takes over a step that was held back")
     p.add_argument("--self-contained", action="store_true", help="the served model also plays the customer and grades")
-    p.add_argument("--customer-api-base", default="", help="with --self-contained: another server plays the customer and grades")
+    p.add_argument(
+        "--customer-api-base", default="", help="with --self-contained: another server, whose model is called 'served', plays the customer and grades"
+    )
     p.add_argument("--user-model", default=LUNA)
     p.add_argument("--user-effort", default="medium", help="at low effort the simulated customer often strays from its script")
     p.add_argument("--concurrency", type=int, default=10, help="conversations at once, per domain")
