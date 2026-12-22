@@ -1,6 +1,6 @@
 import json
 
-from switchboard_bench.humans import compare, conversation, judge, read
+from switchboard_bench.humans import compare, conversation, judge, read, seen_before
 
 
 def test_a_chat_becomes_questions_with_the_agents_own_actions_as_answers():
@@ -47,3 +47,16 @@ def test_models_are_compared_on_the_chats_both_answered(tmp_path):
     assert got["old"]["both"][0] == 0.1
     assert got["new"]["both minus old"][0] == 0.8  # on the ten chats that both answered
     assert got["new"]["both minus old"][1] > 0
+
+
+def test_text_that_also_occurs_in_training_is_found(tmp_path):
+    def chats(name, *texts):
+        rows = [{"id": f"{name}/{i}", "messages": [{"role": "user", "content": t}]} for i, t in enumerate(texts)]
+        (tmp_path / name).write_text("".join(json.dumps(r) + "\n" for r in rows))
+        return tmp_path / name
+
+    stock = "your refund will be on your card in five to seven days thank you for your patience"
+    shares = seen_before(
+        chats("train", f"hello {stock}"), chats("test", stock, "a completely different chat about boots that nobody has ever had before in this shop")
+    )
+    assert shares == {"test/0": 1.0, "test/1": 0.0}
