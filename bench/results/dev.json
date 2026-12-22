@@ -6,6 +6,12 @@
    "conversations": 80,
    "broken": 0,
    "usd_per_conversation": 0.00304,
+   "usd_by_part": {
+    "agent": 0.001333,
+    "customer": 0.000853,
+    "graders": 0.000852,
+    "total": 0.003038
+   },
    "seconds": {
     "p50": 74.5,
     "p95": 231.2
@@ -92,6 +98,11 @@
     }
    },
    "calls_held_back": {},
+   "tool_calls": {
+    "calls": 525,
+    "valid": 525,
+    "problems": {}
+   },
    "attempts": {
     "retail/50": [
      true,
@@ -261,6 +272,12 @@
    "conversations": 80,
    "broken": 0,
    "usd_per_conversation": 0.00245,
+   "usd_by_part": {
+    "agent": 0.00117,
+    "customer": 0.000521,
+    "graders": 0.000761,
+    "total": 0.002452
+   },
    "seconds": {
     "p50": 68.5,
     "p95": 248.6
@@ -347,6 +364,11 @@
     }
    },
    "calls_held_back": {},
+   "tool_calls": {
+    "calls": 590,
+    "valid": 590,
+    "problems": {}
+   },
    "attempts": {
     "retail/24": [
      true,
@@ -516,6 +538,12 @@
    "conversations": 80,
    "broken": 0,
    "usd_per_conversation": 0.00477,
+   "usd_by_part": {
+    "agent": 0.002966,
+    "customer": 0.000974,
+    "graders": 0.000826,
+    "total": 0.004766
+   },
    "seconds": {
     "p50": 85.8,
     "p95": 243.9
@@ -604,6 +632,11 @@
    "calls_held_back": {
     "review": 85,
     "code": 3
+   },
+   "tool_calls": {
+    "calls": 623,
+    "valid": 623,
+    "problems": {}
    },
    "attempts": {
     "retail/24": [

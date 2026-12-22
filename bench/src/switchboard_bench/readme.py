@@ -34,6 +34,7 @@ def render(results: dict) -> str:
     trials = max(map(int, ours["pass_hat"]))
     gave_up = {n: sum(c.get("gave_up", 0) for c in r["failures"].values()) for n, r in (("base", base), ("ours", ours))}
     failed = {n: sum(sum(map(Counter, r["failures"].values()), Counter()).values()) for n, r in (("base", base), ("ours", ours))}
+    agent = {"base": base["usd_by_part"]["agent"], "ours": ours["usd_by_part"]["agent"]}  # without the simulated customer and the graders
     rows = [
         f"{ours['tasks']} tasks neither agent had seen, {trials} attempts each. Ranges are 95% intervals.",
         "",
@@ -52,7 +53,7 @@ def render(results: dict) -> str:
         rows.append(f"| {name}, pass^1 | {a:.1%} | {b:.1%} | {100 * (b - a):+.1f} points |")
     rows += [
         f"| Failed by handing over to a person | {gave_up['base']} of {failed['base']} failures | {gave_up['ours']} of {failed['ours']} failures | |",
-        f"| Cost per conversation, simulated customer and graders included | ${base['usd_per_conversation']:.4f} | ${ours['usd_per_conversation']:.4f} | {ours['usd_per_conversation'] / base['usd_per_conversation']:.1f}x |",
+        f"| Model cost of the agent, per conversation | ${agent['base']:.4f} | ${agent['ours']:.4f} | {agent['ours'] / agent['base']:.1f}x |",
     ]
     if ours["commit"] and ours["commit"] == base["commit"]:
         rows += ["", f"Run once, at commit [`{ours['commit'][:7]}`](https://github.com/HXRIkumar/switchboard/tree/{ours['commit']})."]
