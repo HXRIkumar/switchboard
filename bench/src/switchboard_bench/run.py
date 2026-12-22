@@ -55,7 +55,14 @@ def run_one(a: argparse.Namespace) -> None:
 
     def served(thinking: bool) -> dict:
         extra = {"top_k": 20, "chat_template_kwargs": {"enable_thinking": thinking}}
-        return {"api_base": a.api_base, "api_key": "none", "temperature": 0.7, "top_p": 0.8, "max_tokens": 4096, "extra_body": extra}
+        return {
+            "api_base": a.api_base,
+            "api_key": os.environ.get("BENCH_API_KEY", "none"),
+            "temperature": 0.7,
+            "top_p": 0.8,
+            "max_tokens": 4096,
+            "extra_body": extra,
+        }
 
     agent_args = served(a.thinking) if a.api_base else args(a.effort)
     user_args, scoring = args(a.user_effort), {}
@@ -101,7 +108,7 @@ def main() -> None:
     p.add_argument("--limit", type=int, default=0, help="first N tasks of each domain")
     p.add_argument("--effort", default="low")
     p.add_argument("--model", default=LUNA)
-    p.add_argument("--api-base", default="", help="an OpenAI-compatible server, for models we serve")
+    p.add_argument("--api-base", default="", help="an OpenAI-compatible server or gateway, for models we serve. Its key is read from BENCH_API_KEY")
     p.add_argument("--thinking", action="store_true", help="let a served model think before each step")
     p.add_argument("--large-review", action="store_true", help="the large model reviews the served one, and takes over a step that was held back")
     p.add_argument("--self-contained", action="store_true", help="the served model also plays the customer and grades")
