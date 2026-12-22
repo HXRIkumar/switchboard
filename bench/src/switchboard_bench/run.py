@@ -55,7 +55,14 @@ def run_one(a: argparse.Namespace) -> None:
 
     def served(thinking: bool) -> dict:
         extra = {"top_k": 20, "chat_template_kwargs": {"enable_thinking": thinking}}
-        return {"api_base": a.api_base, "api_key": os.environ.get("BENCH_API_KEY", "none"), "temperature": 0.7, "top_p": 0.8, "max_tokens": 4096, "extra_body": extra}
+        return {
+            "api_base": a.api_base,
+            "api_key": os.environ.get("BENCH_API_KEY", "none"),
+            "temperature": 0.7,
+            "top_p": 0.8,
+            "max_tokens": 4096,
+            "extra_body": extra,
+        }
 
     agent_args = served(a.thinking) if a.api_base else args(a.effort)
     user_args, scoring = args(a.user_effort), {}
