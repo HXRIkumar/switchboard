@@ -95,6 +95,16 @@ from another seed, which every model took once. For completeness, this is the fi
 
 ## What did not work
 
+**Teaching whole conversations to a model that was already good.** The trained 4B is worse than the untrained one on the public
+benchmark, by 11.5 points (6.0 to 17.8), and no better on the exam. It gave up less often, which was the aim. But it made a wrong
+change in 16% of the conversations instead of 6%, and where handing over to a person was right, it did so in 20 of 30 cases instead
+of 50 of 60. The likely reason is what I gave it to practise on: none of its 321 shop conversations ended without a change or with a
+hand-over. It learned that there is always something to change. I have not tested this explanation, which would take the same
+training with such conversations added. The model is not published.
+
+For the 2B, the same kind of training gave +12.0 points on the first exam (3.5 to 20.5) and +9.0 on the final one (-2.0 to 20.0),
+so on the final exam alone it is not proven. It did not carry over to the public benchmark.
+
 **Copying a teacher that was no better.** My first teacher was Qwen3.5-9B. It solved 72% of its practice tasks. I trained the 4B
 on what it got right, and on the 40 development tasks nothing changed: 78.1% before, 79.2% after. When I measured the untrained
 4B on the test tasks, I saw why. It was already at 86.5%.
@@ -124,6 +134,8 @@ It does not take that many. The same training on 500 chats, an eighth of the wor
   <source media="(prefers-color-scheme: dark)" srcset="images/chats-curve-dark.svg">
   <img src="images/chats-curve-light.svg" width="800" alt="The score of the 2B model by the number of chats it learned from: 13.9% untrained, 73.1% with 500, 79.3% with 1,000, 80.3% with 2,000 and 84.0% with 4,000. GPT-6 Luna is at 72.4%.">
 </picture>
+
+## How I made the practice conversations
 
 **A teacher that knows the answers.** For every invented task I know the right result. So I give a larger open model
 (Qwen3.6-35B-A3B) that result and ask it to get there properly: identify the customer, look everything up, compare the options
