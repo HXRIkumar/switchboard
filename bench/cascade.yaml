@@ -1,0 +1,22 @@
+# Conduit's configuration for "small model first": conduit -config bench/cascade.yaml
+#
+# The small model is asked first. If its answer is broken, the large one is asked. Whether a valid
+# answer is a wise one is for the agent's checks to decide, not for the gateway.
+listen: "127.0.0.1:18090"
+upstreams:
+  small: { base_url: "http://localhost:18000/v1", header_timeout: 120s } # vLLM
+  openai: { base_url: "https://api.openai.com/v1", api_key_env: OPENAI_API_KEY, api: responses, header_timeout: 120s }
+models:
+  support:
+    targets:
+      - { upstream: small, model: served, check: true }
+      - upstream: openai
+        model: gpt-6-luna
+        input_price: 0.10
+        cached_price: 0.01
+        output_price: 0.50
+        # The benchmark sends what the small model needs. This one refuses those settings.
+        params: { reasoning_effort: low, temperature: null, top_p: null, top_k: null, seed: null, chat_template_kwargs: null }
+breaker: { failures: 50, cooldown: 5s }
+tenants:
+  - { name: cascade, key_sha256: "4faaac101c64b5ad07467b07d3bddc395844e2778de0e13f58f41fbc4d9c0df4", budget_usd: 2 } # the key is ck-cascade
