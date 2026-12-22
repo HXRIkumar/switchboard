@@ -27,6 +27,14 @@ The goal, the targets and where each one stands are in [PLAN.md](PLAN.md). The d
   running. The log fits that, but the machine is gone, so it cannot be proved. About an hour of training was
   lost, because checkpoints were not copied off the machine either. Both are fixed.
 - **No A100 was free** in at least 15 requests, so the teacher is a 9B model and not a 27B one.
+- **Training changed nothing, twice.** The 4B learned from that teacher, and then from its own better attempts. It was already
+  at 86.5% on the test tasks, so there was little to gain. What worked in the end is in [docs/TRAINING.md](docs/TRAINING.md).
+- **The first exam stopped being a test** when I used its result to decide what to change. The final numbers come from a
+  second one, which was in the repository before any model saw it.
+- **A busy GPU nearly became a bad score.** With two trainings running next to the model servers, test conversations came close
+  to the benchmark's limit of 15 minutes. I stopped the runs before one was cut off, and went on after the trainings.
+- **My first demo was unfair.** It showed two mistakes of GPT-6 Luna, and one of them it makes only at a weaker setting than the
+  one I compare with. That one is gone.
 
 ## v1, finished on 2026-12-19
 
