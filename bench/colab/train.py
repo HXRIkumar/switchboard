@@ -128,7 +128,7 @@ def main() -> None:
             bf16=dtype == torch.bfloat16,
             fp16=dtype == torch.float16,
             logging_steps=1,
-            save_steps=25,
+            save_steps=15,
             save_total_limit=1,
             report_to="none",
             remove_unused_columns=False,

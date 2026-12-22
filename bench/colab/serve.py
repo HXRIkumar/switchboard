@@ -1,23 +1,11 @@
 """Runs on a Colab GPU: installs vLLM and starts serving a model on port 8000, in the background.
 
 MODEL, MAX_LEN and MEM can be set with `colab exec --env`. Progress goes to /content/serve.log.
+Run cutoff.py first, so that the machine does not go on for ever.
 """
 
 import os
 import subprocess
-import threading
-
-
-def release() -> None:
-    from google.colab import runtime
-
-    runtime.unassign()
-
-
-# The machine gives itself up after a while, in case nobody is left to do it.
-watchdog = threading.Timer(3600 * float(os.environ.get("MAX_HOURS", "4")), release)
-watchdog.daemon = True
-watchdog.start()
 
 model = os.environ.get("MODEL", "Qwen/Qwen3.8-27B-FP8")
 script = f"""
