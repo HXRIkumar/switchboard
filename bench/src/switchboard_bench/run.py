@@ -8,6 +8,7 @@ Domains run as separate processes that share one spending ledger. An interrupted
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import subprocess
 import sys
@@ -53,10 +54,10 @@ def run_one(a: argparse.Namespace) -> None:
     def args(effort: str) -> dict:
         return {"reasoning_effort": effort, "allowed_openai_params": ["reasoning_effort"]}
 
-    def served(thinking: bool) -> dict:
+    def served(thinking: bool, api_base: str = a.api_base) -> dict:
         extra = {"top_k": 20, "chat_template_kwargs": {"enable_thinking": thinking}}
         return {
-            "api_base": a.api_base,
+            "api_base": api_base,
             "api_key": os.environ.get("BENCH_API_KEY", "none"),
             "temperature": 0.7,
             "top_p": 0.8,
@@ -67,15 +68,24 @@ def run_one(a: argparse.Namespace) -> None:
     agent_args = served(a.thinking) if a.api_base else args(a.effort)
     user_args, scoring = args(a.user_effort), {}
     if a.self_contained:
-        # Training data: the served model also plays the customer and grades, so no other model's text is involved.
+        # Training data and practice: an open model plays the customer and grades, so no closed model's text is involved.
+        # It is the served model itself, unless another one is given.
         from tau2.evaluator import evaluator_nl_assertions as nl
 
-        user_args, a.user_model = served(False), a.model
-        nl.DEFAULT_LLM_NL_ASSERTIONS, nl.DEFAULT_LLM_NL_ASSERTIONS_ARGS = a.model, {**served(True), "max_tokens": 8192}
+        partner = a.customer_api_base or a.api_base
+        user_args, a.user_model = served(False, partner), a.model
+        nl.DEFAULT_LLM_NL_ASSERTIONS, nl.DEFAULT_LLM_NL_ASSERTIONS_ARGS = a.model, {**served(True, partner), "max_tokens": 8192}
         scoring = {"communicate_scoring": {"scorer": "substring"}}
     # Small model first: the served model acts, the large one reviews, and takes over a step that was held back.
     register(Models(LUNA, args(a.effort), LUNA, args(a.effort)) if a.large_review else None)
     ids = task_ids(DATA, a.domain, a.split)
+    if a.tasks:
+        wanted = set(json.loads(a.tasks.read_text()).get(a.domain, []))
+        if unknown := wanted - set(ids):
+            raise ValueError(f"not in the {a.split} split of {a.domain}: {sorted(unknown)}")
+        ids = [i for i in ids if i in wanted]
+        if not ids:
+            return
     run_domain(
         TextRunConfig(
             domain=a.domain,
@@ -106,12 +116,14 @@ def main() -> None:
     p.add_argument("--domain", choices=[*DOMAINS, "all"], default="all")
     p.add_argument("--trials", type=int, default=1)
     p.add_argument("--limit", type=int, default=0, help="first N tasks of each domain")
+    p.add_argument("--tasks", type=Path, help='only these tasks of the split, as {"retail": ["1", ...], ...}')
     p.add_argument("--effort", default="low")
     p.add_argument("--model", default=LUNA)
     p.add_argument("--api-base", default="", help="an OpenAI-compatible server or gateway, for models we serve. Its key is read from BENCH_API_KEY")
     p.add_argument("--thinking", action="store_true", help="let a served model think before each step")
     p.add_argument("--large-review", action="store_true", help="the large model reviews the served one, and takes over a step that was held back")
     p.add_argument("--self-contained", action="store_true", help="the served model also plays the customer and grades")
+    p.add_argument("--customer-api-base", default="", help="with --self-contained: another server plays the customer and grades")
     p.add_argument("--user-model", default=LUNA)
     p.add_argument("--user-effort", default="medium", help="at low effort the simulated customer often strays from its script")
     p.add_argument("--concurrency", type=int, default=10, help="conversations at once, per domain")
@@ -119,6 +131,10 @@ def main() -> None:
     a = p.parse_args()
     if a.self_contained and (not a.api_base or a.split == "test"):
         p.error("--self-contained is for making training data with a served model, never for the test split")
+    if a.customer_api_base and not a.self_contained:
+        p.error("--customer-api-base is only used with --self-contained")
+    if a.tasks and a.split == "test":
+        p.error("the test tasks are run as a whole")
     if a.large_review and not a.api_base:
         p.error("--large-review needs a served model to review")
     if a.domain != "all":
