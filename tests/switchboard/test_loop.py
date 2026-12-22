@@ -63,10 +63,11 @@ def test_every_message_is_graded_in_the_same_event_loop(monkeypatch):
     """The model client is bound to the loop of its first call. With a new loop per message, only the first one worked."""
     from switchboard.evals import run as evals
 
-    loops = []
+    loops, evidence = [], []
 
     async def judge_claims(records, case, judge):
         loops.append(asyncio.get_running_loop())
+        evidence.append([c["tool"] for c in records[0].tool_calls])
         return []
 
     class NoDatabase:
@@ -79,12 +80,13 @@ def test_every_message_is_graded_in_the_same_event_loop(monkeypatch):
     monkeypatch.setattr(evals, "judge_claims", judge_claims)
     store = Store()
     grade = workers.grader(None, share=1)
-    for _ in range(2):
-        finished_run(store)
+    finished_run(store)
+    finished_run(store, escalation={"queue": "refunds"})
     for run in store.unpublished():
         grade(NoDatabase(), TURNS, turn_event(run))
     assert len(loops) == 2
     assert loops[0] is loops[1]
+    assert evidence == [[], ["hand_over"]], "the grader has to know that a person has the case"
 
 
 @pytest.fixture

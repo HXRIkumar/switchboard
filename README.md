@@ -97,7 +97,7 @@ plain agent. The customer changed between rounds, so compare within a row, not d
 | --- | --- | --- |
 | **[Checks](bench/src/switchboard_bench/agent.py)** | Code looks for invented ids and repeated changes. A second reading of the policy judges the rest | See above |
 | **[Conduit](https://github.com/HXRIkumar/LLM-Gateway)**, the gateway, in Go | Fallback, budgets that parallel requests cannot overspend, streaming, traces, small model first | Adds 1.7 ms (p50) and 6.0 ms (p95) to the first token with 64 users |
-| **[Feedback loop](src/switchboard/loop)** on Kafka | Meters every request, grades a sample of replies, queues doubtful ones for a person | Workers killed 15 times: 3,000 of 3,000 turns recorded once |
+| **[Feedback loop](src/switchboard/loop)** on Kafka | Meters every request, grades a sample of replies, queues doubtful ones for a person | Workers killed 15 times: 3,000 of 3,000 turns recorded once. The grader caught 47 of 50 planted errors, with 8 false alarms on 50 good replies |
 | **[Kubernetes](deploy/k8s)** | Scales model servers on requests in flight | 1.6 s to the first token became 0.1 s about 22 s after 32 users arrived |
 
 ## What broke, and what it taught
@@ -106,6 +106,8 @@ plain agent. The customer changed between rounds, so compare within a row, not d
   kept open, just as they were sending on them. It now asks them to connect elsewhere first: 0 of 8,142.
 - **A simulated customer said "yes, please go ahead" and hung up** in the same message. No agent can win
   that. The benchmark tells its voice customer not to; its text customer now hears the same.
+- **The live grader handled one message and died.** Its tests used a stand-in judge. With a real one, each
+  message got a new event loop, and the model client only worked in the first.
 - **The reviewer rejected correct actions** because other requests were still open. It now judges one
   action at a time.
 - **The benchmark's own grader called a model that costs 50 times more** than the one I was testing. The
