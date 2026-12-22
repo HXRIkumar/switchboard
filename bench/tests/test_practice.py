@@ -91,7 +91,7 @@ def test_the_next_round_repeats_what_is_not_reliable_yet():
     shaky = [sim("1", trial, float(trial)) for trial in range(2)]
     tasks = next_tasks(solved + shaky, "rl-0")["retail"]
     assert "1" in tasks
-    assert 30 < len(tasks) < 75  # about a quarter of the 200 that are always solved
+    assert 8 < len(tasks) < 40  # about a tenth of the 200 that are always solved
     assert len(by_task(solved)) == 200
 
 

@@ -30,7 +30,7 @@ WHOLE = 0.5  # the share of the credit that is for the whole conversation. The r
 MAX_ATTEMPTS = 6  # learned from for one task, so that no task fills the batch
 RECORDS = ("order_id", "reservation_id", "user_id")  # what a change is about
 TRANSFER = "transfer_to_human_agents"
-SOLVED_AGAIN = 0.25  # share of the always solved tasks that is practised again, to notice if they get worse
+SOLVED_AGAIN = 0.1  # share of the always solved tasks that is practised again, to notice if they get worse
 TECHNICAL = {"infrastructure_error", "timeout"}  # these say something about the servers, not about the model
 
 
