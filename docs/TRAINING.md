@@ -6,7 +6,7 @@ whole conversations with tools. This page shows what came out, how I did it, and
 
 ## Results
 
-### 1. Real chats between people
+### 1. Chats between people
 
 [ABCD](https://github.com/asappresearch/abcd) is a set of 10,042 support chats. One person plays a customer of a clothes shop.
 Another one, trained on the shop's rulebook, helps them and works in the shop's system at the same time. At each point where

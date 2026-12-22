@@ -1,4 +1,4 @@
-"""Real support chats between people: does a model take the same actions as the human agent did?
+"""Support chats between two people, one of them playing the customer: does a model take the same actions as the human agent did?
 
     make chats                                                                 fetches the chats (ABCD, MIT licence)
     uv run python -m switchboard_bench.humans prepare --out .work/chats         writes train.jsonl and test.jsonl

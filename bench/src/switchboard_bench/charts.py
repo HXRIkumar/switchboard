@@ -125,7 +125,7 @@ def bars(chats: dict[str, dict], t: dict) -> str:
         )
         body.append(text(ends[1] + 10, y + 18, f"{value:.1%}", t["ink"], 13, weight=600))
     most = max(m["chats"] for m in chats.values())
-    subtitle = f"Same action and same details as the human agent, in {most:,} real chats. Whiskers are 95% intervals."
+    subtitle = f"Same action and same details as the human agent, in {most:,} chats. Whiskers are 95% intervals."
     return frame(800, height, "Doing what the human agent did next", subtitle, t, body)
 
 
