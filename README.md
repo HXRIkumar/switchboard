@@ -83,8 +83,22 @@ Three rounds on the 40 development tasks, two attempts each:
 | 2 | New instructions, a customer that keeps to its script better | 56.2% | 61.3% |
 | 3 | **Check every hand-over**, a customer that does not hang up early | 65.0% | **82.5%** |
 
-Was it only a better prompt? No. The same instructions *without* the checks scored 51.2%, worse than the
-plain agent. The customer changed between rounds, so compare within a row, not down a column.
+The customer changed between rounds, so compare within a row, not down a column.
+
+### Is it only a better prompt?
+
+No. Switchboard's instructions *without* its checks, on the same 100 test tasks, solve 67.0%. That is no
+better than the plain agent. The checks add 16 points to it (95% interval +9 to +24).
+
+| Solved (pass^1) | Single agent | Instructions only | With the checks |
+| --- | ---: | ---: | ---: |
+| Retail | 79.4% | **83.8%** | 82.5% |
+| Airline | 65.0% | **77.5%** | 72.5% |
+| Telecom | 63.1% | 45.0% | **89.4%** |
+
+The table also shows where the checks are not worth their price. In retail and airline the instructions
+alone did as well, at less cost. The checks pay off where a problem takes many steps and an agent is
+tempted to stop. (Instructions only: 2 attempts per task instead of 4.)
 
 ## How it works
 
@@ -200,9 +214,8 @@ It answered 95% of the 40 questions the policies cover, and declined 100% of the
 
 - **The gain comes from hand-overs, not from safer changes.** On the test tasks Switchboard made a wrong
   change in 24 of 400 conversations, the single agent in 21. The review of changes did not pay off here.
-- **Most of it is in one domain.** Telecom gained 26 points, retail 3. Where there is no troubleshooting
-  to give up on, there is little to win.
-- **Customers are simulated by a model.** They are more patient and more consistent than people.
+- **It is in one domain.** Telecom gained 26 points. In retail and airline the checks did not help: the same
+  instructions without them did as well.
 - **It costs twice as much and takes longer.** Each change and hand-over is read again by a model.
 - **Fewer hand-overs is not always better.** The benchmark rewards solving. A real customer who asks for a
   person may simply deserve one, and a real policy should say so.
