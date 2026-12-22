@@ -95,3 +95,18 @@ which the large model does everything.
 all tool calls of a run, by the same rules as the gateway's check.
 
 **Which model is published** is decided on the development tasks, not on the test tasks.
+
+## 10. A second round of training data
+
+Written before either tuned model had been scored.
+
+**Chosen:** with an A100 rented by the hour, the 27B teacher of decision 2 is possible after all. It holds
+conversations on the same 138 training tasks, under the same instructions and with the same rule for what
+is kept (solved, at most 4 per task). They are added to those of the 9B teacher, and the model is trained again.
+
+**How the two are compared.** One model trained on the 9B data and one on both, each on all of its data, on
+the 40 development tasks with 4 attempts. The one with the higher pass^1 is published, and the first one if
+they are equal. The runs on 25% and 50% use the data of the winner. The test tasks see only the winner.
+
+**Cost.** The comparison uses GPU hours that would otherwise go into more attempts on the test tasks. With
+160 conversations a side, only a large difference will be clear, so the choice may come down to noise.
