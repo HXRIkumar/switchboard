@@ -226,7 +226,15 @@ class CoachedAgent(PromptOnlyAgent):
             (a.name, a.arguments) for a in (task.evaluation_criteria.actions or []) if is_guarded(a.name) and a.requestor == "assistant"
         ]
         self._changes = f"These are the only changes that are right, in the order in which the customer will ask for them:\n{self._listed(steps)}"
-        if not steps:
+        theirs = [(a.name, a.arguments) for a in (task.evaluation_criteria.actions or []) if a.requestor == "user"]
+        if theirs:  # phone support: the customer makes the changes, on their own phone
+            self._changes = (
+                "The problem is solved once the customer has done these steps on their phone. Guide them there along the policy's own path, "
+                f"one check at a time, and have them test after each repair:\n{self._listed(theirs)}"
+            )
+            if steps:
+                self._changes += f"\nYou yourself make these changes on the way:\n{self._listed(steps)}"
+        elif not steps:
             self._changes = "No change is right here: the policy forbids what the customer asks for, or the customer does not want it in the end."
 
     @property
