@@ -74,7 +74,8 @@ What the student learns from is only what was solved, never mentions the answer,
 **A teacher that shows how it chose.** After the first round I read what the teacher had written. It knew the right item, so it often
 just named it: in half of its choices, it showed fewer than two others. A student without the answers cannot learn to choose
 from that. Now the teacher has to list the closest options, say what is wrong with each, and only then name one. Code checks this
-too, and in 92% of the choices of the second round it did.
+too, and in 92% of the choices of the second round it did. The messages that still name a choice out of nowhere stay in the
+conversation, but the student [is not trained on them](../bench/src/switchboard_bench/sft.py).
 
 ## What I found on the way
 

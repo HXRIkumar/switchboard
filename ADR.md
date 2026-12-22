@@ -161,6 +161,7 @@ a small model can learn when there is something to learn, and what it learns fro
 - **A teacher with the answers.** For an invented task the right result is known. Qwen3.6-35B-A3B gets it, has to reach it
   as the policy says, and code holds back what strays from it. After the first round the teacher also has to show how it chose:
   in half of its choices it had named the right item with less than two others next to it, and nobody learns to choose from that.
+  The 4B learns from both rounds, but not from the messages that name a choice in this way. It only reads them.
 - **Two exams.** The first one was used to decide how to go on, so it is not a final test any more. The final one was
   made with another seed, from customers that no training conversation has, and shares no task with the first. It is in
   [bench/exam](bench/exam), from before any model saw it.
