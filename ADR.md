@@ -143,7 +143,7 @@ attempt still earns up to 0.4 for the expected changes it did make, so that hard
 conversations. The signal is noisy, because a whole conversation shares one result, however small the mistake was.
 
 
-## 12. A smaller student, real chats, and a teacher with the answers
+## 12. A smaller student, chats between people, and a teacher with the answers
 
 Written when the development results were known, and before any trained model had taken a final test.
 
@@ -153,7 +153,7 @@ a small model can learn when there is something to learn, and what it learns fro
 
 **Chosen:**
 
-- **Real chats.** ABCD has 10,042 support chats between people. Qwen3.5-2B learns from 4,000 of its 8,034 training chats, in one
+- **Chats between people.** ABCD has 10,042 support chats, in which one person plays the customer. Qwen3.5-2B learns from 4,000 of its 8,034 training chats, in one
   pass, to do what the human agent did next in the shop's system. An answer counts if the action and all its details are the
   same. The order of the details does not count, and neither do FAQ look-ups, whose numbers are not in the rulebook. Both
   rules were set on the development chats.
