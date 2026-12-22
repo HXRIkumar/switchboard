@@ -119,10 +119,10 @@ def ask(a: argparse.Namespace, messages: list[dict]) -> tuple[str, dict]:
             ) as r:
                 got = json.loads(r.read())
             return got["choices"][0]["message"]["content"] or "", got.get("usage") or {}
-        except OSError:
+        except OSError as e:
             if attempt == 5:
                 raise
-            time.sleep(2**attempt)
+            time.sleep((10 if getattr(e, "code", 0) == 429 else 1) * (attempt + 1) * random.uniform(1, 2))  # 429: too many tokens a minute
     raise AssertionError
 
 
@@ -134,8 +134,32 @@ def price(model: str, usage: dict[str, int]) -> float:
     return ((usage["prompt_tokens"] - usage["cached_tokens"]) * fresh + usage["cached_tokens"] * cached + usage["completion_tokens"] * output) / 1e6
 
 
+def examples(file: Path, count: int) -> str:
+    """Whole chats with the right answers, for a model that is not trained: the fair way to show it how this shop works.
+    Each one is picked to show as many actions as possible that the ones before did not, from ordinary chats: a few of the
+    recorded ones are nonsense, and those have either hardly any text or very many actions."""
+    chats = [json.loads(line)["messages"] for line in file.open()]
+    chats = [c for c in chats if 3 <= len(c) // 2 <= 6 and 1000 <= sum(len(m["content"]) for m in c[1:]) <= 3000]
+    actions = [{read(m["content"])[0] for m in chat if m["role"] == "assistant"} for chat in chats]
+    seen: set[str] = set()
+    picked = []
+    for _ in range(count):
+        best = max(range(len(chats)), key=lambda i: (len(actions[i] - seen), len(actions[i]), -i) if i not in picked else (-1, 0, 0))
+        picked.append(best)
+        seen |= actions[best]
+    shown = []
+    for n, i in enumerate(picked, 1):
+        turns = "\n".join(m["content"] if m["role"] == "assistant" else m["content"].replace(QUESTION, "") for m in chats[i][1:])
+        shown.append(f"--- Example {n} ---\n{turns}")
+    return "\n\nEXAMPLES. Past chats, with what the agent did in the system at each point:\n\n" + "\n\n".join(shown)
+
+
 def score(a: argparse.Namespace) -> None:
     rows = [json.loads(line) for line in a.file.open()][: a.limit]
+    if a.examples:
+        shown = examples(a.examples_from, a.examples)
+        for r in rows:
+            r["messages"][0] = {"role": "system", "content": r["messages"][0]["content"] + shown}
     points = [(r["id"], i, r["messages"][:i], r["messages"][i]["content"]) for r in rows for i in range(2, len(r["messages"]), 2)]
     with concurrent.futures.ThreadPoolExecutor(a.parallel) as pool:
         answers = list(pool.map(lambda p: ask(a, p[2]), points))
@@ -213,6 +237,8 @@ def main() -> None:
     q.add_argument("--name", default="")
     q.add_argument("--key-env", default="BENCH_API_KEY")
     q.add_argument("--effort", default="", help="for reasoning models, instead of a temperature")
+    q.add_argument("--examples", type=int, default=0, help="show this many training chats with their answers in the prompt")
+    q.add_argument("--examples-from", type=Path, help="train.jsonl")
     q.add_argument("--limit", type=int)
     q.add_argument("--parallel", type=int, default=48)
     q.add_argument("--out", type=Path)
