@@ -69,6 +69,27 @@ def runs(names: list[str]) -> dict:
     return out
 
 
+def system(small: str, large: str) -> dict:
+    """The full system with a small model acting against the same system with the large one, on the tasks that both have done."""
+    held = {n: [s for s in load(n) if s.get("termination_reason") != "infrastructure_error"] for n in (small, large)}
+    tried = {n: attempts(rows) for n, rows in held.items()}
+    shared = set(tried[small]) & set(tried[large])
+    out: dict = {"tasks": len(shared), "gap": list(paired_difference(*({t: tried[n][t] for t in shared} for n in (small, large)), 1))}
+    for role, n in (("small", small), ("large", large)):
+        rows = [s for s in held[n] if f"{s['domain']}/{s['task_id']}" in shared]
+        said = [m for s in rows for m in s["messages"] if m["role"] == "assistant"]
+        turns = [g["events"] for m in said if (g := (m.get("raw_data") or {}).get("guard"))]
+        tasks = {t: tried[n][t] for t in shared}
+        out[role] = {
+            "conversations": len(rows),
+            "solved": [pass_hat_k(tasks, 1), *interval(tasks, 1)],
+            "turns": len(turns),
+            "sent_as_first_written": sum(not events for events in turns),
+            "usd_large_model": sum(m.get("cost") or 0 for m in said) / len(rows),
+        }
+    return out
+
+
 def curve(files: list[str], rival: Path) -> dict:
     """The score on the development chats by how many chats a model learned from, next to the best that a larger model did there."""
     models = dict(sorted((int(n), next(iter(compare([Path(f)]).values()))) for n, f in (x.split("=", 1) for x in files)))
@@ -88,6 +109,8 @@ def main() -> None:
     p.add_argument("--curve", nargs="*", default=[], help="NUMBER=FILE: what the model scored that learned from this number of chats")
     p.add_argument("--rival", type=Path, help="for the curve: the larger model's file")
     p.add_argument("--sure", type=Path, nargs=2, metavar=("DEVELOPMENT", "TEST"), help="answers with their confidence: the first set the cut-off")
+    p.add_argument("--system", nargs=2, metavar=("SMALL", "LARGE"), help="runs of the full system, with a small and with the large model acting")
+    p.add_argument("--load", type=Path, help="a JSON file with the load test")
     p.add_argument("--facts", type=Path, help="how the models were trained: a JSON file that is copied in")
     a = p.parse_args()
     path = ROOT / "results" / "small-model.json"
@@ -112,6 +135,10 @@ def main() -> None:
         result["first exam"] = runs(a.first_exam)
     if a.test:
         result["test"] = runs(a.test)
+    if a.system:
+        result["system"] = system(*a.system)
+    if a.load:
+        result["load"] = json.loads(a.load.read_text())
     if a.facts:
         result["training"] = json.loads(a.facts.read_text())
     path.write_text(json.dumps(result, indent=1) + "\n")

@@ -35,13 +35,14 @@ reported with the real number and the reason.
 | | Result | |
 | --- | --- | --- |
 | Switchboard against the single agent | +13.2 points on pass^1 (+7.8 to +19.0), +18.0 on pass^4 (+8.0 to +28.0) | Met |
-| Fine-tuned 4B model | Teacher conversations are being collected | Open |
-| Small model first | Needs the 4B model | Open |
+| Fine-tuned 4B model | 11.5 points worse than the untuned one (5.8 to 17.5), with 99.9% valid tool calls. Not published | Missed |
+| A 2B model instead, on chats between people | 14.3% before and 83.3% after, +69.0 points (+67.0 to +70.9). 79.3%, 80.3% and 84.0% with 25%, 50% and 100% of the data on development chats. Published | Met, with another model and test than planned |
+| Small model first | The untuned 4B writes 97.5% of the turns. Task success +5.5 points against the large model (-0.3 to +11.3) on 95 tasks. Model cost 16% lower with a busy GPU included, not 30% | Partly met |
 | Gateway | Adds 1.7 ms at p50 and 6.0 ms at p95 with 64 users, 0 of 640 failed | Met |
 | Feedback loop | 3,000 of 3,000 turns recorded once after 15 kills, cost equal to the gateway's over 41,247 requests | Met |
-| Kubernetes | 13,027 requests at 1 to 64 users without a failure, 1 to 8 servers by itself, 0 of 8,142 failed when pods were deleted | Met, with stand-in model servers |
+| Kubernetes | 13,027 requests at 1 to 64 users without a failure, 1 to 8 servers by itself, 0 of 8,142 failed when pods were deleted | Met, with stand-in model servers. The real models were tested on one GPU: 0 of 5,247 requests failed at 1 to 64 users |
 
-Pass^8 was not run. Eight attempts per task would have used the budget that the small model still needs.
+Pass^8 was not run. Eight attempts per task would have used the budget that the small model needed.
 
 ## Milestones
 
