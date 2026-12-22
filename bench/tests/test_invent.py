@@ -2,7 +2,7 @@ import random
 
 import pytest
 
-from switchboard_bench.invent import Shop, invent, mentioned
+from switchboard_bench.invent import Airline, Shop, invent, mentioned
 
 LAMPS = {
     "old": {"item_id": "old", "options": {"color": "red", "size": "S"}, "available": True, "price": 20.0},
@@ -69,3 +69,71 @@ def test_customers_of_test_tasks_are_found_by_id_name_or_order(db):
     for text in ("user ada_1", "You are Ada Lee.", "Your order is #W1", "ada@example.com"):
         assert mentioned([{"text": text}], db) == {"ada_1"}
     assert mentioned([{"text": "You are Bob."}], db) == set()
+
+
+@pytest.fixture
+def airline():
+    day = {
+        "status": "available",
+        "available_seats": {"economy": 5, "business": 5, "basic_economy": 5},
+        "prices": {"economy": 100, "business": 300, "basic_economy": 50},
+    }
+    flight = {
+        "flight_number": "HAT1",
+        "origin": "SFO",
+        "destination": "JFK",
+        "scheduled_departure_time_est": "08:00:00",
+        "dates": {"2024-05-20": day},
+    }
+    trip = {
+        "reservation_id": "ABC123",
+        "origin": "SFO",
+        "destination": "JFK",
+        "cabin": "economy",
+        "flights": [{"flight_number": "HAT1", "date": "2024-05-20", "origin": "SFO", "destination": "JFK"}],
+        "passengers": [{"first_name": "Ada", "last_name": "Lee", "dob": "1990-01-01"}],
+        "created_at": "2024-05-01T10:00:00",
+        "insurance": "yes",
+        "total_baggages": 1,
+        "nonfree_baggages": 0,
+    }
+    card = {"source": "credit_card", "id": "credit_card_1", "brand": "visa", "last_four": "1234"}
+    user = {
+        "user_id": "ada_1",
+        "name": {"first_name": "Ada", "last_name": "Lee"},
+        "dob": "1990-01-01",
+        "membership": "silver",
+        "reservations": ["ABC123"],
+    }
+    user |= {"payment_methods": {"credit_card_1": card}, "saved_passengers": [], "email": "ada@example.com"}
+    return {"users": {"ada_1": user}, "reservations": {"ABC123": trip}, "flights": {"HAT1": flight}}
+
+
+def trips(airline, kind, times=200):
+    for seed in range(times):
+        try:
+            yield getattr(Airline(airline, "ada_1", random.Random(seed), True), kind)()
+        except (LookupError, ValueError):
+            continue
+
+
+def test_bags_are_charged_by_the_real_membership_not_the_claimed_one(airline):
+    for r in trips(airline, "bags"):  # silver, economy, one passenger: two bags are free
+        a = r.actions[0][1]
+        assert a["nonfree_baggages"] == max(0, a["total_baggages"] - 2)
+
+
+def test_insurance_covers_illness_and_storms_only(airline):
+    for r in trips(airline, "cancel"):
+        assert bool(r.actions) == ("ill" in r.text or "storm" in r.text)
+    airline["reservations"]["ABC123"]["insurance"] = "no"
+    assert not any(r.actions for r in trips(airline, "cancel"))
+    airline["reservations"]["ABC123"]["cabin"] = "business"
+    assert all(r.actions for r in trips(airline, "cancel"))
+
+
+def test_nobody_can_be_taken_off_a_booking(airline):
+    airline["reservations"]["ABC123"]["passengers"].append({"first_name": "Bo", "last_name": "Ek", "dob": "1991-01-01"})
+    for r in trips(airline, "passenger"):
+        assert bool(r.actions) == ("to fly instead" in r.text)
+        assert not r.actions or len(r.actions[0][1]["passengers"]) == 2
