@@ -65,6 +65,8 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run pytest
+      - name: The README shows the published benchmark results
+        run: uv run python -m switchboard_bench.readme --check
 
   loop:
     # The feedback loop against a real Kafka and PostgreSQL, with its workers killed at random.

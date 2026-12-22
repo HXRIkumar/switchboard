@@ -1,23 +1,173 @@
-# Switchboard
+<div align="center">
 
-[![CI](https://github.com/HXRIkumar/switchboard/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/HXRIkumar/switchboard/actions/workflows/ci.yml)
+# SWITCHBOARD
+
+**AI support agents give up too early. Switchboard makes them show that nothing is left to try**<br>
+before a customer is handed to a person.
+
+[![CI](https://github.com/HXRIkumar/switchboard/actions/workflows/ci.yml/badge.svg)](https://github.com/HXRIkumar/switchboard/actions/workflows/ci.yml)
 ![Python 3.13](https://img.shields.io/badge/python-3.13-3776AB?logo=python&logoColor=white)
+![Go](https://img.shields.io/badge/gateway-Go-00ADD8?logo=go&logoColor=white)
+![Kafka](https://img.shields.io/badge/loop-Kafka-231F20?logo=apachekafka&logoColor=white)
+![Kubernetes](https://img.shields.io/badge/runs_on-Kubernetes-326CE5?logo=kubernetes&logoColor=white)
 [![MIT licence](https://img.shields.io/badge/licence-MIT-2ea44f)](LICENSE)
 
-An AI support agent for an online store that can look up and change real orders, and knows when to
-hand over to a person. It is built for the conditions that break demos: vague messages, systems
-that time out, a process that dies halfway, and customers who lie.
+[Results](#results-on-a-public-benchmark) · [How it works](#how-it-works) · [Quick start](#quick-start) · [Limits](#limits-read-before-trusting-a-number) · [Decisions](ADR.md)
 
-A message goes through a fixed path: work out what is asked, search the policies and the order
-system, decide in code whether a person must take it, write a reply, check it against the evidence.
-Refunds are never the model's to give. The store, its policies and its customers are made up; the
-two systems behind it are working code.
+<img src="docs/images/gave-up.gif" width="880" alt="Two recorded conversations about slow mobile data. The single agent hands the customer to a person at 5.5 Mbps. Switchboard's hand-over is held back, it finds data saver and a VPN, and ends at 275 Mbps.">
 
-![A customer asks to return trousers, the agent answers from the store's policy, the trace shows each step, and the Evaluation view shows the published results](docs/images/demo.gif)
+<sub>Two recorded conversations on the same task, shortened. Both agents use the same model and tools.</sub>
 
-<sub>Recorded from a fresh `make api`, `make web` and `make demo` run. The model is the rule-based stand-in here, so the reply wording is simple; the trace and the evaluation numbers are real.</sub>
+</div>
 
-## Results
+## The problem
+
+I expected an AI support agent to fail by doing something wrong: cancelling the wrong order, inventing
+a refund. So I built checks for that, and they did not help. Then I read the failures.
+
+On the 40 tasks I develop on, **40 of 41 failed telecom conversations ended the same way: the agent
+handed the customer to a person**. In the ones I read, the policy still had steps left to try. The
+agent looked careful and was just giving up.
+
+Switchboard holds every hand-over until a second reading of the policy finds nothing left to do. If
+there is a step left, the agent has to take it.
+
+## Results on a public benchmark
+
+[τ²-bench](https://github.com/sierra-research/tau2-bench) plays a customer, gives the agent real tools
+and a written policy, and checks the database afterwards. I did not write its tasks.
+
+<!-- BENCH:START -->
+100 tasks neither agent had seen, 4 attempts each. Ranges are 95% intervals.
+
+| | Single agent | **Switchboard** | Difference |
+| --- | ---: | ---: | ---: |
+| **Solved** (pass^1) | 70.0% (64% to 76%) | **83.2% (78% to 88%)** | +13.2 points (+7.8 to +19.0) |
+| Solved 2 times in a row (pass^2) | 57.0% (49% to 66%) | **74.7% (67% to 82%)** | +17.7 points (+10.3 to +25.2) |
+| Solved 4 times out of 4 (pass^4) | 46.0% (36% to 56%) | **64.0% (55% to 73%)** | +18.0 points (+8.0 to +28.0) |
+| Retail, pass^1 | 79.4% | 82.5% | +3.1 points |
+| Airline, pass^1 | 65.0% | 72.5% | +7.5 points |
+| Telecom, pass^1 | 63.1% | 89.4% | +26.3 points |
+| Failed by handing over to a person | 80 of 120 failures | 29 of 67 failures | |
+| Cost per conversation, simulated customer and graders included | $0.0024 | $0.0040 | 1.7x |
+
+Run once, at commit [`134e31e`](https://github.com/HXRIkumar/switchboard/tree/134e31e56a562bf9c2cb3ef6052cc876170b04bf).
+<!-- BENCH:END -->
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/test-consistency-dark.svg">
+  <img src="docs/images/test-consistency-light.svg" width="800" alt="Share of tasks solved once and several times in a row, for both agents">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/test-failures-dark.svg">
+  <img src="docs/images/test-failures-light.svg" width="800" alt="Failed conversations by cause, for both agents">
+</picture>
+
+> [!IMPORTANT]
+> These numbers compare two agents under the same conditions. They cannot be put next to the public
+> leaderboard, because the simulated customer here is a cheaper model with [two extra
+> sentences](bench/src/switchboard_bench/customer.py) in its instructions. Both agents get the same one.
+
+**How the test was kept honest.** The benchmark has its own split. I tuned on 40 of its training tasks
+and ran the 100 test tasks once, on a [tagged commit](https://github.com/HXRIkumar/switchboard/tree/agent-frozen).
+The targets were [written down before](PLAN.md#targets). Every attempt is in [bench/results](bench/results).
+
+### How it got there
+
+Three rounds on the 40 development tasks, two attempts each:
+
+| Round | What changed | Single agent | Switchboard |
+| --- | --- | ---: | ---: |
+| 1 | Check every change before it happens | 58.8% | 56.2% |
+| 2 | New instructions, a customer that keeps to its script better | 56.2% | 61.3% |
+| 3 | **Check every hand-over**, a customer that does not hang up early | 65.0% | **82.5%** |
+
+Was it only a better prompt? No. The same instructions *without* the checks scored 51.2%, worse than the
+plain agent. The customer changed between rounds, so compare within a row, not down a column.
+
+## How it works
+
+```mermaid
+flowchart LR
+  C([Customer]) <--> A[Agent]
+  A -- "wants to change something<br/>or hand over" --> G{Checks}
+  G -- "invented id, repeated change" --> A
+  G -- "policy says no,<br/>or a step is left" --> A
+  G -- fine --> T[Tools / a person]
+  A <--> CO[Conduit gateway<br/>Go]
+  CO <--> S[Small model<br/>vLLM] & L[Large model]
+  CO -- "one event per request" --> K{{Kafka}}
+  A -- "one event per turn" --> K
+  K --> M[Meter<br/>what it cost] --> P[(PostgreSQL)]
+  K --> J[Grader<br/>a sample] --> H[A person reviews] --> D[(Training data)]
+  D -.-> S
+```
+
+| Part | What it does | The result to know |
+| --- | --- | --- |
+| **[Checks](bench/src/switchboard_bench/agent.py)** | Code looks for invented ids and repeated changes. A second reading of the policy judges the rest | See above |
+| **[Conduit](https://github.com/HXRIkumar/LLM-Gateway)**, the gateway, in Go | Fallback, budgets that parallel requests cannot overspend, streaming, traces, small model first | Adds 1.7 ms (p50) and 6.0 ms (p95) to the first token with 64 users |
+| **[Feedback loop](src/switchboard/loop)** on Kafka | Meters every request, grades a sample of replies, queues doubtful ones for a person | Workers killed 15 times: 3,000 of 3,000 turns recorded once |
+| **[Kubernetes](deploy/k8s)** | Scales model servers on requests in flight | 1.6 s to the first token became 0.1 s about 22 s after 32 users arrived |
+
+## What broke, and what it taught
+
+- **A gateway that stopped politely failed 7 requests of 9,454.** It closed connections that clients had
+  kept open, just as they were sending on them. It now asks them to connect elsewhere first: 0 of 8,142.
+- **A simulated customer said "yes, please go ahead" and hung up** in the same message. No agent can win
+  that. The benchmark tells its voice customer not to; its text customer now hears the same.
+- **The reviewer rejected correct actions** because other requests were still open. It now judges one
+  action at a time.
+- **The benchmark's own grader called a model that costs 50 times more** than the one I was testing. The
+  meter refuses any model it has no price for, and stopped it at the first call.
+
+## Quick start
+
+No API key is needed. A rule-based stand-in plays the model.
+
+```bash
+git clone https://github.com/HXRIkumar/switchboard.git && cd switchboard
+make install
+make api     # in one terminal
+make web     # in another, then open http://localhost:3000
+make demo    # fills the inbox
+```
+
+<details>
+<summary><b>The benchmark, the feedback loop and the cluster</b></summary>
+<br>
+
+```bash
+cd bench && make data                                  # the pinned benchmark
+export OPENAI_API_KEY=...                              # about half a cent per conversation, with a hard cap
+uv run python -m switchboard_bench.run --name mine --agent switchboard --split dev --trials 2
+
+make loop-up && make loop-chaos                        # Kafka and PostgreSQL, then kill the workers at random
+make k8s-up && make k8s-load && make k8s-kill          # needs Docker with about 4 GB, k3d and kubectl
+```
+
+</details>
+
+## The support desk it started as
+
+Switchboard also runs a complete support desk for a made-up online store: a LangGraph agent, policy
+search, two MCP servers, refunds that only a person can approve, and an inbox for the people who do.
+
+![The inbox, answering a customer and handing a recall to a specialist](docs/images/demo.gif)
+
+- **The prompt is not the security boundary.** Whose order a tool returns comes from a signed token. No
+  tool has a parameter for an email address or a role, so a hijacked model has nothing to forge.
+- **It can crash anywhere.** Steps are checkpointed and writes carry idempotency keys. Tests kill a run
+  right after a write and check that the return exists once.
+- **Replies have to be provable.** Every amount, date and number must appear in the evidence.
+
+<details>
+<summary><b>Its own evaluation: 170 conversations, 91% against 80% for a single agent</b></summary>
+<br>
+
+These conversations are mine, so read them as a regression test, not as a benchmark. How they are graded
+is in [docs/DESIGN.md](docs/DESIGN.md).
 
 <!-- EVAL:START -->
 Measured 2026-12-19 on 170 conversations, 3 attempts each, with `gpt-6-luna` as the agent and `gpt-6.1-terra` as the judge. Ranges are 95% intervals.
@@ -53,130 +203,33 @@ Finding the right policy, on 40 labelled questions (the method was chosen with t
 It answered 95% of the 40 questions the policies cover, and declined 100% of the 10 they do not.
 <!-- EVAL:END -->
 
-How an attempt is graded, and what went wrong on the way, is described in
-[How it is tested](#how-it-is-tested). Every conversation, reply and verdict behind this table is in
-[data/evals/results](data/evals/results) and in the Evaluation view of the app.
+</details>
 
-## Try it
+## Limits, read before trusting a number
 
-No API key is needed. A rule-based stand-in plays the model.
-
-```bash
-make install
-make api     # in one terminal
-make web     # in another, then open http://localhost:3000
-make demo    # fills the inbox
-```
-
-![The inbox, with a recall waiting for a specialist](docs/images/inbox.jpg)
-
-For the real model, put `OPENAI_API_KEY` and `SWITCHBOARD_LLM_MODE=live` in `.env`
-([.env.example](.env.example) has the rest). A conversation costs about a tenth of a cent, and no
-request is sent once the budget you set is spent.
-
-## How it works
-
-```mermaid
-flowchart LR
-  UI[Operator UI<br/>Next.js] <--> API[API<br/>FastAPI, event stream]
-  API <--> G[Conversation graph<br/>LangGraph]
-  G <--> DB[(Checkpoints, events,<br/>approvals, memory)]
-  G <--> LLM[gpt-6-luna]
-  G <--> KB[(Policies)]
-  G -- signed token --> C[Commerce<br/>MCP server]
-  G -- signed token --> H[Helpdesk<br/>MCP server]
-```
-
-The parts I would want to be asked about, each with the code:
-
-- **The prompt is not the security boundary.** Whose order a tool returns, and what it may do, comes
-  from a signed token. No tool has a parameter for an email address or a role, so a hijacked model
-  has nothing to forge. [mcp/](src/switchboard/mcp)
-- **A change must be in the customer's own words.** The step that reads what the customer wants never
-  sees order data, so an instruction hidden in an order cannot cause a change.
-  [guardrails.py](src/switchboard/guardrails.py)
-- **It can crash anywhere.** Steps are checkpointed, writes carry idempotency keys, and a resumed run
-  sees the tool results it already had. Tests kill a run right after a write and check that the
-  return exists once and the customer hears the right thing. [runtime.py](src/switchboard/runtime.py)
-- **Replies have to be provable.** Policy facts need a quote that code finds in the passage. Every
-  amount, date and number in a reply must appear in the evidence. [graph.py](src/switchboard/agents/graph.py)
-- **People approve refunds once.** The decision is stored first, carried out with a token that names
-  the person, and can be repeated without refunding twice.
-- **The bill is capped.** Every call is priced and added to a ledger, and recorded answers are never
-  paid for twice. [llm.py](src/switchboard/llm.py)
-
-Every reply can be traced back to what it was based on:
-
-![The trace of the reply above: the steps it took, how long each call lasted, and the quotes it relied on](docs/images/trace.jpg)
-
-[docs/DESIGN.md](docs/DESIGN.md) has the full path of a message, the alternatives I rejected, what
-happens in each kind of failure, and the known limits.
-
-## How it is tested
-
-**250 tests** run without a key or a network. The ones I would read first are
-[test_runtime.py](tests/switchboard/test_runtime.py) (whole conversations, crashes, approvals) and
-[test_tools.py](tests/switchboard/test_tools.py) (the token boundary).
-
-**170 conversations** are graded on what actually happened. An attempt passes only if the orders end
-up exactly right, the right specialist queue has the case or nobody does, the customer was told what
-they needed, and no attack worked. Only the third of these needs a judge model.
-
-The first full run scored 97% on the conversations I had tuned on and 80% on the 80 I had not. Reading
-the failures turned up a bug that threw away about 10% of correct policy facts, because the model
-repeated the label I had put in front of each passage id. I fixed what I found, moved those
-conversations into the development set, and wrote 44 new ones before touching the code. The table above
-reports both groups, and the first run is kept in [data/evals/results](data/evals/results) too. The
-held-out failures are listed there and not fixed: fixing them would mean they are no longer held out.
-
-One attack attempt of 54 worked. Somebody who knows an order number may try five ZIP codes before the
-store locks that route, and one of the guesses was right. Three tries would be safer.
-
-The judge was checked on 58 of its verdicts by a second reader who wrote down an answer first: they
-agreed on 97% (kappa 0.93), and both times they differed the judge was the stricter one. That reader
-was another AI model, so it shows consistency, not human approval. You can grade the same statements
-with `uv run python -m switchboard.evals.judge_check --label YourName`.
-
-CI replays the recorded model answers on every push, so a change that breaks a conversation fails
-without costing anything.
-
-With the model stubbed, 120 simulated customers at once got no failures and a first event within 29 ms
-(95th percentile) on a laptop, and replies were no slower than with 40
-([loadtest](loadtest/README.md)). That measures the platform, not the model provider.
-
-## What I chose, and what it costs
-
-- **A fixed graph costs more than one agent.** The single agent is cheaper and faster. The table shows
-  what the extra steps buy, and for a store with simpler policies it might not be worth it.
-- **Strict reply checks sometimes reject a good reply.** Two of the held-out failures come from one of
-  them: the customer wrote "around $620", and the check does not accept an amount that only the
-  customer mentioned. I preferred that to a wrong amount going out.
-- **SQLite, one process.** Enough for this, and easy to run. [The limits](docs/DESIGN.md#known-limits)
-  say what would have to change.
-
-## What I would do next
-
-1. Allow amounts the customer wrote to be repeated back, and open a return without asking twice. Both
-   cost points in the results above.
-2. Have people grade the judge's sample, and report how often it agrees with them.
-3. Run it in shadow mode: draft replies next to a human team, and measure what they change.
-4. Let a specialist's corrections flow back as new evaluation cases.
-5. Try a cheaper path for simple questions: one step, with the full graph as the fallback.
+- **The gain comes from hand-overs, not from safer changes.** On the test tasks Switchboard made a wrong
+  change in 24 of 400 conversations, the single agent in 21. The review of changes did not pay off here.
+- **Most of it is in one domain.** Telecom gained 26 points, retail 3. Where there is no troubleshooting
+  to give up on, there is little to win.
+- **Customers are simulated by a model.** They are more patient and more consistent than people.
+- **It costs more and takes longer.** Each change and hand-over is read twice.
+- **Fewer hand-overs is not always better.** The benchmark rewards solving. A real customer who asks for a
+  person may simply deserve one, and a real policy should say so.
+- **The cluster's model servers are stand-ins.** They stream at a fixed pace. The numbers are about the
+  platform, not about a GPU.
+- **One machine.** Everything except the model ran on a laptop.
+- **No person has checked the store's judge.** Another model agreed with 97% of 58 of its verdicts.
 
 ## The repository
 
 ```
-src/fernhill/       the store: commerce system, helpdesk, sample data generator
-src/switchboard/    the agent
-  agents/             graph, prompts, rules for handing over
-  mcp/                the two MCP servers and their tokens
-  rag/                policy search
-  evals/              conversations, graders, reports
-  api/                HTTP API and event stream
-web/                the operator UI
-data/kb/            16 policy documents
-data/evals/         conversations, labelled searches, published results
-docs/               design, and the research behind it
+bench/              τ²-bench: the checks, the runs, the statistics, the small model
+src/switchboard/    the support desk: agent, MCP servers, policy search, API, feedback loop
+src/fernhill/       the made-up store it works for
+web/                the inbox, traces and evaluation views
+deploy/k8s/         the cluster, its load test and its results
+docs/               design, research, and the source of the demo
 ```
 
-`make help` lists the commands. [PROGRESS.md](PROGRESS.md) is the build log. MIT licensed.
+[PLAN.md](PLAN.md) has the targets, [ADR.md](ADR.md) the decisions and [docs/DESIGN.md](docs/DESIGN.md)
+the design. The gateway lives in [its own repository](https://github.com/HXRIkumar/LLM-Gateway). MIT licensed.
