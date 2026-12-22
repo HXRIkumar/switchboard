@@ -16,6 +16,7 @@ from pathlib import Path
 import torch
 from peft import LoraConfig, get_peft_model
 from template import keep_thinking_block
+from torch.utils.checkpoint import checkpoint
 from transformers import AutoModelForCausalLM, AutoTokenizer, Trainer, TrainingArguments
 from transformers.trainer_utils import get_last_checkpoint
 
@@ -44,16 +45,32 @@ def collate(rows: list[dict]) -> dict:
     return {name: torch.tensor([values]) for name, values in rows[0].items()}
 
 
-class AnswerTrainer(Trainer):
-    """Scores only the positions the agent wrote. Scoring all of them needs 6 GB for one conversation, to throw 96% away."""
+def answer_loss(model, inputs: dict, slice_size: int = 256) -> torch.Tensor:
+    """Summed loss over the positions the agent wrote.
 
+    One score per word of the vocabulary is 1 MB for each position. Scoring all positions of a conversation
+    takes 6 GB or more, and 80% of that is thrown away. So only the agent's are scored, a slice at a time,
+    and each slice is computed again for the gradient instead of being kept.
+    """
+    lm = model.get_base_model()
+    labels = inputs["labels"]
+    hidden = lm.model(input_ids=inputs["input_ids"]).last_hidden_state[0, :-1]
+    at = (labels[0, 1:] != -100).nonzero().squeeze(1)
+
+    def score(h, y):
+        return torch.nn.functional.cross_entropy(lm.lm_head(h).float(), y, reduction="sum")
+
+    total = hidden.new_zeros((), dtype=torch.float32)
+    for some in at.split(slice_size):
+        total = total + checkpoint(score, hidden[some], labels[0, some + 1], use_reentrant=False)
+    return total
+
+
+class AnswerTrainer(Trainer):
     def compute_loss(self, model, inputs, return_outputs=False, num_items_in_batch=None):
-        labels = inputs.pop("labels")
-        at = (labels[0, 1:] != -100).nonzero().squeeze(1)
-        outputs = model(**inputs, logits_to_keep=at)
-        total = torch.nn.functional.cross_entropy(outputs.logits[0].float(), labels[0, at + 1], reduction="sum")
-        loss = total / (num_items_in_batch if num_items_in_batch is not None else len(at))
-        return (loss, outputs) if return_outputs else loss
+        count = num_items_in_batch if num_items_in_batch is not None else (inputs["labels"] != -100).sum()
+        loss = answer_loss(self.accelerator.unwrap_model(model), inputs) / count
+        return (loss, None) if return_outputs else loss
 
 
 def main() -> None:
@@ -120,6 +137,17 @@ def main() -> None:
         train_dataset=data,
         data_collator=collate,
     )
+    # The longest conversation first, on its own: if it does not fit, that is known now and not in an hour.
+    longest = {k: v.to("cuda") for k, v in collate([max(data, key=lambda e: len(e["input_ids"]))]).items()}
+    model.gradient_checkpointing_enable()
+    model.train()
+    with torch.autocast("cuda", dtype=dtype):
+        answer_loss(model, longest).backward()
+    model.zero_grad(set_to_none=True)
+    print(f"longest conversation, {longest['input_ids'].shape[1]} tokens, peaks at {torch.cuda.max_memory_allocated() / 2**30:.1f} GB", flush=True)
+    del longest
+    torch.cuda.empty_cache()
+
     start = time.time()
     a.out.mkdir(parents=True, exist_ok=True)
     trainer.train(resume_from_checkpoint=get_last_checkpoint(str(a.out)))
