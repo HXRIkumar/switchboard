@@ -1,8 +1,8 @@
 """Turns solved teacher conversations into training data for the small model.
 
-    uv run python -m switchboard_bench.sft teacher --out .work/sft.jsonl
+    uv run python -m switchboard_bench.sft teacher teacher27 --out .work/sft.jsonl
 
-One line per conversation: the tools, and the messages as the agent saw them. Notes about calls that
+The runs of several teachers can be combined. One line per conversation: the tools, and the messages as the agent saw them. Notes about calls that
 were held back are left out, so the student sees only the decision that stood.
 """
 
@@ -21,6 +21,10 @@ from switchboard_bench.splits import DOMAINS, task_ids
 MAX_PER_TASK = 4  # so that easy tasks, which are solved every time, do not crowd out the others
 
 
+def name(sim: dict) -> str:
+    return f"{sim['domain']}/{sim['task_id']}/{sim['run']}-{sim['trial']}"
+
+
 def example(sim: dict, system_prompt: str, tools: list[dict]) -> dict:
     messages = [{"role": "system", "content": system_prompt}]
     for m in sim["messages"]:
@@ -33,14 +37,14 @@ def example(sim: dict, system_prompt: str, tools: list[dict]) -> dict:
             messages.append({"role": "tool", "content": m.get("content") or ""})
     while messages[-1]["role"] != "assistant":  # nothing to learn after the agent's last word
         messages.pop()
-    return {"id": f"{sim['domain']}/{sim['task_id']}/{sim['trial']}", "domain": sim["domain"], "tools": tools, "messages": messages}
+    return {"id": name(sim), "domain": sim["domain"], "tools": tools, "messages": messages}
 
 
 def select(sims: list[dict], allowed: dict[str, set[str]]) -> list[dict]:
     """Solved conversations on training tasks, at most a few per task, in an order fixed by a hash."""
     taken: Counter = Counter()
     chosen = []
-    for s in sorted(sims, key=lambda s: hashlib.sha256(f"{s['domain']}/{s['task_id']}/{s['trial']}".encode()).hexdigest()):
+    for s in sorted(sims, key=lambda s: hashlib.sha256(name(s).encode()).hexdigest()):
         key = (s["domain"], str(s["task_id"]))
         if key[1] not in allowed[key[0]]:
             raise ValueError(f"{key} is not a training task")
@@ -57,10 +61,10 @@ def main() -> None:
     from switchboard_bench.agent import INSTRUCTIONS
 
     p = argparse.ArgumentParser()
-    p.add_argument("run")
+    p.add_argument("runs", nargs="+")
     p.add_argument("--out", type=Path, required=True)
     a = p.parse_args()
-    sims = load(a.run)
+    sims = [{**s, "run": run} for run in a.runs for s in load(run)]
     chosen = select(sims, {d: set(task_ids(DATA, d, "train")) for d in DOMAINS})
     environments = {d: registry.get_env_constructor(d)() for d in DOMAINS}
     prompts = {d: INSTRUCTIONS.format(policy=e.get_policy()) for d, e in environments.items()}
@@ -68,7 +72,7 @@ def main() -> None:
     with a.out.open("w") as f:
         for s in chosen:
             f.write(json.dumps(example(s, prompts[s["domain"]], tools[s["domain"]]), ensure_ascii=False) + "\n")
-    print(f"{len(chosen)} of {len(sims)} conversations kept:", dict(Counter(s["domain"] for s in chosen)))
+    print(f"{len(chosen)} of {len(sims)} conversations kept:", dict(Counter(f"{s['run']} {s['domain']}" for s in chosen)))
 
 
 if __name__ == "__main__":
