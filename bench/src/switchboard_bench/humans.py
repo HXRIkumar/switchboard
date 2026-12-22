@@ -236,6 +236,27 @@ def compare(files: list[Path], draws: int = 5000) -> dict:
     return out
 
 
+def words(chat: dict) -> list[str]:
+    said = " ".join(m["content"].split("[The agent now")[0] for m in chat["messages"] if m["role"] == "user")
+    return re.sub(r"[^a-z0-9 ]", "", re.sub(r"\s+", " ", said.lower())).split()
+
+
+def seen_before(train: Path, test: Path, run: int = 12) -> dict[str, float]:
+    """For each test chat, how much of it also occurs in a training chat, in runs of twelve words. The agents have stock sentences,
+    so some of it always does. A chat that is mostly made of them says less about the model."""
+    known = set()
+    for line in train.open():
+        w = words(json.loads(line))
+        known.update(" ".join(w[i : i + run]) for i in range(len(w) - run + 1))
+    shares = {}
+    for line in test.open():
+        chat = json.loads(line)
+        w = words(chat)
+        runs = [" ".join(w[i : i + run]) for i in range(len(w) - run + 1)]
+        shares[chat["id"]] = sum(r in known for r in runs) / max(1, len(runs))
+    return shares
+
+
 def main() -> None:
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="what", required=True)
@@ -257,8 +278,22 @@ def main() -> None:
     q.add_argument("--out", type=Path)
     q = sub.add_parser("compare")
     q.add_argument("files", type=Path, nargs="+", help="what score wrote with --out. The first model is the one to beat")
+    q = sub.add_parser("overlap")
+    q.add_argument("train", type=Path)
+    q.add_argument("test", type=Path)
+    q.add_argument("files", type=Path, nargs="+", help="what score wrote with --out")
     a = p.parse_args()
-    if a.what == "prepare":
+    if a.what == "overlap":
+        shares = seen_before(a.train, a.test)
+        fresh = {c for c, s in shares.items() if s <= 0.2}
+        print(f"{len(shares) - len(fresh)} of {len(shares)} test chats share more than a fifth of their text with training chats")
+        for f in a.files:
+            got = json.loads(f.read_text())
+            good = [(r["chat"] in fresh, judge(r["right"], r["answer"])[1]) for r in got["results"]]
+            print(
+                f"{got['model']}: {sum(g for _, g in good) / len(good):.1%} on all, {sum(g for f, g in good if f) / sum(f for f, _ in good):.1%} without them"
+            )
+    elif a.what == "prepare":
         prepare(a.chats, a.out, a.train)
     elif a.what == "score":
         score(a)
