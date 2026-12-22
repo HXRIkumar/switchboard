@@ -1,6 +1,7 @@
 """Puts everything measured about the small models into bench/results/small-model.json, from which the README is written.
 
-    uv run python -m switchboard_bench.small --chats .work/chats-test-*.json --exam exam-luna exam-2b ... --test test-prompt test-2b-base ...
+    uv run python -m switchboard_bench.small --chats luna.json 2b.json ... --exam final-luna final-2b ... --test test-prompt test-2b-base ...
+    uv run python -m switchboard_bench.small --curve 0=2b.json 1000=2b-1000.json ... --rival luna.json
 
 The runs are named on the command line, and what each one is comes from NAMES. The first model of each group is the one to beat.
 """
@@ -13,12 +14,17 @@ from collections import Counter
 from pathlib import Path
 
 from switchboard_bench.humans import compare
-from switchboard_bench.report import attempts, load
+from switchboard_bench.report import attempts, load, tools_of, valid_calls
 from switchboard_bench.run import DATA, ROOT, WORK, save_name
 from switchboard_bench.splits import DOMAINS
 from switchboard_bench.stats import interval, paired_difference, pass_hat_k
 
 NAMES = {
+    "final-luna": "GPT-6 Luna",
+    "final-2b": "2B, untrained",
+    "final-4b": "4B, untrained",
+    "final-2b-trained": "2B, trained",
+    "final-4b-trained": "4B, trained",
     "exam-luna": "GPT-6 Luna",
     "exam-2b": "2B, untrained",
     "exam-4b": "4B, untrained",
@@ -34,7 +40,8 @@ NAMES = {
 
 def runs(names: list[str]) -> dict:
     """pass^k with intervals for every run, and its difference to the untrained model of the same size and to the first run."""
-    tried = {n: attempts(load(n, [d for d in DOMAINS if (DATA / "simulations" / save_name(n, d) / "results.json").exists()])) for n in names}
+    held = {n: load(n, [d for d in DOMAINS if (DATA / "simulations" / save_name(n, d) / "results.json").exists()]) for n in names}
+    tried = {n: attempts(rows) for n, rows in held.items()}
     out = {}
     for n, tasks in tried.items():
         least = min(map(len, tasks.values()))
@@ -47,8 +54,9 @@ def runs(names: list[str]) -> dict:
             "attempts": dict(Counter(map(len, tasks.values()))),
             "solved": {str(k): [pass_hat_k(tasks, k), *interval(tasks, k)] for k in range(1, least + 1)},
             "solved_by_domain": {d: pass_hat_k(a, 1) for d, a in by_domain.items() if a},
+            "valid_calls": valid_calls(held[n], tools_of(d for d, a in by_domain.items() if a)),
         }
-        for other in dict.fromkeys([n.replace("-trained", "") if "exam" in n else n.replace("-trained", "-base"), names[0]]):
+        for other in dict.fromkeys([n.replace("-trained", ""), n.replace("-trained", "-base"), names[0]]):
             if other != n and other in tried:
                 shared = {t for t in tasks if t in tried[other]}
                 pair = [{t: a for t, a in x.items() if t in shared} for x in (tasks, tried[other])]
@@ -56,25 +64,42 @@ def runs(names: list[str]) -> dict:
     return out
 
 
+def curve(files: list[str], rival: Path) -> dict:
+    """The score on the development chats by how many chats a model learned from, next to the best that a larger model did there."""
+    models = dict(sorted((int(n), next(iter(compare([Path(f)]).values()))) for n, f in (x.split("=", 1) for x in files)))
+    ((name, best),) = compare([rival]).items()
+    chats = {m["chats"] for m in [*models.values(), best]}
+    if len(chats) != 1:
+        raise ValueError(f"not scored on the same chats: {chats}")
+    return {"chats": chats.pop(), "rival": name, "rival_score": best["both"], "models": {n: m["both"] for n, m in models.items()}}
+
+
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--chats", type=Path, nargs="*", default=[])
-    p.add_argument("--exam", nargs="*", default=[])
+    p.add_argument("--exam", nargs="*", default=[], help="the final exam, which every model takes once")
+    p.add_argument("--first-exam", nargs="*", default=[], help="the one that was used to decide how to go on")
     p.add_argument("--test", nargs="*", default=[])
+    p.add_argument("--curve", nargs="*", default=[], help="NUMBER=FILE: what the model scored that learned from this number of chats")
+    p.add_argument("--rival", type=Path, help="for the curve: the larger model's file")
     p.add_argument("--facts", type=Path, help="how the models were trained: a JSON file that is copied in")
     a = p.parse_args()
     path = ROOT / "results" / "small-model.json"
     result = json.loads(path.read_text()) if path.exists() else {}
     if a.chats:
         result["chats"] = compare(a.chats)
+    if a.curve:
+        result["curve"] = curve(a.curve, a.rival)
     if a.exam:
         result["exam"] = runs(a.exam)
+    if a.first_exam:
+        result["first exam"] = runs(a.first_exam)
     if a.test:
         result["test"] = runs(a.test)
     if a.facts:
         result["training"] = json.loads(a.facts.read_text())
     path.write_text(json.dumps(result, indent=1) + "\n")
-    for group in ("exam", "test"):
+    for group in ("first exam", "exam", "test"):
         for name, r in result.get(group, {}).items():
             gaps = {k: "{:+.1%} ({:+.1%} to {:+.1%})".format(*v) for k, v in r.items() if k.startswith("minus")}
             print(group, name, {k: "{:.1%} ({:.0%} to {:.0%})".format(*v) for k, v in r["solved"].items()}, gaps)
