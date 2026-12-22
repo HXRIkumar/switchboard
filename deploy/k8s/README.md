@@ -19,7 +19,8 @@ flowchart LR
 ```bash
 make k8s-up      # k3d cluster, KEDA, images, everything above. Needs Docker with about 4 GB to spare
 make k8s-load    # 1, 8, 32 and 64 users, 75 seconds each
-make k8s-kill    # deletes and kills pods under load, then checks the bill
+make k8s-kill    # deletes pods under load, then checks the bill
+make k8s-crash   # kills model servers in the middle of their answers
 make k8s-down
 ```
 
@@ -61,18 +62,21 @@ server is as busy with 8 answers as with 80 in its queue.
 | First try: one gateway and one model server deleted, one meter force-deleted | 9,454 | **7** |
 | The same, after the fix | 8,142 | **0** |
 | The same, and another model server force-deleted | 9,273 | **0** |
+| The same again, on a cluster set up from nothing with `make k8s-up` | 8,062 | **0** |
+| Three model servers killed with `kill -9` in the middle of their answers | 9,408 | **24** |
 
 The seven came from the gateway that was going away. It closed connections that clients had kept open,
 just as they were sending on them. Now it asks its clients to connect elsewhere before it stops.
+
+The last line is the limit of what a gateway can do. Each server was writing 8 answers when it died, and
+those 24 were lost. Every other request went to a server that was alive. An answer that has begun cannot
+be started again somewhere else, because the client has already seen half of it.
 
 **The bill.** After all of this the meters had recorded 41,247 requests, each once, and $4.9501691. The
 gateways had charged $4.9501691.
 
 ## What this does not show
 
-- **A server that crashes in the middle of an answer.** The answer is cut off, because half an answer
-  cannot be taken back. A force-deleted pod still gets about a second to stop, and these answers take
-  half a second, so that case did not come up here.
 - **Several machines.** This is one node, with one copy each of Kafka, Redis and PostgreSQL. If one of
   those three goes, so does part of the system.
 - **A real model.** How many answers a GPU can work on, and how fast, has to be measured on one.

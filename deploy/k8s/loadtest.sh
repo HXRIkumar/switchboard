@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
-# Load test inside the cluster: ./loadtest.sh load | kill
+# Load test inside the cluster: ./loadtest.sh load | kill | crash
 #
 #   load   1, 8, 32 and 64 users, 75 seconds each, while the model servers scale by themselves
 #   kill   64 users for 75 seconds while a gateway and a model server are deleted and a meter is killed.
-#          With --hard, a model server is killed without warning as well
+#          With --hard, a model server is force-deleted as well
+#   crash  64 users for 75 seconds while the process of a model server is killed three times (k3d only)
 #
 # The model servers are stand-ins (see models.yaml). This measures the platform, not a model.
 set -euo pipefail
@@ -61,7 +62,7 @@ case "${1:-}" in
     k delete pod "$(pod meter 0)" --grace-period=0 --force --wait=false 2>/dev/null
     if [ "${2:-}" = "--hard" ]; then
       sleep 12
-      echo "at 49s: killing a model server without warning"
+      echo "at 49s: force-deleting a model server"
       k delete pod "$(pod models 1)" --grace-period=0 --force --wait=false 2>/dev/null
     fi
     finish kill-64
@@ -70,5 +71,18 @@ case "${1:-}" in
       "select count(*), count(distinct id), (sum(usd) * 1e9)::bigint from requests")"
     echo "charged by the gateways:                           $(k exec deploy/redis -- redis-cli get conduit:spent:load-test)"
     ;;
-  *) sed -n '2,9p' "$0"; exit 2 ;;
+  crash)
+    start crash-64 64 75s 15s
+    node="docker exec ${CONTEXT:-k3d-switchboard}-server-0"
+    sleep 30
+    for i in 1 2 3; do
+      victim=$($node crictl ps --name '^model$' -q | sort -R | head -1)
+      pid=$($node crictl inspect --output go-template --template '{{.info.pid}}' "$victim")
+      echo "at $((20 + 10 * i))s: kill -9 of a model server's process"
+      $node kill -9 "$pid"
+      sleep 10
+    done
+    finish crash-64
+    ;;
+  *) sed -n '2,10p' "$0"; exit 2 ;;
 esac
