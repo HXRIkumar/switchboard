@@ -179,6 +179,9 @@ a small model can learn when there is something to learn, and what it learns fro
 The attempts and GPT-6 Luna's smaller share of the chats follow from the budget, not from a result. There is one version of the
 trained 4B. If it does worse than the untrained one on the development tasks, it is not published, and the number is still reported.
 
+The full system was started twice. The first start served the untrained 4B with the chat template of the trained one, against
+decision 7. I noticed after 14 conversations, 13 of them solved, set them aside and started again.
+
 **Added while the tests ran.** How sure the 2B is of an answer, taken as the probability it gave to the whole answer. The cut-off is
 the lowest one at which 95% of the answers above it were right on the development chats. It is then used unchanged on the 1,004
 test chats, to say how much the model could do alone and how often it would be right. The first pass had not recorded any
