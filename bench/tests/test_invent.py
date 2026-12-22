@@ -137,3 +137,16 @@ def test_nobody_can_be_taken_off_a_booking(airline):
     for r in trips(airline, "passenger"):
         assert bool(r.actions) == ("to fly instead" in r.text)
         assert not r.actions or len(r.actions[0][1]["passengers"]) == 2
+
+
+def test_the_hard_mix_keeps_one_right_answer(db):
+    for seed in range(300):
+        try:
+            r = Shop(db, "ada_1", random.Random(seed), True, hard=True).exchange()
+        except (LookupError, ValueError):
+            continue
+        new = r.actions[0][1]["new_item_ids"][0]
+        last = r.text.split("you change your mind")[-1]
+        if "less than $" in last:
+            limit = int(last.split("less than $")[1].split()[0].rstrip("."))
+            assert LAMPS[new]["price"] == max(v["price"] for v in LAMPS.values() if v["available"] and v["price"] < limit)

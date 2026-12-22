@@ -36,8 +36,8 @@ class Request(NamedTuple):
 class Shop:
     """What a customer could ask for, drawn from the shop's own records."""
 
-    def __init__(self, db: dict, user_id: str, rng: random.Random, knows_numbers: bool):
-        self.db, self.rng, self.knows_numbers = db, rng, knows_numbers
+    def __init__(self, db: dict, user_id: str, rng: random.Random, knows_numbers: bool, hard: bool = False):
+        self.db, self.rng, self.knows_numbers, self.hard = db, rng, knows_numbers, hard
         self.user = db["users"][user_id]
         self.orders = [db["orders"][o] for o in self.user["orders"]]
         self.methods = self.user["payment_methods"]
@@ -71,7 +71,8 @@ class Shop:
         return self.rng.choice([o for o in self.orders if o["status"] in status])  # IndexError if there is none
 
     def some(self, order: dict, most: int) -> list[dict]:
-        return self.rng.sample(order["items"], self.rng.randint(1, min(most, len(order["items"]))))
+        most = min(most, len(order["items"]))
+        return self.rng.sample(order["items"], self.rng.randint(min(most, 2 if self.hard else 1), most))
 
     def paid_with(self, order: dict) -> str:
         return order["payment_history"][0]["payment_method_id"]
@@ -81,7 +82,16 @@ class Shop:
         every = list(self.db["products"][item["product_id"]]["variants"].values())
         variants = [v for v in every if v["item_id"] != item["item_id"]]
         there = [v for v in variants if v["available"]]
-        kind = self.rng.choice(["change", "change", "second choice", "second choice", "cheapest", "dearest", "cheapest with"])
+        easy = ["change", "change", "second choice", "second choice", "cheapest", "dearest", "cheapest with"]
+        kind = self.rng.choice(
+            ["change", "second choice", "second choice", "second choice", "cheapest with", "below", "below"] if self.hard else easy
+        )
+        if kind == "below":
+            limit = int(self.rng.choice(sorted({v["price"] for v in there})[1:-1])) + 1  # IndexError if there are too few
+            fits = sorted((v for v in every if v["available"] and v["price"] < limit), key=lambda v: -v["price"])
+            if len(fits) < 2 or fits[0]["price"] == fits[1]["price"] or fits[0]["item_id"] == item["item_id"]:
+                raise LookupError("no single best one")
+            return f"the most expensive available one that costs less than ${limit}", fits[0]["item_id"]
         if kind in ("cheapest", "dearest", "cheapest with"):
             words = "cheapest" if kind.startswith("cheapest") else "most expensive"
             there = [v for v in every if v["available"]]  # with the one they have: if that is the best already, there is nothing to swap
@@ -128,6 +138,13 @@ class Shop:
         text = (
             f"{opening.format(order=self.called(order))} {'. You also want to swap '.join(parts)}. Any price difference goes to {self.money(method)}."
         )
+        if self.hard and self.rng.random() < 0.3:
+            words, new = self.wish(items[0])
+            if new == wishes[0][1]:
+                raise LookupError("not a change of mind")
+            text += f" When the agent has listed the details and asks you to confirm, you change your mind about {self.item(items[0], order)}:"
+            text += f" now you want {words}. The rest stays as it was."
+            wishes[0] = (words, new)
         arguments = {
             "order_id": order["order_id"],
             "item_ids": [i["item_id"] for i in items],
@@ -156,7 +173,10 @@ class Shop:
             where = f"You want the refund on {self.money(self.rng.choice(sorted(other)))}. If the agent says that this is impossible, you take it on {self.money(paid)}."
         else:
             method, where = paid, "You want the refund on whatever you paid with."
+        kept = [i for i in order["items"] if i not in items]
         things = "everything" if len(items) == len(order["items"]) > 1 else " and ".join(self.item(i, order) for i in items)
+        if len(kept) == 1 and len(items) > 1:
+            things = f"everything except {self.item(kept[0], order)}"
         arguments = {"order_id": order["order_id"], "item_ids": [i["item_id"] for i in items], "payment_method_id": method}
         return Request(
             f"You want to return {things} from {self.called(order)}. {where}", [("return_delivered_order_items", arguments)], order["order_id"]
@@ -204,6 +224,15 @@ class Shop:
                 return Request(f"{text} If that is impossible, you want to cancel the whole order because {why}.", [action], order["order_id"])
             return Request(f"{text} If that is impossible, you keep the order as it is.", [], order["order_id"])
         return Request(f"You want to cancel {self.called(order)} because {why}.", [action], order["order_id"])
+
+    def cancel_several(self) -> Request:
+        pending = [o for o in self.orders if o["status"] == "pending"]
+        totals = sorted(o["payment_history"][0]["amount"] for o in pending)
+        limit = int((totals[-1] + totals[-2]) / 2)  # IndexError if there are fewer than two
+        gone = [o for o in pending if o["payment_history"][0]["amount"] > limit]
+        text = f"You want to cancel every order that has not been sent yet and cost more than ${limit}, because you no longer need them."
+        text += " You do not remember which ones those are, and you want to keep the others."
+        return Request(text, [("cancel_pending_order", {"order_id": o["order_id"], "reason": "no longer needed"}) for o in gone], "pending")
 
     def address(self) -> Request:
         home = self.rng.choice([u["address"] for u in self.db["users"].values()])
@@ -273,8 +302,8 @@ CITIES = dict(
 class Airline:
     """What a passenger could ask for, drawn from the airline's own records."""
 
-    def __init__(self, db: dict, user_id: str, rng: random.Random, knows_numbers: bool):
-        self.db, self.rng, self.knows_numbers = db, rng, knows_numbers
+    def __init__(self, db: dict, user_id: str, rng: random.Random, knows_numbers: bool, hard: bool = False):
+        self.db, self.rng, self.knows_numbers, self.hard = db, rng, knows_numbers, hard
         self.user = db["users"][user_id]
         self.trips = [db["reservations"][r] for r in self.user["reservations"]]
         self.methods = {k: m for k, m in self.user["payment_methods"].items() if m["source"] != "certificate"}  # no good for changes
@@ -437,22 +466,30 @@ class Airline:
 CABINS = {"basic_economy": "basic economy", "economy": "economy", "business": "business"}
 KINDS = {
     "retail": ["exchange", "exchange", "modify", "modify", "give_back", "give_back", "return_or_exchange", "cancel", "cancel", "address", "payment"],
+    "retail hard": [
+        *["exchange"] * 3,
+        *["modify"] * 3,
+        *["give_back"] * 2,
+        *["return_or_exchange", "cancel", "cancel_several", "address", "payment"],
+    ],
     "airline": ["bags", "bags", "cancel", "cancel", "cabin", "cabin", "passenger", "move", "move", "book"],
 }
 
 
-def invent(db: dict, user_id: str, rng: random.Random, domain: str = "retail") -> dict | None:
+def invent(db: dict, user_id: str, rng: random.Random, domain: str = "retail", hard: bool = False) -> dict | None:
     """One customer with one to three requests, or None if the draw does not fit this customer."""
     knows_numbers = rng.random() < 0.5
-    shop = (Shop if domain == "retail" else Airline)(db, user_id, rng, knows_numbers)
+    shop = (Shop if domain == "retail" else Airline)(db, user_id, rng, knows_numbers, hard)
+    sort = f"{domain} hard" if hard else domain
+    size = rng.choice({"retail": [1, 2, 2, 3], "retail hard": [2, 2, 3, 3], "airline": [1, 1, 2, 2], "airline hard": [2, 2, 3]}[sort])
     requests: list[Request] = []
-    for kind in rng.sample(KINDS[domain], rng.choice([1, 2, 2, 3] if domain == "retail" else [1, 1, 2, 2])):
+    for kind in rng.sample(KINDS.get(sort, KINDS[domain]), size):
         try:
             r = getattr(shop, kind)()
         except (LookupError, ValueError):  # includes an empty choice: this customer has no such order
             return None
-        if r.order in [q.order for q in requests]:
-            return None
+        if r.order in [q.order for q in requests] or (kind == "cancel_several" and requests):
+            return None  # the second case: it would touch orders that an earlier request is about
         requests.append(r)
     name, home = shop.user["name"], shop.user["address"]
     if domain == "airline":
@@ -503,7 +540,8 @@ def main() -> None:
     from switchboard_bench.splits import task_ids
 
     p = argparse.ArgumentParser()
-    p.add_argument("--domain", choices=sorted(KINDS), default="retail")
+    p.add_argument("--domain", choices=["retail", "airline"], default="retail")
+    p.add_argument("--hard", action="store_true", help="more requests for each customer, and more ways to get them wrong")
     p.add_argument("--count", type=int, default=400)
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--out", type=Path, required=True)
@@ -516,7 +554,7 @@ def main() -> None:
     rng = random.Random(a.seed)
     tasks, thrown_away = [], 0
     while len(tasks) < a.count:
-        draw = invent(db, rng.choice(users), rng, a.domain)
+        draw = invent(db, rng.choice(users), rng, a.domain, a.hard)
         if draw is None:
             continue
         shop = registry.get_env_constructor(a.domain)()
@@ -530,7 +568,7 @@ def main() -> None:
         criteria = {"actions": actions, "communicate_info": [], "nl_assertions": None, "reward_basis": ["DB"]}
         tasks.append(
             {
-                "id": f"new-{'' if a.domain == 'retail' else 'a'}{len(tasks):04d}",
+                "id": f"new-{'' if a.domain == 'retail' else 'a'}{'h' if a.hard else ''}{len(tasks):04d}",
                 "description": None,
                 **draw,
                 "initial_state": None,
