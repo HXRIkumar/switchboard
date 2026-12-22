@@ -84,22 +84,31 @@ def chats(small: dict) -> str:
         note = "" if m["chats"] == most else f", on {m['chats']} of the chats"
         cells = [name + note, share(m["action"]), share(m["both"])]
         rows.append("| " + " | ".join(f"**{c}**" if name == best else c for c in cells) + " |")
+    for k, v in r[best].items():
+        if k.startswith("both minus "):
+            rows += ["", f"Compared on the same chats, {best} against {k.removeprefix('both minus ')}: {points(v)}."]
     return "\n".join(rows)
 
 
 def agents(group: dict, about: str) -> str:
     """How many tasks a model solves as the whole agent, once and every time."""
+    domains = {d: n for d, n in DOMAINS.items() if any(d in m["solved_by_domain"] for m in group.values())}
     rows = [
         about + " Ranges are 95% intervals.",
         "",
-        "| | Solved | Solved twice in a row | " + " | ".join(DOMAINS.values()) + " |",
-        "| --- |" + " ---: |" * 5,
+        "| | Solved | Solved twice in a row | " + " | ".join(domains.values()) + " | Valid tool calls |",
+        "| --- |" + " ---: |" * (3 + len(domains)),
     ]
     best = max(group, key=lambda m: group[m]["solved"]["1"][0])
     for name, m in sorted(group.items(), key=lambda x: x[1]["solved"]["1"][0]):
         twice = share(m["solved"]["2"], 0) if "2" in m["solved"] else "tried once"
-        cells = [name, share(m["solved"]["1"]), twice, *(f"{m['solved_by_domain'][d]:.0%}" if d in m["solved_by_domain"] else "" for d in DOMAINS)]
-        rows.append("| " + " | ".join(f"**{c}**" if name == best and c else c for c in cells) + " |")
+        good, calls = m["valid_calls"]
+        cells = [name, share(m["solved"]["1"]), twice, *(f"{m['solved_by_domain'][d]:.0%}" for d in domains), f"{good / calls:.1%}"]
+        rows.append("| " + " | ".join(f"**{c}**" if name == best else c for c in cells) + " |")
+    gaps = {n: {k.removeprefix("minus "): v for k, v in m.items() if k.startswith("minus ")} for n, m in group.items() if n.endswith(", trained")}
+    if gaps:
+        rows += ["", "Compared task by task:", ""]
+        rows += [f"- {n} against {other}: {points(v)}" for n, g in gaps.items() for other, v in g.items()]
     return "\n".join(rows)
 
 
@@ -110,6 +119,10 @@ def blocks() -> dict[str, str]:
         made["CHATS"] = chats(small)
     if "exam" in small:
         made["EXAM"] = agents(small["exam"], "100 invented tasks with two to four requests each, from customers that no training conversation had.")
+    if "first exam" in small:
+        made["FIRSTEXAM"] = agents(
+            small["first exam"], "Another 100 tasks of the same kind, which I looked at while I was still changing the training."
+        )
     if "test" in small:
         made["SMALLTEST"] = agents(small["test"], "The 100 test tasks of τ²-bench, with the same instructions for every model.")
     return made

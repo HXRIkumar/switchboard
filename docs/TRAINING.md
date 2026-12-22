@@ -30,6 +30,12 @@ no model has learned from a conversation with one of them.
 <!-- EXAM:START -->
 <!-- EXAM:END -->
 
+There was a first exam, and I used its results to decide how to go on. That makes it a poor final test, so I made a second one
+from another seed, which every model took once. For completeness, this is the first:
+
+<!-- FIRSTEXAM:START -->
+<!-- FIRSTEXAM:END -->
+
 ### 3. The public benchmark
 
 <!-- SMALLTEST:START -->
@@ -64,6 +70,11 @@ the other models.
 openly, wait for a yes. At first it still got a quarter of the tasks wrong, because it did not always stick to the answer. Now
 [code holds back](../bench/src/switchboard_bench/agent.py) every change that is not in the answer, and it solves about nine of ten.
 What the student learns from is only what was solved, never mentions the answer, and never uses a number before it was looked up.
+
+**A teacher that shows how it chose.** After the first round I read what the teacher had written. It knew the right item, so it often
+just named it: in half of its choices, it showed fewer than two others. A student without the answers cannot learn to choose
+from that. Now the teacher has to list the closest options, say what is wrong with each, and only then name one. Code checks this
+too, and in 92% of the choices of the second round it did.
 
 ## What I found on the way
 
