@@ -8,15 +8,16 @@ from __future__ import annotations
 import json
 import sys
 from collections import Counter, defaultdict
+from collections.abc import Iterable
 
 from switchboard_bench.run import DATA, WORK, save_name
 from switchboard_bench.splits import DOMAINS
 from switchboard_bench.stats import interval, paired_difference, pass_hat_k
 
 
-def load(name: str) -> list[dict]:
+def load(name: str, domains: Iterable[str] = DOMAINS) -> list[dict]:
     rows = []
-    for d in DOMAINS:
+    for d in domains:
         folder = DATA / "simulations" / save_name(name, d)
         results = json.loads((folder / "results.json").read_text())
         sims = results.get("simulations") or [json.loads(p.read_text()) for p in sorted((folder / "simulations").glob("*.json"))]

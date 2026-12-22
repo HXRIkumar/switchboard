@@ -16,7 +16,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from switchboard_bench.report import load
-from switchboard_bench.run import DATA
+from switchboard_bench.run import DATA, save_name
 from switchboard_bench.sft import example, name
 from switchboard_bench.splits import DOMAINS, task_ids
 
@@ -86,13 +86,17 @@ def main() -> None:
     from switchboard_bench.agent import INSTRUCTIONS
 
     p = argparse.ArgumentParser()
-    p.add_argument("run")
+    p.add_argument("runs", nargs="+", help="runs of the same version of the model")
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--next", type=Path, help="where to write the tasks for the next round")
     a = p.parse_args()
-    sims = [{**s, "run": a.run} for s in load(a.run)]
+    sims = []
+    for run in a.runs:
+        there = [d for d in DOMAINS if (DATA / "simulations" / save_name(run, d) / "results.json").exists()]
+        sims += [{**s, "run": run} for s in load(run, there)]
     allowed = {d: set(task_ids(DATA, d, "train")) for d in DOMAINS}
-    if strangers := {(s["domain"], s["task_id"]) for s in sims if str(s["task_id"]) not in allowed[s["domain"]]}:
+    strangers = {(s["domain"], s["task_id"]) for s in sims if str(s["task_id"]) not in allowed[s["domain"]]}
+    if strangers := {(d, t) for d, t in strangers if not str(t).startswith("new-")}:  # those are invented, see invent.py
         raise ValueError(f"not training tasks: {sorted(strangers)}")
     environments = {d: registry.get_env_constructor(d)() for d in {s["domain"] for s in sims}}
     prompts = {d: INSTRUCTIONS.format(policy=e.get_policy()) for d, e in environments.items()}
@@ -103,12 +107,9 @@ def main() -> None:
             row = example(s, prompts[s["domain"]], tools[s["domain"]])
             f.write(json.dumps({**row, "advantage": round(advantage, 4)}, ensure_ascii=False) + "\n")
     if a.next:
-        a.next.write_text(json.dumps(next_tasks(sims, a.run)))
-    print(
-        json.dumps(
-            {"run": a.run, **summary(sims), "learned_from": len(chosen), "tasks_learned_from": len({(s["domain"], s["task_id"]) for s, _ in chosen})}
-        )
-    )
+        a.next.write_text(json.dumps(next_tasks(sims, a.runs[0])))
+    learned = len({(s["domain"], s["task_id"]) for s, _ in chosen})
+    print(json.dumps({"runs": a.runs, **summary(sims), "learned_from": len(chosen), "tasks_learned_from": learned}))
 
 
 if __name__ == "__main__":

@@ -42,6 +42,7 @@ def frozen_commit() -> str:
 def run_one(a: argparse.Namespace) -> None:
     import tau2.utils.llm_utils as llm_utils
     from tau2.data_model.simulation import TextRunConfig
+    from tau2.registry import registry
     from tau2.run import run_domain
 
     from switchboard_bench import customer
@@ -79,7 +80,16 @@ def run_one(a: argparse.Namespace) -> None:
         scoring = {"communicate_scoring": {"scorer": "substring"}}
     # Small model first: the served model acts, the large one reviews, and takes over a step that was held back.
     register(Models(LUNA, args(a.effort), LUNA, args(a.effort)) if a.large_review else None)
-    ids = task_ids(DATA, a.domain, a.split)
+    task_set, split = a.domain, "test" if a.split == "test" else "train"
+    if a.split == "invented":
+        from tau2.data_model.tasks import Task
+
+        invented = [Task.model_validate(t) for t in json.loads(a.invented.read_text())]
+        task_set, split = "invented", None
+        registry.register_tasks(lambda task_split_name=None: invented, task_set)
+        ids = [t.id for t in invented]
+    else:
+        ids = task_ids(DATA, a.domain, a.split)
     if a.tasks:
         wanted = set(json.loads(a.tasks.read_text()).get(a.domain, []))
         if unknown := wanted - set(ids):
@@ -90,7 +100,8 @@ def run_one(a: argparse.Namespace) -> None:
     run_domain(
         TextRunConfig(
             domain=a.domain,
-            task_split_name="test" if a.split == "test" else "train",
+            task_set_name=task_set,
+            task_split_name=split,
             task_ids=ids[: a.limit] if a.limit else ids,
             agent=a.agent,
             llm_agent=a.model,
@@ -113,7 +124,10 @@ def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--name", required=True)
     p.add_argument("--agent", choices=["llm_agent", "switchboard", "prompt_only"], required=True)
-    p.add_argument("--split", choices=["dev", "train", "test"], required=True)
+    p.add_argument("--split", choices=["dev", "train", "test", "invented"], required=True)
+    p.add_argument(
+        "--invented", type=Path, default=WORK / "invented-retail.json", help="tasks made by switchboard_bench.invent, for --split invented"
+    )
     p.add_argument("--domain", choices=[*DOMAINS, "all"], default="all")
     p.add_argument("--trials", type=int, default=1)
     p.add_argument("--limit", type=int, default=0, help="first N tasks of each domain")
@@ -140,13 +154,15 @@ def main() -> None:
         p.error("the test tasks are run as a whole")
     if a.large_review and not a.api_base:
         p.error("--large-review needs a served model to review")
+    if a.split == "invented" and not a.self_contained:
+        p.error("invented tasks are for practice, with --self-contained")
     if a.domain != "all":
         return run_one(a)
     WORK.mkdir(exist_ok=True)
     if a.split == "test":
         (WORK / f"{a.name}.commit").write_text(frozen_commit())
     children = []
-    for d in DOMAINS:
+    for d in ("retail",) if a.split == "invented" else DOMAINS:
         log = (WORK / f"{save_name(a.name, d)}.log").open("w")
         cmd = [sys.executable, "-W", "ignore", "-m", "switchboard_bench.run", *sys.argv[1:], "--domain", d]
         children.append((d, subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT)))
