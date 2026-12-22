@@ -1,7 +1,7 @@
-"""Writes the benchmark's results into the main README: `python -m switchboard_bench.readme`.
+"""Writes the benchmark's results into the README and docs/TRAINING.md: `python -m switchboard_bench.readme`.
 
-The table is generated from bench/results/test.json, never typed, so the README cannot claim a number
-nobody measured. `--check` fails if the README is out of date, which CI runs.
+The tables are generated from the files in bench/results, never typed, so no page can claim a number nobody
+measured. `--check` fails if a page is out of date, which CI runs.
 """
 
 from __future__ import annotations
@@ -14,6 +14,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 README = ROOT.parent / "README.md"
+PAGES = (README, ROOT.parent / "docs" / "TRAINING.md")
+SMALL = ROOT / "results" / "small-model.json"
 BASE, OURS = "test-single", "test-guarded"
 DOMAINS = {"retail": "Retail", "airline": "Airline", "telecom": "Telecom"}
 
@@ -63,15 +65,75 @@ def render(results: dict) -> str:
     return "\n".join(rows)
 
 
+def share(v: list[float], digits: int = 1) -> str:
+    return f"{v[0]:.{digits}%} ({v[1]:.0%} to {v[2]:.0%})"
+
+
+def chats(small: dict) -> str:
+    """How often a model takes the same action as the human agent did, in chats it has never seen."""
+    r = small["chats"]
+    most = max(m["chats"] for m in r.values())
+    rows = [
+        f"{most:,} chats nobody trained on, {max(m['actions'] for m in r.values()):,} actions. Ranges are 95% intervals.",
+        "",
+        "| | Right action | Right action and details |",
+        "| --- | ---: | ---: |",
+    ]
+    best = max(r, key=lambda m: r[m]["both"][0])
+    for name, m in sorted(r.items(), key=lambda x: x[1]["both"][0]):
+        note = "" if m["chats"] == most else f", on {m['chats']} of the chats"
+        cells = [name + note, share(m["action"]), share(m["both"])]
+        rows.append("| " + " | ".join(f"**{c}**" if name == best else c for c in cells) + " |")
+    return "\n".join(rows)
+
+
+def agents(group: dict, about: str) -> str:
+    """How many tasks a model solves as the whole agent, once and every time."""
+    rows = [
+        about + " Ranges are 95% intervals.",
+        "",
+        "| | Solved | Solved twice in a row | " + " | ".join(DOMAINS.values()) + " |",
+        "| --- |" + " ---: |" * 5,
+    ]
+    best = max(group, key=lambda m: group[m]["solved"]["1"][0])
+    for name, m in sorted(group.items(), key=lambda x: x[1]["solved"]["1"][0]):
+        twice = share(m["solved"]["2"], 0) if "2" in m["solved"] else "tried once"
+        cells = [name, share(m["solved"]["1"]), twice, *(f"{m['solved_by_domain'][d]:.0%}" if d in m["solved_by_domain"] else "" for d in DOMAINS)]
+        rows.append("| " + " | ".join(f"**{c}**" if name == best and c else c for c in cells) + " |")
+    return "\n".join(rows)
+
+
+def blocks() -> dict[str, str]:
+    small = json.loads(SMALL.read_text()) if SMALL.exists() else {}
+    made = {"BENCH": render(json.loads((ROOT / "results" / "test.json").read_text()))}
+    if "chats" in small:
+        made["CHATS"] = chats(small)
+    if "exam" in small:
+        made["EXAM"] = agents(small["exam"], "100 invented tasks with two to four requests each, from customers that no training conversation had.")
+    if "test" in small:
+        made["SMALLTEST"] = agents(small["test"], "The 100 test tasks of τ²-bench, with the same instructions for every model.")
+    return made
+
+
 def main() -> None:
-    results = json.loads((ROOT / "results" / "test.json").read_text())
-    text = README.read_text()
-    updated, n = re.subn(r"(<!-- BENCH:START -->).*?(<!-- BENCH:END -->)", lambda m: f"{m[1]}\n{render(results)}\n{m[2]}", text, flags=re.S)
-    if n != 1:
-        sys.exit("the README needs exactly one BENCH section")
-    if "--check" in sys.argv:
-        sys.exit("The README's benchmark results are out of date. Run: python -m switchboard_bench.readme" if updated != text else 0)
-    README.write_text(updated)
+    made, stale = blocks(), []
+    for page in PAGES:
+        if not page.exists():
+            continue
+        text = updated = page.read_text()
+        for name in re.findall(r"<!-- (\w+):START -->", text):
+            if name in made:
+                updated = re.sub(
+                    rf"(<!-- {name}:START -->).*?(<!-- {name}:END -->)", lambda m, n=name: f"{m[1]}\n{made[n]}\n{m[2]}", updated, flags=re.S
+                )
+        if page == README and text.count("<!-- BENCH:START -->") != 1:
+            sys.exit("the README needs exactly one BENCH section")
+        if updated != text:
+            stale.append(page.name)
+            if "--check" not in sys.argv:
+                page.write_text(updated)
+    if "--check" in sys.argv and stale:
+        sys.exit(f"The results are out of date in {', '.join(stale)}. Run: python -m switchboard_bench.readme")
 
 
 if __name__ == "__main__":
