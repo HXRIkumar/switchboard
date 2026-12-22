@@ -22,6 +22,10 @@ The goal, the targets and where each one stands are in [PLAN.md](PLAN.md). The d
 - **A budget that "cannot be overspent" could be**, by one long answer to a request without a limit. Found
   by reading the code against the README's claim.
 - **Training ran out of memory twice**, both times from scoring words that were not needed.
+- **My own safety switch ended a training run.** A Colab machine gives itself up after a few hours, in case
+  nobody is left to stop it. One launch had seemed to hang and was started again; its switch was already
+  running. The log fits that, but the machine is gone, so it cannot be proved. About an hour of training was
+  lost, because checkpoints were not copied off the machine either. Both are fixed.
 - **No A100 was free** in at least 15 requests, so the teacher is a 9B model and not a 27B one.
 
 ## v1, finished on 2026-12-19
