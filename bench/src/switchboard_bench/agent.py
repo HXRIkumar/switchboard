@@ -256,8 +256,10 @@ class CoachedAgent(PromptOnlyAgent):
         if not calls:
             return None, ""
         done = [c for m in history if isinstance(m, AssistantMessage) for c in m.tool_calls or [] if c.id not in failed]
-        left = [(n, a) for n, a in self._steps if not any(c.name == n and same(c.arguments, a) for c in done)]
+        left = [(n, a) for n, a in self._steps if n != TRANSFER and not any(c.name == n and same(c.arguments, a) for c in done)]
         if calls[0].name == TRANSFER:
+            if not left and any(n == TRANSFER for n, _ in self._steps):
+                return None, ""  # the policy really calls for a person here
             return (
                 "Do not transfer. " + (f"Still to do:\n{self._listed(left)}" if left else "Everything is done, so ask if there is anything else.")
             ), "key"
