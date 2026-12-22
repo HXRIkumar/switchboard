@@ -1,6 +1,7 @@
 import pytest
 
-from switchboard_bench.sft import MAX_PER_TASK, example, select
+from switchboard_bench.invent import for_exam
+from switchboard_bench.sft import MAX_PER_TASK, example, honest, select
 
 
 def sim(task="1", trial=0, reward=1.0, messages=(), run="teacher"):
@@ -44,3 +45,23 @@ def test_the_student_sees_what_the_agent_saw():
     got = example(sim(messages=messages), "SYSTEM", [])["messages"]
     assert [m["role"] for m in got] == ["system", "assistant", "user", "assistant", "tool", "assistant"]
     assert "data is on" not in str(got)
+
+
+def talk(*messages):
+    return sim(reward=1.0, messages=[dict(role=r, content=c, tool_calls=t) for r, c, t in messages])
+
+
+def test_a_coached_agent_has_to_look_up_what_it_uses():
+    call = [{"id": "1", "name": "cancel_pending_order", "arguments": {"order_id": "#W1234567"}}]
+    assert honest(talk(("user", "Cancel order #W1234567", None), ("assistant", None, call)))
+    assert honest(talk(("tool", "orders: #W1234567", None), ("assistant", None, call)))
+    assert not honest(talk(("user", "Cancel my order", None), ("assistant", None, call)))
+    assert not honest(talk(("user", "Hi", None), ("assistant", "According to the answer key, ...", None)))
+
+
+def test_conversations_with_exam_customers_are_left_out():
+    ids = [f"ann_lee_{i}" for i in range(1000, 1400)]
+    exam, other = next(i for i in ids if for_exam(i)), next(i for i in ids if not for_exam(i))
+    assert 40 < sum(map(for_exam, ids)) < 120  # about every fifth
+    assert select([talk(("tool", exam, None), ("assistant", "Done", None))], {"telecom": {"1"}}) == []
+    assert len(select([talk(("tool", other, None), ("assistant", "Done", None))], {"telecom": {"1"}})) == 1

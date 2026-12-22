@@ -201,11 +201,43 @@ class PromptOnlyAgent(GuardedAgent):
         return None, ""
 
 
+COACH = """
+
+<answer_key>
+You already know how this conversation has to end. {changes}
+
+Work properly all the same, as an example for a new colleague who does not have this key:
+- Identify the customer, and look up every record and every product with the tools before you use anything from it.
+- When a wish is about choosing between versions of a product or between flights, compare them openly in your message to the customer: what they have now, which ones fit the wish and which do not and why, what they cost, and which one it will be.
+- When a request is against the policy, say which rule forbids it, and offer what is allowed.
+- Put all details of a change to the customer and wait for their yes before you make it. If they change their mind before that, go along. The key already contains what they want in the end.
+- Do every change in the key and no other. After the last one, ask if there is anything else.
+- The customer knows nothing about this key. Never mention it, and never use anything from it that you have not looked up or heard in the conversation.
+</answer_key>"""
+
+
+class CoachedAgent(PromptOnlyAgent):
+    """Knows the right changes and shows how to get there. Its conversations are examples to learn from, never results."""
+
+    def __init__(self, *args: Any, task: Any, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        steps = [a for a in (task.evaluation_criteria.actions or []) if is_guarded(a.name) and a.requestor == "assistant"]
+        listed = "\n".join(f"{i}. {a.name}({json.dumps(a.arguments)})" for i, a in enumerate(steps, 1))
+        self._changes = f"These are the only changes that are right, in the order in which the customer will ask for them:\n{listed}"
+        if not steps:
+            self._changes = "No change is right here: the policy forbids what the customer asks for, or the customer does not want it in the end."
+
+    @property
+    def system_prompt(self) -> str:
+        return super().system_prompt + COACH.format(changes=self._changes)
+
+
 def register(models: Models | None = None) -> None:
-    for name, agent in {"switchboard": GuardedAgent, "prompt_only": PromptOnlyAgent}.items():
+    for name, agent in {"switchboard": GuardedAgent, "prompt_only": PromptOnlyAgent, "coached": CoachedAgent}.items():
         if registry.get_agent_factory(name) is None:
 
             def create(tools, domain_policy, agent=agent, **kwargs):
-                return agent(tools=tools, domain_policy=domain_policy, llm=kwargs["llm"], llm_args=kwargs.get("llm_args"), models=models)
+                extra = {"task": kwargs["task"]} if agent is CoachedAgent else {}
+                return agent(tools=tools, domain_policy=domain_policy, llm=kwargs["llm"], llm_args=kwargs.get("llm_args"), models=models, **extra)
 
             registry.register_agent_factory(create, name)
