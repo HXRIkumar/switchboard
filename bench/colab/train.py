@@ -130,7 +130,7 @@ def main() -> None:
             lr_scheduler_type="cosine",
             warmup_steps=5,
             per_device_train_batch_size=a.batch,  # one for whole conversations with tools, which differ too much in length
-            group_by_length=a.batch > 1,
+            train_sampling_strategy="group_by_length" if a.batch > 1 else "random",
             gradient_accumulation_steps=a.accumulate,
             gradient_checkpointing=True,
             bf16=dtype == torch.bfloat16,
