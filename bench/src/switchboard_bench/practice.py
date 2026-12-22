@@ -10,6 +10,7 @@ way teaches nothing, so it is left out of the batch and comes up less often in t
 from __future__ import annotations
 
 import argparse
+import functools
 import hashlib
 import json
 from collections import Counter, defaultdict
@@ -24,6 +25,33 @@ PARTIAL = 0.4  # the most an attempt can earn that did not solve the problem
 MAX_EACH = 2  # attempts kept above and below a task's average, so that no task fills the batch
 SOLVED_AGAIN = 0.25  # share of the always solved tasks that is practised again, to notice if they get worse
 TECHNICAL = {"infrastructure_error", "timeout"}  # these say something about the servers, not about the model
+
+
+def mend_shop() -> None:
+    """Repairs a bug in τ²-bench's shop, for practice only.
+
+    When several items of a pending order are swapped in one call, modify_pending_order_items gives all of them the price and
+    options of the last one, because it uses a variable left over from an earlier loop. So the same swaps listed in another order
+    leave another record, and a right answer counts as wrong. Practice would then reward the order of a list. In the development
+    and test runs the shop is left as it is, because every agent has been measured with it.
+    """
+    from tau2.domains.retail.tools import RetailTools
+
+    original = RetailTools.modify_pending_order_items
+    if hasattr(original, "__wrapped__") and getattr(original, "mended", False):
+        return
+
+    @functools.wraps(original)
+    def modify_pending_order_items(self, order_id, item_ids, new_item_ids, payment_method_id):
+        order = original(self, order_id, item_ids, new_item_ids, payment_method_id)
+        for item in order.items:
+            if item.item_id in new_item_ids:
+                variant = self._get_variant(item.product_id, item.item_id)
+                item.price, item.options = variant.price, variant.options
+        return order
+
+    modify_pending_order_items.mended = True
+    RetailTools.modify_pending_order_items = modify_pending_order_items
 
 
 def worth(sim: dict) -> float:
