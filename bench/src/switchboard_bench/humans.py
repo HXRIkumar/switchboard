@@ -68,7 +68,7 @@ def conversation(chat: dict, system: str) -> dict | None:
 
 
 def prepare(folder: Path, out: Path, train: int) -> None:
-    chats = json.loads(gzip.open(folder / "abcd_v1.1.json.gz").read())
+    chats = json.loads(gzip.decompress((folder / "abcd_v1.1.json.gz").read_bytes()))
     system = rulebook(folder)
     out.mkdir(parents=True, exist_ok=True)
     for split, count in (("train", train), ("dev", 200), ("test", None)):
