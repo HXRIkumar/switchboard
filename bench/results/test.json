@@ -6,6 +6,12 @@
    "conversations": 400,
    "broken": 0,
    "usd_per_conversation": 0.00243,
+   "usd_by_part": {
+    "agent": 0.001298,
+    "customer": 0.000748,
+    "graders": 0.000381,
+    "total": 0.002427
+   },
    "seconds": {
     "p50": 110.7,
     "p95": 476.1
@@ -151,6 +157,11 @@
     }
    },
    "calls_held_back": {},
+   "tool_calls": {
+    "calls": 2708,
+    "valid": 2708,
+    "problems": {}
+   },
    "attempts": {
     "retail/17": [
      true,
@@ -760,6 +771,12 @@
    "conversations": 400,
    "broken": 0,
    "usd_per_conversation": 0.00405,
+   "usd_by_part": {
+    "agent": 0.002771,
+    "customer": 0.000854,
+    "graders": 0.00042,
+    "total": 0.004045
+   },
    "seconds": {
     "p50": 122.1,
     "p95": 529.9
@@ -906,6 +923,11 @@
    "calls_held_back": {
     "review": 294,
     "code": 59
+   },
+   "tool_calls": {
+    "calls": 3362,
+    "valid": 3362,
+    "problems": {}
    },
    "attempts": {
     "retail/17": [
