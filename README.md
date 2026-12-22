@@ -49,7 +49,7 @@ and a written policy, and checks the database afterwards. I did not write its ta
 | Airline, pass^1 | 65.0% | 72.5% | +7.5 points |
 | Telecom, pass^1 | 63.1% | 89.4% | +26.3 points |
 | Failed by handing over to a person | 80 of 120 failures | 29 of 67 failures | |
-| Cost per conversation, simulated customer and graders included | $0.0024 | $0.0040 | 1.7x |
+| Model cost of the agent, per conversation | $0.0013 | $0.0028 | 2.1x |
 
 Run once, at commit [`134e31e`](https://github.com/HXRIkumar/switchboard/tree/134e31e56a562bf9c2cb3ef6052cc876170b04bf).
 <!-- BENCH:END -->
@@ -131,7 +131,7 @@ make demo    # fills the inbox
 
 ```bash
 cd bench && make data                                  # the pinned benchmark
-export OPENAI_API_KEY=...                              # about half a cent per conversation, with a hard cap
+export OPENAI_API_KEY=...                              # about half a cent per conversation, customer and graders included, with a hard cap
 uv run python -m switchboard_bench.run --name mine --agent switchboard --split dev --trials 2
 
 make loop-up && make loop-chaos                        # Kafka and PostgreSQL, then kill the workers at random
@@ -203,7 +203,7 @@ It answered 95% of the 40 questions the policies cover, and declined 100% of the
 - **Most of it is in one domain.** Telecom gained 26 points, retail 3. Where there is no troubleshooting
   to give up on, there is little to win.
 - **Customers are simulated by a model.** They are more patient and more consistent than people.
-- **It costs more and takes longer.** Each change and hand-over is read twice.
+- **It costs twice as much and takes longer.** Each change and hand-over is read again by a model.
 - **Fewer hand-overs is not always better.** The benchmark rewards solving. A real customer who asks for a
   person may simply deserve one, and a real policy should say so.
 - **The cluster's model servers are stand-ins.** They stream at a fixed pace. The numbers are about the

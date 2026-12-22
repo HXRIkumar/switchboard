@@ -12,6 +12,7 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from switchboard_bench.costs import split
 from switchboard_bench.failures import classify
 from switchboard_bench.report import attempts, load
 from switchboard_bench.run import DATA, ROOT, WORK
@@ -59,6 +60,7 @@ def measure(name: str) -> dict:
         "conversations": len(rows),
         "broken": sum(s.get("termination_reason") == "infrastructure_error" for s in rows),
         "usd_per_conversation": round(spent / len(rows), 5),
+        "usd_by_part": split(name),
         "seconds": {"p50": percentile([s["duration"] for s in rows], 0.5), "p95": percentile([s["duration"] for s in rows], 0.95)},
         "pass_hat": scores(by_task),
         "pass_hat_by_domain": {d: scores({t: a for t, a in by_task.items() if t.startswith(f"{d}/")}) for d in DOMAINS},
