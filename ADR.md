@@ -54,6 +54,8 @@ asks for a person may simply deserve one.
 least 12 requests over one night. On the L4 it did have, the 4-bit build of that model is 21 GB of 22.
 
 **Chosen:** Qwen3.5-9B, also under Apache 2.0, keeping only conversations the benchmark scored as solved.
+It solved 159 of 221, on 103 of the 138 training tasks. It played the customer as well, and a customer who
+thinks like the agent is easier to serve, so 72% says nothing about how good it would be with others.
 
 **Cost.** A weaker teacher solves fewer tasks, so there is less data and the hard tasks are missing from it.
 
