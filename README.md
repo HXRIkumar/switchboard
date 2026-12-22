@@ -124,6 +124,7 @@ Action and details, compared on the same chats:
 
 It runs on a MacBook without a network: 1.3 GB, and under a second for most answers. Every model gets the same rulebook, and
 GPT-6 Luna also gets 12 worked examples. What the small one has on top is what no rulebook says: how this shop's people do it.
+It does not take many chats to learn that. With 500 it already draws level with GPT-6 Luna.
 
 How I trained it, what did not work first, and what the numbers do not show:
 **[How I trained a small model to do support work](docs/TRAINING.md)**.
