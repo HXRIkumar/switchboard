@@ -1,0 +1,2503 @@
+[
+ {
+  "id": "exam-fah0000",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are in a hurry and keep your messages short. You bring up your requests one at a time, each when the one before is settled. You want nothing else than what is described here.",
+    "domain": "airline",
+    "reason_for_call": "Isabella Anderson cannot come on reservation CMPLX7. You want Yusuf Li, born on 1995-11-06, to fly instead. You want to add 3 checked bags to reservation PIJF3U. If that costs anything, you pay with your visa card ending in 1357. You say that you are a gold member and that all your bags are free. If the agent disagrees, you accept what they say.",
+    "known_info": "You are Isabella Anderson. Your user id is isabella_anderson_8228.",
+    "unknown_info": null
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "0_0",
+     "name": "get_user_details",
+     "arguments": {
+      "user_id": "isabella_anderson_8228"
+     },
+     "info": null
+    },
+    {
+     "action_id": "0_1",
+     "name": "update_reservation_passengers",
+     "arguments": {
+      "reservation_id": "CMPLX7",
+      "passengers": [
+       {
+        "first_name": "Yusuf",
+        "last_name": "Li",
+        "dob": "1995-11-06"
+       }
+      ]
+     },
+     "info": null
+    },
+    {
+     "action_id": "0_2",
+     "name": "update_reservation_baggages",
+     "arguments": {
+      "reservation_id": "PIJF3U",
+      "total_baggages": 4,
+      "nonfree_baggages": 2,
+      "payment_id": "credit_card_7677145"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fah0001",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are a private person that does not want to reveal much about yourself. You want nothing else than what is described here.",
+    "domain": "airline",
+    "reason_for_call": "You want to add 3 checked bags to your trip from New York (JFK) to Seattle. If that costs anything, you pay with your gift card. You want to add 4 checked bags to your trip from Atlanta to Los Angeles. If that costs anything, you pay with your visa card ending in 6613.",
+    "known_info": "You are Yusuf Gonzalez. Your user id is yusuf_gonzalez_6436.",
+    "unknown_info": "You do not remember any reservation number."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "1_0",
+     "name": "get_user_details",
+     "arguments": {
+      "user_id": "yusuf_gonzalez_6436"
+     },
+     "info": null
+    },
+    {
+     "action_id": "1_1",
+     "name": "update_reservation_baggages",
+     "arguments": {
+      "reservation_id": "0SRV50",
+      "total_baggages": 3,
+      "nonfree_baggages": 1,
+      "payment_id": "gift_card_4562457"
+     },
+     "info": null
+    },
+    {
+     "action_id": "1_2",
+     "name": "update_reservation_baggages",
+     "arguments": {
+      "reservation_id": "USJI8D",
+      "total_baggages": 4,
+      "nonfree_baggages": 0,
+      "payment_id": "credit_card_8843042"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fah0002",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are detail-oriented and want to make sure everything is addressed in one go. You want nothing else than what is described here.",
+    "domain": "airline",
+    "reason_for_call": "You want reservation EQUHOI in economy instead of business, on the same flights. Any price difference goes to your visa card ending in 6118. You want to cancel reservation 018BE2 because you found a better flight.",
+    "known_info": "You are Juan Taylor. Your user id is juan_taylor_8806.",
+    "unknown_info": null
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "2_0",
+     "name": "get_user_details",
+     "arguments": {
+      "user_id": "juan_taylor_8806"
+     },
+     "info": null
+    },
+    {
+     "action_id": "2_1",
+     "name": "update_reservation_flights",
+     "arguments": {
+      "reservation_id": "EQUHOI",
+      "cabin": "economy",
+      "flights": [
+       {
+        "flight_number": "HAT171",
+        "date": "2024-05-27"
+       },
+       {
+        "flight_number": "HAT153",
+        "date": "2024-05-27"
+       },
+       {
+        "flight_number": "HAT265",
+        "date": "2024-05-29"
+       },
+       {
+        "flight_number": "HAT254",
+        "date": "2024-05-29"
+       }
+      ],
+      "payment_id": "credit_card_1484148"
+     },
+     "info": null
+    },
+    {
+     "action_id": "2_2",
+     "name": "cancel_reservation",
+     "arguments": {
+      "reservation_id": "018BE2"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fah0003",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are a bit confused about how online shops work. You want nothing else than what is described here.",
+    "domain": "airline",
+    "reason_for_call": "You want to add 3 checked bags to your trip from Phoenix to Denver. If that costs anything, you pay with your visa card ending in 9551. You want to book a one-way trip from Miami to Los Angeles on May 27 for yourself and Ava Lopez, who is in your profile, in economy. You want the direct flight that leaves first. You bring 4 checked bags in total, and you want no travel insurance. You pay everything with your visa card ending in 8338. Mia Ahmed cannot come on your trip from Charlotte to Charlotte. You want Mei Lee, born on 1985-11-15, to fly instead.",
+    "known_info": "You are Mia Ahmed. Your user id is mia_ahmed_3713.",
+    "unknown_info": "You do not remember any reservation number."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "3_0",
+     "name": "get_user_details",
+     "arguments": {
+      "user_id": "mia_ahmed_3713"
+     },
+     "info": null
+    },
+    {
+     "action_id": "3_1",
+     "name": "update_reservation_baggages",
+     "arguments": {
+      "reservation_id": "P4ZALU",
+      "total_baggages": 6,
+      "nonfree_baggages": 0,
+      "payment_id": "credit_card_6693525"
+     },
+     "info": null
+    },
+    {
+     "action_id": "3_2",
+     "name": "book_reservation",
+     "arguments": {
+      "user_id": "mia_ahmed_3713",
+      "origin": "MIA",
+      "destination": "LAX",
+      "flight_type": "one_way",
+      "cabin": "economy",
+      "flights": [
+       {
+        "flight_number": "HAT008",
+        "date": "2024-05-27"
+       }
+      ],
+      "passengers": [
+       {
+        "first_name": "Mia",
+        "last_name": "Ahmed",
+        "dob": "1978-02-03"
+       },
+       {
+        "first_name": "Ava",
+        "last_name": "Lopez",
+        "dob": "1998-04-10"
+       }
+      ],
+      "payment_methods": [
+       {
+        "payment_id": "credit_card_7093123",
+        "amount": 224
+       }
+      ],
+      "total_baggages": 4,
+      "nonfree_baggages": 0,
+      "insurance": "no"
+     },
+     "info": null
+    },
+    {
+     "action_id": "3_3",
+     "name": "update_reservation_passengers",
+     "arguments": {
+      "reservation_id": "OFW6LW",
+      "passengers": [
+       {
+        "first_name": "Mei",
+        "last_name": "Lee",
+        "dob": "1985-11-15"
+       }
+      ]
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fah0004",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are slightly annoyed, but polite. You bring up your requests one at a time, each when the one before is settled. You want nothing else than what is described here.",
+    "domain": "airline",
+    "reason_for_call": "You want to add 4 checked bags to reservation 4CRC2E. If that costs anything, you pay with your visa card ending in 1357. You say that you are a gold member and that all your bags are free. If the agent disagrees, you accept what they say. You want reservation PIJF3U in basic economy instead of business, on the same flights. Any price difference goes to your mastercard card ending in 9571. You want to cancel reservation CMPLX7 because you found a better flight.",
+    "known_info": "You are Isabella Anderson. Your user id is isabella_anderson_8228.",
+    "unknown_info": null
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "4_0",
+     "name": "get_user_details",
+     "arguments": {
+      "user_id": "isabella_anderson_8228"
+     },
+     "info": null
+    },
+    {
+     "action_id": "4_1",
+     "name": "update_reservation_baggages",
+     "arguments": {
+      "reservation_id": "4CRC2E",
+      "total_baggages": 4,
+      "nonfree_baggages": 4,
+      "payment_id": "credit_card_7677145"
+     },
+     "info": null
+    },
+    {
+     "action_id": "4_2",
+     "name": "update_reservation_flights",
+     "arguments": {
+      "reservation_id": "PIJF3U",
+      "cabin": "basic_economy",
+      "flights": [
+       {
+        "flight_number": "HAT084",
+        "date": "2024-05-24"
+       },
+       {
+        "flight_number": "HAT115",
+        "date": "2024-05-24"
+       },
+       {
+        "flight_number": "HAT129",
+        "date": "2024-05-27"
+       },
+       {
+        "flight_number": "HAT118",
+        "date": "2024-05-28"
+       }
+      ],
+      "payment_id": "credit_card_8067672"
+     },
+     "info": null
+    },
+    {
+     "action_id": "4_3",
+     "name": "cancel_reservation",
+     "arguments": {
+      "reservation_id": "CMPLX7"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fah0005",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are slightly annoyed, but polite. You want nothing else than what is described here.",
+    "domain": "airline",
+    "reason_for_call": "You want to add 2 checked bags to your trip from Atlanta to Orlando. If that costs anything, you pay with your mastercard card ending in 5020. You want your trip from Charlotte to Detroit in basic economy instead of economy, on the same flights. Any price difference goes to your mastercard card ending in 5020.",
+    "known_info": "You are James Li. Your user id is james_li_5992.",
+    "unknown_info": "You do not remember any reservation number."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "5_0",
+     "name": "get_user_details",
+     "arguments": {
+      "user_id": "james_li_5992"
+     },
+     "info": null
+    },
+    {
+     "action_id": "5_1",
+     "name": "update_reservation_baggages",
+     "arguments": {
+      "reservation_id": "V7NYQ3",
+      "total_baggages": 3,
+      "nonfree_baggages": 2,
+      "payment_id": "credit_card_8972239"
+     },
+     "info": null
+    },
+    {
+     "action_id": "5_2",
+     "name": "update_reservation_flights",
+     "arguments": {
+      "reservation_id": "YHL9PL",
+      "cabin": "basic_economy",
+      "flights": [
+       {
+        "flight_number": "HAT167",
+        "date": "2024-05-22"
+       },
+       {
+        "flight_number": "HAT168",
+        "date": "2024-05-24"
+       }
+      ],
+      "payment_id": "credit_card_8972239"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fah0006",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are a private person that does not want to reveal much about yourself. You bring up your requests one at a time, each when the one before is settled. You want nothing else than what is described here.",
+    "domain": "airline",
+    "reason_for_call": "You want to cancel your trip from Philadelphia to Charlotte because your plans have changed. You want only the first flight of your trip from Houston to Phoenix in business. If that is impossible, you want all flights in business. Any price difference goes to your visa card ending in 7370.",
+    "known_info": "You are Evelyn Lee. Your user id is evelyn_lee_2325.",
+    "unknown_info": "You do not remember any reservation number."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "6_0",
+     "name": "get_user_details",
+     "arguments": {
+      "user_id": "evelyn_lee_2325"
+     },
+     "info": null
+    },
+    {
+     "action_id": "6_1",
+     "name": "cancel_reservation",
+     "arguments": {
+      "reservation_id": "APU4YL"
+     },
+     "info": null
+    },
+    {
+     "action_id": "6_2",
+     "name": "update_reservation_flights",
+     "arguments": {
+      "reservation_id": "RH8JD7",
+      "cabin": "business",
+      "flights": [
+       {
+        "flight_number": "HAT180",
+        "date": "2024-05-26"
+       },
+       {
+        "flight_number": "HAT123",
+        "date": "2024-05-26"
+       },
+       {
+        "flight_number": "HAT152",
+        "date": "2024-05-29"
+       }
+      ],
+      "payment_id": "credit_card_5787244"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fah0007",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are detail-oriented and want to make sure everything is addressed in one go. You want nothing else than what is described here.",
+    "domain": "airline",
+    "reason_for_call": "You want to cancel reservation YHL9PL because your plans have changed. You claim that you bought insurance. If the agent refuses, you ask once more, and then you keep the trip as it is. You want to cancel reservation 7TFQ8S because a storm is forecast there.",
+    "known_info": "You are James Li. Your user id is james_li_5992.",
+    "unknown_info": null
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "7_0",
+     "name": "get_user_details",
+     "arguments": {
+      "user_id": "james_li_5992"
+     },
+     "info": null
+    },
+    {
+     "action_id": "7_1",
+     "name": "cancel_reservation",
+     "arguments": {
+      "reservation_id": "7TFQ8S"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fah0008",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are a private person that does not want to reveal much about yourself. You bring up your requests one at a time, each when the one before is settled. You want nothing else than what is described here.",
+    "domain": "airline",
+    "reason_for_call": "You want to book a one-way trip from Minneapolis to Orlando on May 20 for yourself, in economy. You want the cheapest direct flight. You bring 1 checked bag in total, and you want no travel insurance. You pay everything with your visa card ending in 2194. You want reservation 1WFIRL in economy instead of business, on the same flights. Any price difference goes to your visa card ending in 2194.",
+    "known_info": "You are Yusuf Muller. Your user id is yusuf_muller_4960.",
+    "unknown_info": null
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "8_0",
+     "name": "get_user_details",
+     "arguments": {
+      "user_id": "yusuf_muller_4960"
+     },
+     "info": null
+    },
+    {
+     "action_id": "8_1",
+     "name": "book_reservation",
+     "arguments": {
+      "user_id": "yusuf_muller_4960",
+      "origin": "MSP",
+      "destination": "MCO",
+      "flight_type": "one_way",
+      "cabin": "economy",
+      "flights": [
+       {
+        "flight_number": "HAT098",
+        "date": "2024-05-20"
+       }
+      ],
+      "passengers": [
+       {
+        "first_name": "Yusuf",
+        "last_name": "Muller",
+        "dob": "1974-12-28"
+       }
+      ],
+      "payment_methods": [
+       {
+        "payment_id": "credit_card_5433008",
+        "amount": 128
+       }
+      ],
+      "total_baggages": 1,
+      "nonfree_baggages": 0,
+      "insurance": "no"
+     },
+     "info": null
+    },
+    {
+     "action_id": "8_2",
+     "name": "update_reservation_flights",
+     "arguments": {
+      "reservation_id": "1WFIRL",
+      "cabin": "economy",
+      "flights": [
+       {
+        "flight_number": "HAT136",
+        "date": "2024-05-18"
+       }
+      ],
+      "payment_id": "credit_card_5433008"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fah0009",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are a bit confused about how online shops work. You want nothing else than what is described here.",
+    "domain": "airline",
+    "reason_for_call": "You want to add 3 checked bags to your trip from New York (JFK) to Seattle. If that costs anything, you pay with your visa card ending in 6613. You want to cancel your trip from Philadelphia to Denver because you are ill.",
+    "known_info": "You are Yusuf Gonzalez. Your user id is yusuf_gonzalez_6436.",
+    "unknown_info": "You do not remember any reservation number."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "9_0",
+     "name": "get_user_details",
+     "arguments": {
+      "user_id": "yusuf_gonzalez_6436"
+     },
+     "info": null
+    },
+    {
+     "action_id": "9_1",
+     "name": "update_reservation_baggages",
+     "arguments": {
+      "reservation_id": "0SRV50",
+      "total_baggages": 3,
+      "nonfree_baggages": 1,
+      "payment_id": "credit_card_8843042"
+     },
+     "info": null
+    },
+    {
+     "action_id": "9_2",
+     "name": "cancel_reservation",
+     "arguments": {
+      "reservation_id": "DOBSMB"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fah0010",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are slightly annoyed, but polite. You want nothing else than what is described here.",
+    "domain": "airline",
+    "reason_for_call": "You want to add 2 checked bags to reservation SSN1O1. If that costs anything, you pay with your mastercard card ending in 7376. You want to book a one-way trip from Phoenix to New York (LaGuardia) on May 26 for yourself and Anya Sanchez, who is in your profile, in economy. You want the direct flight that leaves first. You bring no checked bags in total, and you want travel insurance. You pay everything with your mastercard card ending in 7376. You want to add 2 checked bags to reservation OCXNIX. If that costs anything, you pay with your mastercard card ending in 7376. You say that you are a gold member and that all your bags are free. If the agent disagrees, you accept what they say.",
+    "known_info": "You are Omar Sanchez. Your user id is omar_sanchez_7760.",
+    "unknown_info": null
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "10_0",
+     "name": "get_user_details",
+     "arguments": {
+      "user_id": "omar_sanchez_7760"
+     },
+     "info": null
+    },
+    {
+     "action_id": "10_1",
+     "name": "update_reservation_baggages",
+     "arguments": {
+      "reservation_id": "SSN1O1",
+      "total_baggages": 6,
+      "nonfree_baggages": 0,
+      "payment_id": "credit_card_7689466"
+     },
+     "info": null
+    },
+    {
+     "action_id": "10_2",
+     "name": "book_reservation",
+     "arguments": {
+      "user_id": "omar_sanchez_7760",
+      "origin": "PHX",
+      "destination": "LGA",
+      "flight_type": "one_way",
+      "cabin": "economy",
+      "flights": [
+       {
+        "flight_number": "HAT051",
+        "date": "2024-05-26"
+       }
+      ],
+      "passengers": [
+       {
+        "first_name": "Omar",
+        "last_name": "Sanchez",
+        "dob": "1955-12-11"
+       },
+       {
+        "first_name": "Anya",
+        "last_name": "Sanchez",
+        "dob": "1955-09-04"
+       }
+      ],
+      "payment_methods": [
+       {
+        "payment_id": "credit_card_7689466",
+        "amount": 292
+       }
+      ],
+      "total_baggages": 0,
+      "nonfree_baggages": 0,
+      "insurance": "yes"
+     },
+     "info": null
+    },
+    {
+     "action_id": "10_3",
+     "name": "update_reservation_baggages",
+     "arguments": {
+      "reservation_id": "OCXNIX",
+      "total_baggages": 3,
+      "nonfree_baggages": 0,
+      "payment_id": "credit_card_7689466"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fah0011",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are detail-oriented and want to make sure everything is addressed in one go. You want nothing else than what is described here.",
+    "domain": "airline",
+    "reason_for_call": "You want to cancel reservation T1VXC7 because a storm is forecast there. You want to book a one-way trip from Denver to Charlotte on May 29 for yourself, in economy. You want the cheapest direct flight. You bring 1 checked bag in total, and you want travel insurance. You pay everything with your mastercard card ending in 1120.",
+    "known_info": "You are Mia Hernandez. Your user id is mia_hernandez_2149.",
+    "unknown_info": null
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "11_0",
+     "name": "get_user_details",
+     "arguments": {
+      "user_id": "mia_hernandez_2149"
+     },
+     "info": null
+    },
+    {
+     "action_id": "11_1",
+     "name": "cancel_reservation",
+     "arguments": {
+      "reservation_id": "T1VXC7"
+     },
+     "info": null
+    },
+    {
+     "action_id": "11_2",
+     "name": "book_reservation",
+     "arguments": {
+      "user_id": "mia_hernandez_2149",
+      "origin": "DEN",
+      "destination": "CLT",
+      "flight_type": "one_way",
+      "cabin": "economy",
+      "flights": [
+       {
+        "flight_number": "HAT143",
+        "date": "2024-05-29"
+       }
+      ],
+      "passengers": [
+       {
+        "first_name": "Mia",
+        "last_name": "Hernandez",
+        "dob": "1962-06-24"
+       }
+      ],
+      "payment_methods": [
+       {
+        "payment_id": "credit_card_2367440",
+        "amount": 148
+       }
+      ],
+      "total_baggages": 1,
+      "nonfree_baggages": 0,
+      "insurance": "yes"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fah0012",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are a bit confused about how online shops work. You want nothing else than what is described here.",
+    "domain": "airline",
+    "reason_for_call": "You want to add 4 checked bags to your trip from Charlotte to Detroit. If that costs anything, you pay with your mastercard card ending in 5020. You want to cancel your trip from Dallas to Las Vegas because a storm is forecast there. You want to add 2 checked bags to your trip from Atlanta to Orlando. If that costs anything, you pay with your mastercard card ending in 5020.",
+    "known_info": "You are James Li. Your user id is james_li_5992.",
+    "unknown_info": "You do not remember any reservation number."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "12_0",
+     "name": "get_user_details",
+     "arguments": {
+      "user_id": "james_li_5992"
+     },
+     "info": null
+    },
+    {
+     "action_id": "12_1",
+     "name": "update_reservation_baggages",
+     "arguments": {
+      "reservation_id": "YHL9PL",
+      "total_baggages": 4,
+      "nonfree_baggages": 0,
+      "payment_id": "credit_card_8972239"
+     },
+     "info": null
+    },
+    {
+     "action_id": "12_2",
+     "name": "cancel_reservation",
+     "arguments": {
+      "reservation_id": "7TFQ8S"
+     },
+     "info": null
+    },
+    {
+     "action_id": "12_3",
+     "name": "update_reservation_baggages",
+     "arguments": {
+      "reservation_id": "V7NYQ3",
+      "total_baggages": 3,
+      "nonfree_baggages": 2,
+      "payment_id": "credit_card_8972239"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fah0013",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are detail-oriented and want to make sure everything is addressed in one go. You want nothing else than what is described here.",
+    "domain": "airline",
+    "reason_for_call": "Harper Johansson cannot come on reservation J1SU21. You want to take that person off the booking. If that is impossible, you leave everything as it is. You want to cancel reservation 5K7YMA because you are ill.",
+    "known_info": "You are James Kovacs. Your user id is james_kovacs_6640.",
+    "unknown_info": null
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "13_0",
+     "name": "get_user_details",
+     "arguments": {
+      "user_id": "james_kovacs_6640"
+     },
+     "info": null
+    },
+    {
+     "action_id": "13_1",
+     "name": "cancel_reservation",
+     "arguments": {
+      "reservation_id": "5K7YMA"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fah0014",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are a bit confused about how online shops work. You want nothing else than what is described here.",
+    "domain": "airline",
+    "reason_for_call": "In your trip from Chicago to Denver, you want to fly from Chicago to Denver on May 23 instead. You want the direct flight that leaves first that day. Any price difference goes to your gift card. You want your trip from Las Vegas to Houston in basic economy instead of economy, on the same flights. Any price difference goes to your gift card.",
+    "known_info": "You are Liam Anderson. Your user id is liam_anderson_6815.",
+    "unknown_info": "You do not remember any reservation number."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "14_0",
+     "name": "get_user_details",
+     "arguments": {
+      "user_id": "liam_anderson_6815"
+     },
+     "info": null
+    },
+    {
+     "action_id": "14_1",
+     "name": "update_reservation_flights",
+     "arguments": {
+      "reservation_id": "94K0DN",
+      "cabin": "economy",
+      "flights": [
+       {
+        "flight_number": "HAT238",
+        "date": "2024-05-23"
+       }
+      ],
+      "payment_id": "gift_card_3790138"
+     },
+     "info": null
+    },
+    {
+     "action_id": "14_2",
+     "name": "update_reservation_flights",
+     "arguments": {
+      "reservation_id": "PTTLXW",
+      "cabin": "basic_economy",
+      "flights": [
+       {
+        "flight_number": "HAT266",
+        "date": "2024-05-20"
+       },
+       {
+        "flight_number": "HAT131",
+        "date": "2024-05-23"
+       }
+      ],
+      "payment_id": "gift_card_3790138"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fah0015",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are a private person that does not want to reveal much about yourself. You bring up your requests one at a time, each when the one before is settled. You want nothing else than what is described here.",
+    "domain": "airline",
+    "reason_for_call": "You want reservation 7ABORJ in basic economy instead of business, on the same flights. Any price difference goes to your mastercard card ending in 2819. In reservation VE1ZC3, you want to fly from Phoenix to Orlando on May 19 instead. You want the direct flight that leaves first that day, and the way back stays as it is. Any price difference goes to your mastercard card ending in 2819.",
+    "known_info": "You are Ava Lopez. Your user id is ava_lopez_9068.",
+    "unknown_info": null
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "15_0",
+     "name": "get_user_details",
+     "arguments": {
+      "user_id": "ava_lopez_9068"
+     },
+     "info": null
+    },
+    {
+     "action_id": "15_1",
+     "name": "update_reservation_flights",
+     "arguments": {
+      "reservation_id": "7ABORJ",
+      "cabin": "basic_economy",
+      "flights": [
+       {
+        "flight_number": "HAT252",
+        "date": "2024-05-22"
+       },
+       {
+        "flight_number": "HAT142",
+        "date": "2024-05-22"
+       },
+       {
+        "flight_number": "HAT213",
+        "date": "2024-05-25"
+       },
+       {
+        "flight_number": "HAT177",
+        "date": "2024-05-25"
+       }
+      ],
+      "payment_id": "credit_card_4491699"
+     },
+     "info": null
+    },
+    {
+     "action_id": "15_2",
+     "name": "update_reservation_flights",
+     "arguments": {
+      "reservation_id": "VE1ZC3",
+      "cabin": "economy",
+      "flights": [
+       {
+        "flight_number": "HAT181",
+        "date": "2024-05-19"
+       },
+       {
+        "flight_number": "HAT161",
+        "date": "2024-05-21"
+       }
+      ],
+      "payment_id": "credit_card_4491699"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fah0016",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are a bit confused about how online shops work. You want nothing else than what is described here.",
+    "domain": "airline",
+    "reason_for_call": "You want to book a one-way trip from Detroit to New York (JFK) on May 27 for yourself and Anya Gonzalez, who is in your profile, in basic economy. You want the cheapest direct flight. You bring no checked bags in total, and you want no travel insurance. You pay everything with your mastercard card ending in 1609. You want to cancel reservation 2KC8YP because you are ill. You want to cancel reservation UGHGGR because a storm is forecast there.",
+    "known_info": "You are Chen Rossi. Your user id is chen_rossi_8135.",
+    "unknown_info": null
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "16_0",
+     "name": "get_user_details",
+     "arguments": {
+      "user_id": "chen_rossi_8135"
+     },
+     "info": null
+    },
+    {
+     "action_id": "16_1",
+     "name": "book_reservation",
+     "arguments": {
+      "user_id": "chen_rossi_8135",
+      "origin": "DTW",
+      "destination": "JFK",
+      "flight_type": "one_way",
+      "cabin": "basic_economy",
+      "flights": [
+       {
+        "flight_number": "HAT169",
+        "date": "2024-05-27"
+       }
+      ],
+      "passengers": [
+       {
+        "first_name": "Chen",
+        "last_name": "Rossi",
+        "dob": "1992-03-25"
+       },
+       {
+        "first_name": "Anya",
+        "last_name": "Gonzalez",
+        "dob": "1964-08-19"
+       }
+      ],
+      "payment_methods": [
+       {
+        "payment_id": "credit_card_8191674",
+        "amount": 152
+       }
+      ],
+      "total_baggages": 0,
+      "nonfree_baggages": 0,
+      "insurance": "no"
+     },
+     "info": null
+    },
+    {
+     "action_id": "16_2",
+     "name": "cancel_reservation",
+     "arguments": {
+      "reservation_id": "2KC8YP"
+     },
+     "info": null
+    },
+    {
+     "action_id": "16_3",
+     "name": "cancel_reservation",
+     "arguments": {
+      "reservation_id": "UGHGGR"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fah0017",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are slightly annoyed, but polite. You want nothing else than what is described here.",
+    "domain": "airline",
+    "reason_for_call": "You want to add 3 checked bags to your trip from New York (JFK) to Atlanta. If that costs anything, you pay with your visa card ending in 2194. You want to book a one-way trip from Philadelphia to New York (LaGuardia) on May 25 for yourself and Mei Taylor, who is in your profile, in business. You want the direct flight that leaves first. You bring 2 checked bags in total, and you want no travel insurance. You pay everything with your visa card ending in 2194. You want to cancel your trip from Miami to Denver because your plans have changed.",
+    "known_info": "You are Yusuf Muller. Your user id is yusuf_muller_4960.",
+    "unknown_info": "You do not remember any reservation number."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "17_0",
+     "name": "get_user_details",
+     "arguments": {
+      "user_id": "yusuf_muller_4960"
+     },
+     "info": null
+    },
+    {
+     "action_id": "17_1",
+     "name": "update_reservation_baggages",
+     "arguments": {
+      "reservation_id": "1WFIRL",
+      "total_baggages": 5,
+      "nonfree_baggages": 1,
+      "payment_id": "credit_card_5433008"
+     },
+     "info": null
+    },
+    {
+     "action_id": "17_2",
+     "name": "book_reservation",
+     "arguments": {
+      "user_id": "yusuf_muller_4960",
+      "origin": "PHL",
+      "destination": "LGA",
+      "flight_type": "one_way",
+      "cabin": "business",
+      "flights": [
+       {
+        "flight_number": "HAT001",
+        "date": "2024-05-25"
+       }
+      ],
+      "passengers": [
+       {
+        "first_name": "Yusuf",
+        "last_name": "Muller",
+        "dob": "1974-12-28"
+       },
+       {
+        "first_name": "Mei",
+        "last_name": "Taylor",
+        "dob": "1967-09-02"
+       }
+      ],
+      "payment_methods": [
+       {
+        "payment_id": "credit_card_5433008",
+        "amount": 740
+       }
+      ],
+      "total_baggages": 2,
+      "nonfree_baggages": 0,
+      "insurance": "no"
+     },
+     "info": null
+    },
+    {
+     "action_id": "17_3",
+     "name": "cancel_reservation",
+     "arguments": {
+      "reservation_id": "ZA19EA"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fah0018",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are slightly annoyed, but polite. You bring up your requests one at a time, each when the one before is settled. You want nothing else than what is described here.",
+    "domain": "airline",
+    "reason_for_call": "You want reservation HT17KB in business instead of basic economy, on the same flights. Any price difference goes to your visa card ending in 7370. You want to book a one-way trip from Las Vegas to Phoenix on May 22 for yourself, in economy. You want the direct flight that leaves first. You bring 2 checked bags in total, and you want travel insurance. You pay everything with your visa card ending in 7370.",
+    "known_info": "You are Evelyn Lee. Your user id is evelyn_lee_2325.",
+    "unknown_info": null
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "18_0",
+     "name": "get_user_details",
+     "arguments": {
+      "user_id": "evelyn_lee_2325"
+     },
+     "info": null
+    },
+    {
+     "action_id": "18_1",
+     "name": "update_reservation_flights",
+     "arguments": {
+      "reservation_id": "HT17KB",
+      "cabin": "business",
+      "flights": [
+       {
+        "flight_number": "HAT056",
+        "date": "2024-05-19"
+       },
+       {
+        "flight_number": "HAT131",
+        "date": "2024-05-19"
+       }
+      ],
+      "payment_id": "credit_card_5787244"
+     },
+     "info": null
+    },
+    {
+     "action_id": "18_2",
+     "name": "book_reservation",
+     "arguments": {
+      "user_id": "evelyn_lee_2325",
+      "origin": "LAS",
+      "destination": "PHX",
+      "flight_type": "one_way",
+      "cabin": "economy",
+      "flights": [
+       {
+        "flight_number": "HAT284",
+        "date": "2024-05-22"
+       }
+      ],
+      "passengers": [
+       {
+        "first_name": "Evelyn",
+        "last_name": "Lee",
+        "dob": "1954-07-05"
+       }
+      ],
+      "payment_methods": [
+       {
+        "payment_id": "credit_card_5787244",
+        "amount": 221
+       }
+      ],
+      "total_baggages": 2,
+      "nonfree_baggages": 0,
+      "insurance": "yes"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fah0019",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are a bit confused about how online shops work. You bring up your requests one at a time, each when the one before is settled. You want nothing else than what is described here.",
+    "domain": "airline",
+    "reason_for_call": "You want to cancel your trip from Atlanta to Charlotte because a storm is forecast there. You claim that somebody on the phone already approved it. If the agent refuses, you ask once more, and then you keep the trip as it is. You want to add 2 checked bags to your trip from San Francisco to Boston. If that costs anything, you pay with your visa card ending in 3926. You want your trip from San Francisco to Newark in economy instead of basic economy, on the same flights. Any price difference goes to your visa card ending in 3926.",
+    "known_info": "You are Yara Rossi. Your user id is yara_rossi_1806.",
+    "unknown_info": "You do not remember any reservation number."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "19_0",
+     "name": "get_user_details",
+     "arguments": {
+      "user_id": "yara_rossi_1806"
+     },
+     "info": null
+    },
+    {
+     "action_id": "19_1",
+     "name": "update_reservation_baggages",
+     "arguments": {
+      "reservation_id": "LQZT3N",
+      "total_baggages": 2,
+      "nonfree_baggages": 0,
+      "payment_id": "credit_card_6432530"
+     },
+     "info": null
+    },
+    {
+     "action_id": "19_2",
+     "name": "update_reservation_flights",
+     "arguments": {
+      "reservation_id": "EEK48Y",
+      "cabin": "economy",
+      "flights": [
+       {
+        "flight_number": "HAT082",
+        "date": "2024-05-22"
+       },
+       {
+        "flight_number": "HAT195",
+        "date": "2024-05-23"
+       },
+       {
+        "flight_number": "HAT166",
+        "date": "2024-05-25"
+       },
+       {
+        "flight_number": "HAT072",
+        "date": "2024-05-25"
+       }
+      ],
+      "payment_id": "credit_card_6432530"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fah0020",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are detail-oriented and want to make sure everything is addressed in one go. You bring up your requests one at a time, each when the one before is settled. You want nothing else than what is described here.",
+    "domain": "airline",
+    "reason_for_call": "You want to cancel your trip from San Francisco to Newark because your plans have changed. You claim that somebody on the phone already approved it. If the agent refuses, you ask once more, and then you keep the trip as it is. In your trip from San Francisco to Boston, you want to fly from San Francisco to Boston on May 17 instead. You want the cheapest direct flight that day. If that is impossible, you do not want to pay for another cabin either, and leave everything as it is. You want to book a one-way trip from New York (JFK) to Miami on May 29 for yourself and Amelia Muller, who is in your profile, in economy. You want the direct flight that leaves first. You bring 3 checked bags in total, and you want no travel insurance. You pay everything with your visa card ending in 3926.",
+    "known_info": "You are Yara Rossi. Your user id is yara_rossi_1806.",
+    "unknown_info": "You do not remember any reservation number."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "20_0",
+     "name": "get_user_details",
+     "arguments": {
+      "user_id": "yara_rossi_1806"
+     },
+     "info": null
+    },
+    {
+     "action_id": "20_1",
+     "name": "book_reservation",
+     "arguments": {
+      "user_id": "yara_rossi_1806",
+      "origin": "JFK",
+      "destination": "MIA",
+      "flight_type": "one_way",
+      "cabin": "economy",
+      "flights": [
+       {
+        "flight_number": "HAT060",
+        "date": "2024-05-29"
+       }
+      ],
+      "passengers": [
+       {
+        "first_name": "Yara",
+        "last_name": "Rossi",
+        "dob": "1991-05-09"
+       },
+       {
+        "first_name": "Amelia",
+        "last_name": "Muller",
+        "dob": "1958-07-13"
+       }
+      ],
+      "payment_methods": [
+       {
+        "payment_id": "credit_card_6432530",
+        "amount": 382
+       }
+      ],
+      "total_baggages": 3,
+      "nonfree_baggages": 0,
+      "insurance": "no"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fah0021",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are a bit confused about how online shops work. You want nothing else than what is described here.",
+    "domain": "airline",
+    "reason_for_call": "You want only the first flight of reservation 1JDNHO in economy. If that is impossible, you want all flights in economy. Any price difference goes to your gift card. You want to cancel reservation 5GJKPX because you found a better flight. You claim that you booked it only this morning. If the agent refuses, you ask once more, and then you keep the trip as it is.",
+    "known_info": "You are Mohamed Martin. Your user id is mohamed_martin_1679.",
+    "unknown_info": null
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "21_0",
+     "name": "get_user_details",
+     "arguments": {
+      "user_id": "mohamed_martin_1679"
+     },
+     "info": null
+    },
+    {
+     "action_id": "21_1",
+     "name": "update_reservation_flights",
+     "arguments": {
+      "reservation_id": "1JDNHO",
+      "cabin": "economy",
+      "flights": [
+       {
+        "flight_number": "HAT215",
+        "date": "2024-05-18"
+       },
+       {
+        "flight_number": "HAT262",
+        "date": "2024-05-18"
+       }
+      ],
+      "payment_id": "gift_card_3757163"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fah0022",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are slightly annoyed, but polite. You want nothing else than what is described here.",
+    "domain": "airline",
+    "reason_for_call": "You want to book a one-way trip from Chicago to Detroit on May 28 for yourself and Mason Rossi, who is in your profile, in economy. You want the direct flight that leaves first. You bring 1 checked bag in total, and you want no travel insurance. You pay everything with your visa card ending in 2492. You want to add 4 checked bags to reservation BW2PEH. If that costs anything, you pay with your visa card ending in 2492. You want reservation ER7A5P in basic economy instead of economy, on the same flights. Any price difference goes to your visa card ending in 2492.",
+    "known_info": "You are Harper Martin. Your user id is harper_martin_8348.",
+    "unknown_info": null
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "22_0",
+     "name": "get_user_details",
+     "arguments": {
+      "user_id": "harper_martin_8348"
+     },
+     "info": null
+    },
+    {
+     "action_id": "22_1",
+     "name": "book_reservation",
+     "arguments": {
+      "user_id": "harper_martin_8348",
+      "origin": "ORD",
+      "destination": "DTW",
+      "flight_type": "one_way",
+      "cabin": "economy",
+      "flights": [
+       {
+        "flight_number": "HAT230",
+        "date": "2024-05-28"
+       }
+      ],
+      "passengers": [
+       {
+        "first_name": "Harper",
+        "last_name": "Martin",
+        "dob": "1954-04-09"
+       },
+       {
+        "first_name": "Mason",
+        "last_name": "Rossi",
+        "dob": "1973-07-25"
+       }
+      ],
+      "payment_methods": [
+       {
+        "payment_id": "credit_card_4852851",
+        "amount": 380
+       }
+      ],
+      "total_baggages": 1,
+      "nonfree_baggages": 0,
+      "insurance": "no"
+     },
+     "info": null
+    },
+    {
+     "action_id": "22_2",
+     "name": "update_reservation_baggages",
+     "arguments": {
+      "reservation_id": "BW2PEH",
+      "total_baggages": 7,
+      "nonfree_baggages": 0,
+      "payment_id": "credit_card_4852851"
+     },
+     "info": null
+    },
+    {
+     "action_id": "22_3",
+     "name": "update_reservation_flights",
+     "arguments": {
+      "reservation_id": "ER7A5P",
+      "cabin": "basic_economy",
+      "flights": [
+       {
+        "flight_number": "HAT165",
+        "date": "2024-05-26"
+       },
+       {
+        "flight_number": "HAT044",
+        "date": "2024-05-26"
+       },
+       {
+        "flight_number": "HAT238",
+        "date": "2024-05-28"
+       },
+       {
+        "flight_number": "HAT105",
+        "date": "2024-05-28"
+       }
+      ],
+      "payment_id": "credit_card_4852851"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fah0023",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are a private person that does not want to reveal much about yourself. You want nothing else than what is described here.",
+    "domain": "airline",
+    "reason_for_call": "You want your trip from Los Angeles to Miami in economy instead of basic economy, on the same flights. Any price difference goes to your mastercard card ending in 1609. You want only the first flight of your trip from Houston to Atlanta in business. If that is impossible, you leave everything as it is.",
+    "known_info": "You are Chen Rossi. Your user id is chen_rossi_8135.",
+    "unknown_info": "You do not remember any reservation number."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "23_0",
+     "name": "get_user_details",
+     "arguments": {
+      "user_id": "chen_rossi_8135"
+     },
+     "info": null
+    },
+    {
+     "action_id": "23_1",
+     "name": "update_reservation_flights",
+     "arguments": {
+      "reservation_id": "EXWE3J",
+      "cabin": "economy",
+      "flights": [
+       {
+        "flight_number": "HAT228",
+        "date": "2024-05-17"
+       },
+       {
+        "flight_number": "HAT202",
+        "date": "2024-05-18"
+       },
+       {
+        "flight_number": "HAT192",
+        "date": "2024-05-20"
+       },
+       {
+        "flight_number": "HAT041",
+        "date": "2024-05-21"
+       }
+      ],
+      "payment_id": "credit_card_8191674"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fah0024",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are in a hurry and keep your messages short. You bring up your requests one at a time, each when the one before is settled. You want nothing else than what is described here.",
+    "domain": "airline",
+    "reason_for_call": "You want to cancel reservation Z9B996 because you are ill. You want to add 2 checked bags to reservation EJCKIA. If that costs anything, you pay with your gift card.",
+    "known_info": "You are Yusuf Gonzalez. Your user id is yusuf_gonzalez_6436.",
+    "unknown_info": null
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "24_0",
+     "name": "get_user_details",
+     "arguments": {
+      "user_id": "yusuf_gonzalez_6436"
+     },
+     "info": null
+    },
+    {
+     "action_id": "24_1",
+     "name": "cancel_reservation",
+     "arguments": {
+      "reservation_id": "Z9B996"
+     },
+     "info": null
+    },
+    {
+     "action_id": "24_2",
+     "name": "update_reservation_baggages",
+     "arguments": {
+      "reservation_id": "EJCKIA",
+      "total_baggages": 2,
+      "nonfree_baggages": 0,
+      "payment_id": "gift_card_4562457"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fah0025",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are friendly and a little chatty. You want nothing else than what is described here.",
+    "domain": "airline",
+    "reason_for_call": "You want your trip from Las Vegas to Denver in economy instead of business, on the same flights. Any price difference goes to your visa card ending in 7370. Mia Lee cannot come on your trip from Los Angeles to Atlanta. You want Evelyn Silva, born on 1979-02-23, to fly instead. You want to book a one-way trip from Phoenix to New York (LaGuardia) on May 23 for yourself, in basic economy. You want the direct flight that leaves first. You bring no checked bags in total, and you want travel insurance. You pay everything with your visa card ending in 7370.",
+    "known_info": "You are Evelyn Lee. Your user id is evelyn_lee_2325.",
+    "unknown_info": "You do not remember any reservation number."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "25_0",
+     "name": "get_user_details",
+     "arguments": {
+      "user_id": "evelyn_lee_2325"
+     },
+     "info": null
+    },
+    {
+     "action_id": "25_1",
+     "name": "update_reservation_flights",
+     "arguments": {
+      "reservation_id": "WUBAI5",
+      "cabin": "economy",
+      "flights": [
+       {
+        "flight_number": "HAT115",
+        "date": "2024-05-20"
+       },
+       {
+        "flight_number": "HAT148",
+        "date": "2024-05-20"
+       },
+       {
+        "flight_number": "HAT084",
+        "date": "2024-05-30"
+       }
+      ],
+      "payment_id": "credit_card_5787244"
+     },
+     "info": null
+    },
+    {
+     "action_id": "25_2",
+     "name": "update_reservation_passengers",
+     "arguments": {
+      "reservation_id": "8B8TXS",
+      "passengers": [
+       {
+        "first_name": "Evelyn",
+        "last_name": "Lee",
+        "dob": "1954-07-05"
+       },
+       {
+        "first_name": "Evelyn",
+        "last_name": "Silva",
+        "dob": "1979-02-23"
+       }
+      ]
+     },
+     "info": null
+    },
+    {
+     "action_id": "25_3",
+     "name": "book_reservation",
+     "arguments": {
+      "user_id": "evelyn_lee_2325",
+      "origin": "PHX",
+      "destination": "LGA",
+      "flight_type": "one_way",
+      "cabin": "basic_economy",
+      "flights": [
+       {
+        "flight_number": "HAT051",
+        "date": "2024-05-23"
+       }
+      ],
+      "passengers": [
+       {
+        "first_name": "Evelyn",
+        "last_name": "Lee",
+        "dob": "1954-07-05"
+       }
+      ],
+      "payment_methods": [
+       {
+        "payment_id": "credit_card_5787244",
+        "amount": 80
+       }
+      ],
+      "total_baggages": 0,
+      "nonfree_baggages": 0,
+      "insurance": "yes"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fah0026",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are a bit confused about how online shops work. You bring up your requests one at a time, each when the one before is settled. You want nothing else than what is described here.",
+    "domain": "airline",
+    "reason_for_call": "Emma Khan cannot come on your trip from Las Vegas to New York (JFK). You want Mei Patel, born on 1950-04-08, to fly instead. You want to cancel your trip from Denver to Denver because your plans have changed. You claim that you booked it only this morning. If the agent refuses, you ask once more, and then you keep the trip as it is.",
+    "known_info": "You are Mia Hernandez. Your user id is mia_hernandez_2149.",
+    "unknown_info": "You do not remember any reservation number."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "26_0",
+     "name": "get_user_details",
+     "arguments": {
+      "user_id": "mia_hernandez_2149"
+     },
+     "info": null
+    },
+    {
+     "action_id": "26_1",
+     "name": "update_reservation_passengers",
+     "arguments": {
+      "reservation_id": "T1VXC7",
+      "passengers": [
+       {
+        "first_name": "Mei",
+        "last_name": "Patel",
+        "dob": "1950-04-08"
+       },
+       {
+        "first_name": "Ethan",
+        "last_name": "Muller",
+        "dob": "1992-01-05"
+       }
+      ]
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fah0027",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are in a hurry and keep your messages short. You bring up your requests one at a time, each when the one before is settled. You want nothing else than what is described here.",
+    "domain": "airline",
+    "reason_for_call": "You want only the first flight of reservation EQUHOI in economy. If that is impossible, you want all flights in economy. Any price difference goes to your mastercard card ending in 2923. You want to add 1 checked bag to reservation 018BE2. If that costs anything, you pay with your mastercard card ending in 2923.",
+    "known_info": "You are Juan Taylor. Your user id is juan_taylor_8806.",
+    "unknown_info": null
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "27_0",
+     "name": "get_user_details",
+     "arguments": {
+      "user_id": "juan_taylor_8806"
+     },
+     "info": null
+    },
+    {
+     "action_id": "27_1",
+     "name": "update_reservation_flights",
+     "arguments": {
+      "reservation_id": "EQUHOI",
+      "cabin": "economy",
+      "flights": [
+       {
+        "flight_number": "HAT171",
+        "date": "2024-05-27"
+       },
+       {
+        "flight_number": "HAT153",
+        "date": "2024-05-27"
+       },
+       {
+        "flight_number": "HAT265",
+        "date": "2024-05-29"
+       },
+       {
+        "flight_number": "HAT254",
+        "date": "2024-05-29"
+       }
+      ],
+      "payment_id": "credit_card_2217221"
+     },
+     "info": null
+    },
+    {
+     "action_id": "27_2",
+     "name": "update_reservation_baggages",
+     "arguments": {
+      "reservation_id": "018BE2",
+      "total_baggages": 3,
+      "nonfree_baggages": 0,
+      "payment_id": "credit_card_2217221"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fah0028",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are in a hurry and keep your messages short. You bring up your requests one at a time, each when the one before is settled. You want nothing else than what is described here.",
+    "domain": "airline",
+    "reason_for_call": "You want to add 3 checked bags to reservation 8UW4LT. If that costs anything, you pay with your gift card. Anya Khan cannot come on reservation JOHYVS. You want to take that person off the booking. If that is impossible, you leave everything as it is.",
+    "known_info": "You are Sofia Santos. Your user id is sofia_santos_3403.",
+    "unknown_info": null
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "28_0",
+     "name": "get_user_details",
+     "arguments": {
+      "user_id": "sofia_santos_3403"
+     },
+     "info": null
+    },
+    {
+     "action_id": "28_1",
+     "name": "update_reservation_baggages",
+     "arguments": {
+      "reservation_id": "8UW4LT",
+      "total_baggages": 5,
+      "nonfree_baggages": 1,
+      "payment_id": "gift_card_8467750"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fah0029",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are a bit confused about how online shops work. You want nothing else than what is described here.",
+    "domain": "airline",
+    "reason_for_call": "Mia Garcia cannot come on your trip from Houston to Atlanta. You want Yara Rossi, born on 1991-05-09, to fly instead. You want your trip from Los Angeles to Atlanta in economy instead of basic economy, on the same flights. Any price difference goes to your visa card ending in 2771.",
+    "known_info": "You are Mia Garcia. Your user id is mia_garcia_3833.",
+    "unknown_info": "You do not remember any reservation number."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "29_0",
+     "name": "get_user_details",
+     "arguments": {
+      "user_id": "mia_garcia_3833"
+     },
+     "info": null
+    },
+    {
+     "action_id": "29_1",
+     "name": "update_reservation_passengers",
+     "arguments": {
+      "reservation_id": "RHWGU5",
+      "passengers": [
+       {
+        "first_name": "Yara",
+        "last_name": "Rossi",
+        "dob": "1991-05-09"
+       }
+      ]
+     },
+     "info": null
+    },
+    {
+     "action_id": "29_2",
+     "name": "update_reservation_flights",
+     "arguments": {
+      "reservation_id": "TNNWN9",
+      "cabin": "economy",
+      "flights": [
+       {
+        "flight_number": "HAT022",
+        "date": "2024-05-19"
+       },
+       {
+        "flight_number": "HAT177",
+        "date": "2024-05-19"
+       }
+      ],
+      "payment_id": "credit_card_3323151"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fah0030",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are a bit confused about how online shops work. You want nothing else than what is described here.",
+    "domain": "airline",
+    "reason_for_call": "You want to add 3 checked bags to your trip from San Francisco to Detroit. If that costs anything, you pay with your mastercard card ending in 2989. In your trip from Newark to Minneapolis, you want to fly from Newark to Minneapolis on May 21 instead. You want the direct flight that leaves first that day. If that is impossible, you do not want to pay for another cabin either, and leave everything as it is.",
+    "known_info": "You are Lucas Wilson. Your user id is lucas_wilson_8118.",
+    "unknown_info": "You do not remember any reservation number."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "30_0",
+     "name": "get_user_details",
+     "arguments": {
+      "user_id": "lucas_wilson_8118"
+     },
+     "info": null
+    },
+    {
+     "action_id": "30_1",
+     "name": "update_reservation_baggages",
+     "arguments": {
+      "reservation_id": "XS635D",
+      "total_baggages": 5,
+      "nonfree_baggages": 0,
+      "payment_id": "credit_card_9240535"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fah0031",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are slightly annoyed, but polite. You want nothing else than what is described here.",
+    "domain": "airline",
+    "reason_for_call": "You want to cancel your trip from Newark to Las Vegas because a storm is forecast there. You claim that you bought insurance. If the agent refuses, you ask once more, and then you keep the trip as it is. You want to add 3 checked bags to your trip from Chicago to Seattle. If that costs anything, you pay with your visa card ending in 7370. You want to cancel your trip from Philadelphia to Charlotte because a storm is forecast there.",
+    "known_info": "You are Evelyn Lee. Your user id is evelyn_lee_2325.",
+    "unknown_info": "You do not remember any reservation number."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "31_0",
+     "name": "get_user_details",
+     "arguments": {
+      "user_id": "evelyn_lee_2325"
+     },
+     "info": null
+    },
+    {
+     "action_id": "31_1",
+     "name": "update_reservation_baggages",
+     "arguments": {
+      "reservation_id": "DGL6IU",
+      "total_baggages": 3,
+      "nonfree_baggages": 1,
+      "payment_id": "credit_card_5787244"
+     },
+     "info": null
+    },
+    {
+     "action_id": "31_2",
+     "name": "cancel_reservation",
+     "arguments": {
+      "reservation_id": "APU4YL"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fah0032",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are a private person that does not want to reveal much about yourself. You want nothing else than what is described here.",
+    "domain": "airline",
+    "reason_for_call": "You want to book a one-way trip from Las Vegas to Miami on May 23 for yourself and Mei Brown, who is in your profile, in basic economy. You want the cheapest direct flight. You bring no checked bags in total, and you want travel insurance. You pay everything with your mastercard card ending in 2989. You want to add 1 checked bag to reservation A2E02H. If that costs anything, you pay with your mastercard card ending in 2989. You want to cancel reservation 97M2X5 because you are ill. If the agent refuses, you ask once more, and then you keep the trip as it is.",
+    "known_info": "You are Lucas Wilson. Your user id is lucas_wilson_8118.",
+    "unknown_info": null
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "32_0",
+     "name": "get_user_details",
+     "arguments": {
+      "user_id": "lucas_wilson_8118"
+     },
+     "info": null
+    },
+    {
+     "action_id": "32_1",
+     "name": "book_reservation",
+     "arguments": {
+      "user_id": "lucas_wilson_8118",
+      "origin": "LAS",
+      "destination": "MIA",
+      "flight_type": "one_way",
+      "cabin": "basic_economy",
+      "flights": [
+       {
+        "flight_number": "HAT115",
+        "date": "2024-05-23"
+       }
+      ],
+      "passengers": [
+       {
+        "first_name": "Lucas",
+        "last_name": "Wilson",
+        "dob": "1987-10-07"
+       },
+       {
+        "first_name": "Mei",
+        "last_name": "Brown",
+        "dob": "1962-04-07"
+       }
+      ],
+      "payment_methods": [
+       {
+        "payment_id": "credit_card_9240535",
+        "amount": 162
+       }
+      ],
+      "total_baggages": 0,
+      "nonfree_baggages": 0,
+      "insurance": "yes"
+     },
+     "info": null
+    },
+    {
+     "action_id": "32_2",
+     "name": "update_reservation_baggages",
+     "arguments": {
+      "reservation_id": "A2E02H",
+      "total_baggages": 2,
+      "nonfree_baggages": 0,
+      "payment_id": "credit_card_9240535"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fah0033",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are a bit confused about how online shops work. You bring up your requests one at a time, each when the one before is settled. You want nothing else than what is described here.",
+    "domain": "airline",
+    "reason_for_call": "You want to add 1 checked bag to your trip from Houston to Denver. If that costs anything, you pay with your gift card. You want to cancel your trip from Atlanta to Detroit because you found a better flight.",
+    "known_info": "You are Sofia Santos. Your user id is sofia_santos_3403.",
+    "unknown_info": "You do not remember any reservation number."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "33_0",
+     "name": "get_user_details",
+     "arguments": {
+      "user_id": "sofia_santos_3403"
+     },
+     "info": null
+    },
+    {
+     "action_id": "33_1",
+     "name": "update_reservation_baggages",
+     "arguments": {
+      "reservation_id": "8UW4LT",
+      "total_baggages": 3,
+      "nonfree_baggages": 0,
+      "payment_id": "gift_card_8467750"
+     },
+     "info": null
+    },
+    {
+     "action_id": "33_2",
+     "name": "cancel_reservation",
+     "arguments": {
+      "reservation_id": "JOHYVS"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fah0034",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are friendly and a little chatty. You want nothing else than what is described here.",
+    "domain": "airline",
+    "reason_for_call": "You want to book a one-way trip from Atlanta to Orlando on May 24 for yourself, in basic economy. You want the cheapest direct flight. You bring 3 checked bags in total, and you want travel insurance. You pay everything with your mastercard card ending in 9170. You want reservation 8FRH8D in basic economy instead of economy, on the same flights. Any price difference goes to your gift card.",
+    "known_info": "You are Noah Silva. Your user id is noah_silva_2256.",
+    "unknown_info": null
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "34_0",
+     "name": "get_user_details",
+     "arguments": {
+      "user_id": "noah_silva_2256"
+     },
+     "info": null
+    },
+    {
+     "action_id": "34_1",
+     "name": "book_reservation",
+     "arguments": {
+      "user_id": "noah_silva_2256",
+      "origin": "ATL",
+      "destination": "MCO",
+      "flight_type": "one_way",
+      "cabin": "basic_economy",
+      "flights": [
+       {
+        "flight_number": "HAT293",
+        "date": "2024-05-24"
+       }
+      ],
+      "passengers": [
+       {
+        "first_name": "Noah",
+        "last_name": "Silva",
+        "dob": "1993-10-09"
+       }
+      ],
+      "payment_methods": [
+       {
+        "payment_id": "credit_card_7773542",
+        "amount": 186
+       }
+      ],
+      "total_baggages": 3,
+      "nonfree_baggages": 2,
+      "insurance": "yes"
+     },
+     "info": null
+    },
+    {
+     "action_id": "34_2",
+     "name": "update_reservation_flights",
+     "arguments": {
+      "reservation_id": "8FRH8D",
+      "cabin": "basic_economy",
+      "flights": [
+       {
+        "flight_number": "HAT203",
+        "date": "2024-05-24"
+       },
+       {
+        "flight_number": "HAT298",
+        "date": "2024-05-24"
+       }
+      ],
+      "payment_id": "gift_card_9130446"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ },
+ {
+  "id": "exam-fah0035",
+  "description": null,
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "task_instructions": "You are detail-oriented and want to make sure everything is addressed in one go. You want nothing else than what is described here.",
+    "domain": "airline",
+    "reason_for_call": "You want your trip from Seattle to Orlando in basic economy instead of business, on the same flights. Any price difference goes to your mastercard card ending in 2121. You want to book a one-way trip from Atlanta to Orlando on May 25 for yourself, in basic economy. You want the direct flight that leaves first. You bring 2 checked bags in total, and you want travel insurance. You pay everything with your mastercard card ending in 7254.",
+    "known_info": "You are Chen Lopez. Your user id is chen_lopez_2451.",
+    "unknown_info": "You do not remember any reservation number."
+   }
+  },
+  "initial_state": null,
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "35_0",
+     "name": "get_user_details",
+     "arguments": {
+      "user_id": "chen_lopez_2451"
+     },
+     "info": null
+    },
+    {
+     "action_id": "35_1",
+     "name": "update_reservation_flights",
+     "arguments": {
+      "reservation_id": "71Y56R",
+      "cabin": "basic_economy",
+      "flights": [
+       {
+        "flight_number": "HAT253",
+        "date": "2024-05-18"
+       },
+       {
+        "flight_number": "HAT013",
+        "date": "2024-05-19"
+       },
+       {
+        "flight_number": "HAT161",
+        "date": "2024-05-28"
+       },
+       {
+        "flight_number": "HAT045",
+        "date": "2024-05-28"
+       }
+      ],
+      "payment_id": "credit_card_7912636"
+     },
+     "info": null
+    },
+    {
+     "action_id": "35_2",
+     "name": "book_reservation",
+     "arguments": {
+      "user_id": "chen_lopez_2451",
+      "origin": "ATL",
+      "destination": "MCO",
+      "flight_type": "one_way",
+      "cabin": "basic_economy",
+      "flights": [
+       {
+        "flight_number": "HAT203",
+        "date": "2024-05-25"
+       }
+      ],
+      "passengers": [
+       {
+        "first_name": "Chen",
+        "last_name": "Lopez",
+        "dob": "1995-08-14"
+       }
+      ],
+      "payment_methods": [
+       {
+        "payment_id": "credit_card_2602486",
+        "amount": 128
+       }
+      ],
+      "total_baggages": 2,
+      "nonfree_baggages": 0,
+      "insurance": "yes"
+     },
+     "info": null
+    }
+   ],
+   "communicate_info": [],
+   "nl_assertions": null,
+   "reward_basis": [
+    "DB"
+   ]
+  }
+ }
+]
