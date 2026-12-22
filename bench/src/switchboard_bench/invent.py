@@ -11,6 +11,7 @@ whose answer does not work there is thrown away. Customers who occur in a test o
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import random
 import re
@@ -521,6 +522,11 @@ def invent(db: dict, user_id: str, rng: random.Random, domain: str = "retail", h
     }
 
 
+def for_exam(user_id: str) -> bool:
+    """Every fifth customer is kept for the exam. No model learns from a conversation with one of them."""
+    return int(hashlib.sha256(f"exam/{user_id}".encode()).hexdigest(), 16) % 5 == 0
+
+
 def mentioned(tasks: list[dict], db: dict) -> set[str]:
     """Customers who occur in a task, by id, by name, or by one of their orders or reservations."""
     text = json.dumps(tasks)
@@ -542,6 +548,8 @@ def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--domain", choices=["retail", "airline"], default="retail")
     p.add_argument("--hard", action="store_true", help="more requests for each customer, and more ways to get them wrong")
+    p.add_argument("--exam", action="store_true", help="tasks for the exam, with customers that no practice task has")
+    p.add_argument("--label", default="", help="goes into the ids, to tell apart sets made with different seeds")
     p.add_argument("--count", type=int, default=400)
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--out", type=Path, required=True)
@@ -549,8 +557,8 @@ def main() -> None:
     folder = DATA / "tau2" / "domains" / a.domain
     db = json.loads((folder / "db.json").read_text())
     kept_apart = {*task_ids(DATA, a.domain, "test"), *task_ids(DATA, a.domain, "dev")}
-    reserved = mentioned([t for t in json.loads((folder / "tasks.json").read_text()) if t["id"] in kept_apart], db)
-    users = sorted(set(db["users"]) - reserved)
+    reserved = mentioned([t for t in json.loads((folder / "tasks.json").read_text()) if a.exam or t["id"] in kept_apart], db)
+    users = sorted(u for u in set(db["users"]) - reserved if for_exam(u) == a.exam)
     rng = random.Random(a.seed)
     tasks, thrown_away = [], 0
     while len(tasks) < a.count:
@@ -568,7 +576,7 @@ def main() -> None:
         criteria = {"actions": actions, "communicate_info": [], "nl_assertions": None, "reward_basis": ["DB"]}
         tasks.append(
             {
-                "id": f"new-{'' if a.domain == 'retail' else 'a'}{'h' if a.hard else ''}{len(tasks):04d}",
+                "id": f"{'exam' if a.exam else 'new'}-{a.label}{'' if a.domain == 'retail' else 'a'}{'h' if a.hard else ''}{len(tasks):04d}",
                 "description": None,
                 **draw,
                 "initial_state": None,

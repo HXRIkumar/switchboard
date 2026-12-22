@@ -130,7 +130,7 @@ def run_one(a: argparse.Namespace) -> None:
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--name", required=True)
-    p.add_argument("--agent", choices=["llm_agent", "switchboard", "prompt_only"], required=True)
+    p.add_argument("--agent", choices=["llm_agent", "switchboard", "prompt_only", "coached"], required=True)
     p.add_argument("--split", choices=["dev", "train", "test", "invented"], required=True)
     p.add_argument("--invented", type=Path, nargs="+", default=[WORK / "invented-retail.json"], help="files made by switchboard_bench.invent")
     p.add_argument("--domain", choices=[*DOMAINS, "all"], default="all")
@@ -151,8 +151,10 @@ def main() -> None:
     p.add_argument("--concurrency", type=int, default=10, help="conversations at once, per domain")
     p.add_argument("--cap", type=float, default=9.0, help="total USD across all runs; nothing is sent beyond it")
     a = p.parse_args()
-    if a.self_contained and (not a.api_base or a.split == "test"):
-        p.error("--self-contained is for making training data with a served model, never for the test split")
+    if a.self_contained and (not (a.api_base or a.customer_api_base) or a.split == "test"):
+        p.error("--self-contained is for practice and exams with an open customer, never for the test split")
+    if a.agent == "coached" and a.split not in ("train", "invented"):
+        p.error("the coached agent knows the answers, so it only holds conversations to learn from")
     if a.customer_api_base and not a.self_contained:
         p.error("--customer-api-base is only used with --self-contained")
     if a.tasks and a.split == "test":
