@@ -146,7 +146,10 @@ def grader(model: Any, share: float) -> Handler:
         reason = why_grade(event, share)
         if reason is None or conn.execute("SELECT 1 FROM verdicts WHERE turn_id = %s", (event["id"],)).fetchone():
             return
-        record = SimpleNamespace(passages=event["passages"], tool_calls=event["tool_calls"], reply=event["reply"])
+        evidence = event["tool_calls"]
+        if event["queue"]:  # without this, "a specialist has your case" looks made up
+            evidence = [*evidence, {"tool": "hand_over", "data": {"handed_to_a_specialist": True, "queue": event["queue"]}, "error": None}]
+        record = SimpleNamespace(passages=event["passages"], tool_calls=evidence, reply=event["reply"])
         claims = runner.run(judge_claims([record], SimpleNamespace(say=[event["message"]]), model))
         wrong = [c for c in claims if not c["supported"]]
         conn.execute(
