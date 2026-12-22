@@ -47,7 +47,8 @@ def measure(name: str) -> dict:
         if s.get("termination_reason") != "infrastructure_error" and ((s.get("reward_info") or {}).get("reward") or 0) < 1:
             expected = (tasks[s["domain"], str(s["task_id"])].get("evaluation_criteria") or {}).get("actions") or []
             failures[s["domain"]][classify(s, expected)] += 1
-    held = Counter(e["source"] for s in rows for m in s["messages"] for e in ((m.get("raw_data") or {}).get("guard") or {}).get("events", []))
+    turns = [g["events"] for s in rows for m in s["messages"] if (g := (m.get("raw_data") or {}).get("guard"))]
+    held = Counter(e["source"] for events in turns for e in events)
     ks = [k for k in (1, 2, 3, 4, 8) if k <= trials]
 
     def scores(selected: dict[str, list[bool]]) -> dict:
@@ -66,6 +67,7 @@ def measure(name: str) -> dict:
         "pass_hat_by_domain": {d: scores({t: a for t, a in by_task.items() if t.startswith(f"{d}/")}) for d in DOMAINS},
         "failures": {d: dict(c) for d, c in failures.items()},
         "calls_held_back": dict(held),
+        "turns": {"all": len(turns), "sent_as_first_written": sum(not events for events in turns)},
         "tool_calls": valid_calls(rows),
         "attempts": by_task,
     }
