@@ -52,7 +52,7 @@ and a written policy, and checks the database at the end. I did not write its ta
 | Failed by handing over to a person | 80 of 120 failures | 29 of 67 failures | |
 | Model cost of the agent, per conversation | $0.0013 | $0.0028 | 2.1x |
 
-Run once, at commit [`134e31e`](https://github.com/HXRIkumar/switchboard/tree/134e31e56a562bf9c2cb3ef6052cc876170b04bf).
+Run once, at commit [`676b679`](https://github.com/HXRIkumar/switchboard/tree/676b679d8f718c57d463a162f1150bf3bea56cef).
 <!-- BENCH:END -->
 
 This table is generated from [bench/results/test.json](bench/results/test.json), which keeps every
