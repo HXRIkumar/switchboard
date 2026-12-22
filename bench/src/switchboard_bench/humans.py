@@ -100,12 +100,13 @@ def read(answer: str) -> tuple[str, list[str]]:
 
 
 def judge(right: tuple[str, list[str]], answer: tuple[str, list[str]]) -> tuple[bool, bool]:
-    """Is it the action that the person took, and with the same details?"""
+    """Is it the action that the person took, and with the same details? They typed them into boxes in no fixed order, so the order
+    does not count."""
     same = right[0] == answer[0]
-    return same, same and (right[0] in NOT_COUNTED or list(right[1]) == list(answer[1]))
+    return same, same and (right[0] in NOT_COUNTED or sorted(right[1]) == sorted(answer[1]))
 
 
-def ask(a: argparse.Namespace, messages: list[dict]) -> tuple[str, dict]:
+def ask(a: argparse.Namespace, messages: list[dict]) -> tuple[str, dict, float]:
     body = {"model": a.model, "messages": messages, "max_tokens": 200}
     if a.effort:
         body = {"model": a.model, "messages": messages, "reasoning_effort": a.effort}
@@ -113,12 +114,13 @@ def ask(a: argparse.Namespace, messages: list[dict]) -> tuple[str, dict]:
         body |= {"temperature": 0, "chat_template_kwargs": {"enable_thinking": False}}
     headers = {"Content-Type": "application/json", "Authorization": f"Bearer {os.environ.get(a.key_env, 'none')}"}
     for attempt in range(6):
+        began = time.monotonic()
         try:
             with urllib.request.urlopen(
                 urllib.request.Request(f"{a.api_base}/chat/completions", json.dumps(body).encode(), headers), timeout=180
             ) as r:
                 got = json.loads(r.read())
-            return got["choices"][0]["message"]["content"] or "", got.get("usage") or {}
+            return got["choices"][0]["message"]["content"] or "", got.get("usage") or {}, time.monotonic() - began
         except OSError as e:
             if attempt == 5:
                 raise
@@ -164,17 +166,28 @@ def score(a: argparse.Namespace) -> None:
     with concurrent.futures.ThreadPoolExecutor(a.parallel) as pool:
         answers = list(pool.map(lambda p: ask(a, p[2]), points))
     results = []
-    for (chat, i, _, right), (answer, _) in zip(points, answers, strict=True):
+    for (chat, i, _, right), (answer, _, seconds) in zip(points, answers, strict=True):
         (action, values), (theirs, details) = read(right), read(answer)
         same, both = judge((action, values), (theirs, details))
-        results.append({"chat": chat, "step": i // 2, "right": [action, values], "answer": [theirs, details], "action": same, "both": both})
-    used = {k: sum(u.get(k) or 0 for _, u in answers) for k in ("prompt_tokens", "completion_tokens")}
-    used["cached_tokens"] = sum((u.get("prompt_tokens_details") or {}).get("cached_tokens") or 0 for _, u in answers)
+        results.append(
+            {
+                "chat": chat,
+                "step": i // 2,
+                "right": [action, values],
+                "answer": [theirs, details],
+                "action": same,
+                "both": both,
+                "seconds": round(seconds, 3),
+            }
+        )
+    used = {k: sum(u.get(k) or 0 for _, u, _ in answers) for k in ("prompt_tokens", "completion_tokens")}
+    used["cached_tokens"] = sum((u.get("prompt_tokens_details") or {}).get("cached_tokens") or 0 for _, u, _ in answers)
     usd = price(a.model, used)
     facts = {
         "model": a.name or a.model,
         "chats": len(rows),
         "points": len(results),
+        "seconds_p50": sorted(r["seconds"] for r in results)[len(results) // 2],
         "unreadable": sum(not r["answer"][0] for r in results),
         **used,
         "usd": round(usd, 4),

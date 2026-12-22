@@ -32,6 +32,7 @@ def test_details_that_nobody_could_know_are_not_counted():
     assert judge(("select-faq", ["boots_other_2"]), ("select-faq", ["boots_other_1"])) == (True, True)
     assert judge(("offer-refund", ["40"]), ("offer-refund", ["14"])) == (True, False)
     assert judge(("offer-refund", ["40"]), ("send-link", ["40"])) == (False, False)
+    assert judge(("verify-identity", ["ann", "15225"]), ("verify-identity", ["15225", "ann"])) == (True, True)  # no fixed order
 
 
 def test_models_are_compared_on_the_chats_both_answered(tmp_path):
