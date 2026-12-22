@@ -2,8 +2,8 @@
 
 # SWITCHBOARD
 
-**AI support agents give up too early. Switchboard makes them show that nothing is left to try**<br>
-before a customer is handed to a person.
+**A support agent that may hand a customer to a person only when the policy has nothing left to try.**<br>
+On 100 benchmark tasks it had not seen, it solved 83%, against 70% for a plain agent with the same model.
 
 [![CI](https://github.com/HXRIkumar/switchboard/actions/workflows/ci.yml/badge.svg)](https://github.com/HXRIkumar/switchboard/actions/workflows/ci.yml)
 ![Python 3.13](https://img.shields.io/badge/python-3.13-3776AB?logo=python&logoColor=white)
@@ -12,7 +12,7 @@ before a customer is handed to a person.
 ![Kubernetes](https://img.shields.io/badge/runs_on-Kubernetes-326CE5?logo=kubernetes&logoColor=white)
 [![MIT licence](https://img.shields.io/badge/licence-MIT-2ea44f)](LICENSE)
 
-[Results](#results-on-a-public-benchmark) · [How it works](#how-it-works) · [Quick start](#quick-start) · [Limits](#limits-read-before-trusting-a-number) · [Decisions](ADR.md)
+[Results](#results-on-a-public-benchmark) · [How it works](#how-it-works) · [Quick start](#quick-start) · [Limits](#limits-read-before-trusting-a-number) · [Not finished](#not-finished) · [Decisions](ADR.md)
 
 <img src="docs/images/gave-up.gif" width="880" alt="Two recorded conversations about slow mobile data. The single agent hands the customer to a person at 5.5 Mbps. Switchboard's hand-over is held back, it finds data saver and a VPN, and ends at 275 Mbps.">
 
@@ -20,22 +20,23 @@ before a customer is handed to a person.
 
 </div>
 
-## The problem
+## Why I built it
 
-I expected an AI support agent to fail by doing something wrong: cancelling the wrong order, inventing
-a refund. So I built checks for that, and they did not help. Then I read the failures.
+I expected a support agent to fail by doing something wrong, like cancelling the wrong order or
+inventing a refund. So I built checks for that first, and they did not help. Then I read the failures.
 
 On the 40 tasks I develop on, **40 of 41 failed telecom conversations ended the same way: the agent
 handed the customer to a person**. In the ones I read, the policy still had steps left to try. The
-agent looked careful and was just giving up.
+agent looked careful, but it was giving up.
 
-Switchboard holds every hand-over until a second reading of the policy finds nothing left to do. If
-there is a step left, the agent has to take it.
+So Switchboard holds every hand-over until a second reading of the policy finds nothing left to do. If a
+step is left, the agent has to try it. After 15 refusals it gets its way, so nobody is kept from a person
+for ever ([ADR.md](ADR.md#5-check-hand-overs-not-only-changes)).
 
 ## Results on a public benchmark
 
-[τ²-bench](https://github.com/sierra-research/tau2-bench) plays a customer, gives the agent real tools
-and a written policy, and checks the database afterwards. I did not write its tasks.
+[τ²-bench](https://github.com/sierra-research/tau2-bench) plays the customer, gives the agent real tools
+and a written policy, and checks the database at the end. I did not write its tasks.
 
 <!-- BENCH:START -->
 100 tasks neither agent had seen, 4 attempts each. Ranges are 95% intervals.
@@ -54,6 +55,9 @@ and a written policy, and checks the database afterwards. I did not write its ta
 Run once, at commit [`134e31e`](https://github.com/HXRIkumar/switchboard/tree/134e31e56a562bf9c2cb3ef6052cc876170b04bf).
 <!-- BENCH:END -->
 
+This table is generated from [bench/results/test.json](bench/results/test.json), which keeps every
+attempt. CI fails if the two disagree.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/test-consistency-dark.svg">
   <img src="docs/images/test-consistency-light.svg" width="800" alt="Share of tasks solved once and several times in a row, for both agents">
@@ -69,9 +73,9 @@ Run once, at commit [`134e31e`](https://github.com/HXRIkumar/switchboard/tree/13
 > leaderboard, because the simulated customer here is a cheaper model with [two extra
 > sentences](bench/src/switchboard_bench/customer.py) in its instructions. Both agents get the same one.
 
-**How the test was kept honest.** The benchmark has its own split. I tuned on 40 of its training tasks
+**How I kept the test honest.** The benchmark has its own split. I tuned on 40 of its training tasks
 and ran the 100 test tasks once, on a [tagged commit](https://github.com/HXRIkumar/switchboard/tree/agent-frozen).
-The targets were [written down before](PLAN.md#targets). Every attempt is in [bench/results](bench/results).
+The [targets](PLAN.md#targets) were written down before that run.
 
 ### How it got there
 
@@ -83,12 +87,14 @@ Three rounds on the 40 development tasks, two attempts each:
 | 2 | New instructions, a customer that keeps to its script better | 56.2% | 61.3% |
 | 3 | **Check every hand-over**, a customer that does not hang up early | 65.0% | **82.5%** |
 
-The customer changed between rounds, so compare within a row, not down a column.
+The customer changed between rounds, so compare within a row, not down a column. Round 3 is in
+[bench/results/dev.json](bench/results/dev.json), and round 1 is also in [ADR.md](ADR.md#5-check-hand-overs-not-only-changes).
+The runs of rounds 1 and 2 are not in the repository.
 
 ### Is it only a better prompt?
 
-No. Switchboard's instructions *without* its checks, on the same 100 test tasks, solve 67.0%. That is no
-better than the plain agent. The checks add 16 points to it (95% interval +9 to +24).
+No. Switchboard's instructions *without* its checks solve 67.0% of the same 100 test tasks, no better
+than the plain agent. The checks add 16 points to that (95% interval +9 to +24).
 
 | Solved (pass^1) | Single agent | Instructions only | With the checks |
 | --- | ---: | ---: | ---: |
@@ -97,8 +103,10 @@ better than the plain agent. The checks add 16 points to it (95% interval +9 to 
 | Telecom | 63.1% | 45.0% | **89.4%** |
 
 The table also shows where the checks are not worth their price. In retail and airline the instructions
-alone did as well, at less cost. The checks pay off where a problem takes many steps and an agent is
-tempted to stop. (Instructions only: 2 attempts per task instead of 4.)
+alone did as well, for less money. The checks pay off where a problem takes many steps and an agent is
+tempted to stop. All three runs are in [bench/results/test.json](bench/results/test.json). The
+instructions-only run has 2 attempts per task instead of 4. The 16 points and their interval come from the
+attempts in that file, with `paired_difference` in [stats.py](bench/src/switchboard_bench/stats.py).
 
 ## A small model that learned the job
 
@@ -147,6 +155,10 @@ solves as much of the benchmark as with GPT-6 Luna doing everything:
 The difference in solved tasks is +5.5 points (-0.3 to +11.3).
 <!-- SYSTEM:END -->
 
+The comparisons, the share it does alone and this table are generated from
+[bench/results/small-model.json](bench/results/small-model.json), and CI fails if they disagree. The other numbers here
+are in that file too, except the 20 minutes of training and the speed on the MacBook, which are in [docs/TRAINING.md](docs/TRAINING.md).
+
 Not everything worked. Training that 4B on whole conversations made it worse, by 11.5 points on the benchmark. How I trained the models,
 why I think that happened, and what the numbers do not show:
 **[How I trained a small model to do support work](docs/TRAINING.md)**.
@@ -158,29 +170,33 @@ why I think that happened, and what the numbers do not show:
   <img src="docs/images/architecture-light.svg" width="880" alt="The agent's changes and hand-overs pass checks and are held back with a reason, or allowed. The Conduit gateway asks a small model first and a large one if that is not good enough. Requests and turns go through Kafka to a meter and a grader, and reviewed replies become training data.">
 </picture>
 
-| Part | What it does | The result to know |
+| Part | What it does | Measured |
 | --- | --- | --- |
 | **[Checks](bench/src/switchboard_bench/agent.py)** | Code looks for invented ids and repeated changes. A second reading of the policy judges the rest | See above |
-| **[Conduit](https://github.com/HXRIkumar/LLM-Gateway)**, the gateway, in Go | Fallback, budgets that parallel requests cannot overspend, streaming, traces, small model first | Adds 1.7 ms (p50) and 6.0 ms (p95) to the first token with 64 users |
-| **[Feedback loop](src/switchboard/loop)** on Kafka | Meters every request, grades a sample of replies, queues doubtful ones for a person | Workers killed 15 times: 3,000 of 3,000 turns recorded once. The grader caught 47 of 50 planted errors, with 8 false alarms on 50 good replies |
-| **[Kubernetes](deploy/k8s)** | Scales model servers on requests in flight | 1.6 s to the first token became 0.1 s about 22 s after 32 users arrived |
+| **[Conduit](https://github.com/HXRIkumar/LLM-Gateway)**, the gateway, in Go | Fallback, budgets that parallel requests cannot overspend, streaming, traces, small model first | Adds 1.7 ms (p50) and 6.0 ms (p95) to the first token with 64 users ([its README](https://github.com/HXRIkumar/LLM-Gateway#measured)) |
+| **[Feedback loop](src/switchboard/loop)** on Kafka | Meters every request, grades a sample of replies, queues doubtful ones for a person | Workers killed 15 times, and all 3,000 turns were recorded once ([DESIGN.md](docs/DESIGN.md)). The grader flagged 47 of 50 planted errors, and 8 of 50 good replies ([live-grading.json](docs/results/live-grading.json)) |
+| **[Kubernetes](deploy/k8s)** | Scales model servers on requests in flight | 32 users arrived at one server and waited 1.6 s for the first token. About 22 s later 4 servers were ready, and they waited 0.1 s ([results](deploy/k8s/README.md#results)) |
 
-## What broke, and what it taught
+## What broke, and what it taught me
 
-- **A gateway that stopped politely failed 7 requests of 9,454.** It closed connections that clients had
-  kept open, just as they were sending on them. It now asks them to connect elsewhere first: 0 of 8,142.
+- **A gateway that stopped politely failed 7 of 9,454 requests.** It closed connections that clients had
+  kept open, just as they were sending on them. Now it asks them to connect elsewhere first: 0 of 8,142
+  failed ([deploy/k8s/README.md](deploy/k8s/README.md#results)).
 - **A simulated customer said "yes, please go ahead" and hung up** in the same message. No agent can win
-  that. The benchmark tells its voice customer not to; its text customer now hears the same.
+  that. The benchmark tells its voice customer not to; its text customer here now hears the same
+  ([customer.py](bench/src/switchboard_bench/customer.py)).
 - **The live grader handled one message and died.** Its tests used a stand-in judge. With a real one, each
-  message got a new event loop, and the model client only worked in the first.
+  message got a new event loop, and the model client only worked in the first
+  ([workers.py](src/switchboard/loop/workers.py)).
 - **The reviewer rejected correct actions** because other requests were still open. It now judges one
-  action at a time.
-- **The benchmark's own grader called a model that costs 50 times more** than the one I was testing. The
-  meter refuses any model it has no price for, and stopped it at the first call.
+  action at a time ([agent.py](bench/src/switchboard_bench/agent.py)).
+- **The benchmark's own grader called a model that costs 50 times more** than the one I was testing
+  ([meter.py](bench/src/switchboard_bench/meter.py)). The meter refuses any model it has no price for,
+  and it stopped that one at the first call.
 
 ## Quick start
 
-No API key is needed. A rule-based stand-in plays the model.
+No API key is needed: a [rule-based stand-in](src/switchboard/agents/stubs.py) plays the model.
 
 ```bash
 git clone https://github.com/HXRIkumar/switchboard.git && cd switchboard
@@ -200,7 +216,7 @@ export OPENAI_API_KEY=...                              # about half a cent per c
 uv run python -m switchboard_bench.run --name mine --agent switchboard --split dev --trials 2
 
 make loop-up && make loop-chaos                        # Kafka and PostgreSQL, then kill the workers at random
-make k8s-up && make k8s-load && make k8s-kill          # five minutes to set up; needs Docker with about 4 GB, k3d, kubectl
+make k8s-up && make k8s-load && make k8s-kill          # needs Docker with about 4 GB to spare, k3d and kubectl
 ```
 
 </details>
@@ -259,23 +275,42 @@ Finding the right policy, on 40 labelled questions (the method was chosen with t
 It answered 95% of the 40 questions the policies cover, and declined 100% of the 10 they do not.
 <!-- EVAL:END -->
 
+Generated from [data/evals/results](data/evals/results) by [report.py](src/switchboard/evals/report.py).
+CI fails if the two disagree.
+
 </details>
 
 ## Limits, read before trusting a number
 
 - **The gain comes from hand-overs, not from safer changes.** On the test tasks Switchboard made a wrong
-  change in 24 of 400 conversations, the single agent in 21. The review of changes did not pay off here.
-- **It is in one domain.** Telecom gained 26 points. In retail and airline the checks did not help: the same
-  instructions without them did as well.
-- **It costs twice as much and takes longer.** Each change and hand-over is read again by a model.
+  change in 24 of 400 conversations, the single agent in 21 ([test.json](bench/results/test.json)). The
+  review of changes did not pay off here.
+- **It helps in one domain.** Telecom gained 26 points. In retail and airline the same instructions
+  without the checks did as well.
+- **The agent costs about twice as much and takes longer.** Each change and hand-over is read again by a
+  model. The median conversation took 122 s, against 111 s for the single agent ([test.json](bench/results/test.json)).
 - **Fewer hand-overs is not always better.** The benchmark rewards solving. A real customer who asks for a
   person may simply deserve one, and a real policy should say so.
-- **The cluster's model servers are stand-ins.** They stream at a fixed pace. The numbers are about the
-  platform, not about a GPU.
+- **The cluster's model servers are stand-ins.** They stream at a fixed pace, so the numbers are about the
+  platform, not about a GPU. The real models were tested separately, on one GPU ([docs/TRAINING.md](docs/TRAINING.md#6-under-load)).
 - **A model server that crashes loses the answers it is writing.** 24 of 9,408 requests failed when three
-  were killed, exactly the 8 that each was working on.
+  were killed, the 8 that each one was working on ([deploy/k8s/README.md](deploy/k8s/README.md#results)).
 - **One machine.** Everything except the model ran on a laptop.
-- **No person has checked the store's judge.** Another model agreed with 97% of 58 of its verdicts.
+- **No person has checked the store's judge.** Another model agreed with 56 of its 58 verdicts (97%)
+  ([judge_sample.json](data/evals/judge_sample.json)).
+
+## Not finished
+
+- **The trained 4B is worse than the untrained one**: 11.5 points lower on the benchmark's test tasks
+  ([small-model.json](bench/results/small-model.json)). It is not published. My guess is that all its practice
+  conversations in the shop ended with a change, so it learned to always change something. I have not tested
+  that ([docs/TRAINING.md](docs/TRAINING.md#what-did-not-work)).
+- **With the small model acting, the model cost is 16% lower, not the 30% I aimed for**, and only while the
+  GPU is busy ([PLAN.md](PLAN.md#where-they-stand)). Five airline tasks were never tried, because the budget
+  ran out ([ADR.md](ADR.md#12-a-smaller-student-chats-between-people-and-a-teacher-with-the-answers)).
+- **Pass^8** was not run. Eight attempts per task would have used the budget that the small model needed
+  ([PLAN.md](PLAN.md#where-they-stand)).
+- **Also not done:** a person checking the store's judge, real model servers in the cluster, more than one machine.
 
 ## The repository
 
