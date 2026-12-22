@@ -98,6 +98,57 @@ def chat_gaps(small: dict) -> str:
     return "\n".join(rows)
 
 
+def alone(small: dict) -> str:
+    """How much the small model could do without a person looking first."""
+    s = small["sure"]
+    return "\n".join(
+        [
+            "| In the test chats | |",
+            "| --- | ---: |",
+            f"| Actions it is sure about, and does alone | {share(s['alone'])} |",
+            f"| **Right, when it is sure** | **{share(s['right_when_sure'])}** |",
+            f"| Right, when it is not sure and a person should look first | {share(s['right_when_unsure'])} |",
+        ]
+    )
+
+
+def whole_system(small: dict) -> str:
+    """The small model inside the full system, with what a conversation costs when the GPU is busy."""
+    s, load = small["system"], small["load"]
+    gpu = load["usd_per_hour"] / max(r["conversations_per_hour"] for r in load["conversations"])
+    ours, theirs = s["small"], s["large"]
+    cost = ours["usd_large_model"] + gpu
+    return "\n".join(
+        [
+            f"{s['tasks']} test tasks that both have done. Ranges are 95% intervals.",
+            "",
+            "| Who acts | GPT-6 Luna | **4B, untrained** |",
+            "| --- | ---: | ---: |",
+            f"| Solved | {share(theirs['solved'])} | **{share(ours['solved'])}** |",
+            f"| Turns written by the 4B | | {ours['sent_as_first_written'] / ours['turns']:.1%} |",
+            f"| GPT-6 Luna, per conversation | ${theirs['usd_large_model']:.4f} | ${ours['usd_large_model']:.4f} |",
+            f"| GPU, per conversation, when it is busy | | ${gpu:.4f} |",
+            f"| **Together** | ${theirs['usd_large_model']:.4f} | **${cost:.4f}** ({cost / theirs['usd_large_model'] - 1:+.0%}) |",
+            "",
+            f"The difference in solved tasks is {points(s['gap'])}.",
+        ]
+    )
+
+
+def under_load(small: dict) -> str:
+    load = small["load"]
+    rows = [
+        "| Users at once | Actions a second | Time per action, half / 95% below | Conversations an hour | Time per turn, half / 95% below | Failed |"
+    ]
+    rows.append("| ---: | ---: | ---: | ---: | ---: | ---: |")
+    for a, c in zip(load["chats"], load["conversations"], strict=True):
+        rows.append(
+            f"| {a['users']} | {a['answers_per_second']} | {a['p50']} / {a['p95']} s | {c['conversations_per_hour']:,} | {c['p50']} / {c['p95']} s "
+            f"| {a['failed'] + c['failed']} of {a['answers'] + c['answers']:,} |"
+        )
+    return "\n".join(rows)
+
+
 def agents(group: dict, about: str) -> str:
     """How many tasks a model solves as the whole agent, once and every time."""
     domains = {d: n for d, n in DOMAINS.items() if any(d in m["solved_by_domain"] for m in group.values())}
@@ -109,9 +160,15 @@ def agents(group: dict, about: str) -> str:
     ]
     best = max(group, key=lambda m: group[m]["solved"]["1"][0])
     for name, m in sorted(group.items(), key=lambda x: x[1]["solved"]["1"][0]):
-        twice = share(m["solved"]["2"], 0) if "2" in m["solved"] else "tried once"
-        good, calls = m["valid_calls"]
-        cells = [name, share(m["solved"]["1"]), twice, *(f"{m['solved_by_domain'][d]:.0%}" for d in domains), f"{good / calls:.1%}"]
+        twice = share(m["solved"]["2"], 0) if "2" in m["solved"] else "tried once" if set(m["attempts"]) == {"1"} else "not all tried twice"
+        calls = m["tool_calls"]
+        cells = [
+            name,
+            share(m["solved"]["1"]),
+            twice,
+            *(f"{m['solved_by_domain'][d]:.0%}" for d in domains),
+            f"{calls['valid'] / calls['calls']:.1%}",
+        ]
         rows.append("| " + " | ".join(f"**{c}**" if name == best else c for c in cells) + " |")
     gaps = {n: {k.removeprefix("minus "): v for k, v in m.items() if k.startswith("minus ")} for n, m in group.items() if n.endswith(", trained")}
     if gaps:
@@ -125,6 +182,14 @@ def blocks() -> dict[str, str]:
     made = {"BENCH": render(json.loads((ROOT / "results" / "test.json").read_text()))}
     if "chats" in small:
         made |= {"CHATS": chats(small), "CHATGAPS": chat_gaps(small)}
+    if "sure" in small:
+        s = small["sure"]
+        line = f"it does {s['alone'][0]:.0%} of the actions alone, and {s['right_when_sure'][0]:.0%} of those are right. A person looks at the rest."
+        made |= {"ALONE": alone(small), "ALONELINE": f"It also knows when it is unsure. With a cut-off that I set on other chats, {line}"}
+    if "load" in small:
+        made["LOAD"] = under_load(small)
+    if "system" in small and "load" in small:
+        made["SYSTEM"] = whole_system(small)
     if "exam" in small:
         made["EXAM"] = agents(small["exam"], "100 invented tasks with two to four requests each, from customers that no training conversation had.")
     if "first exam" in small:

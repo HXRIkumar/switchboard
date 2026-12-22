@@ -17,6 +17,7 @@ import argparse
 import concurrent.futures
 import gzip
 import json
+import math
 import os
 import random
 import re
@@ -130,12 +131,13 @@ def close(right: tuple[str, list[str]], answer: tuple[str, list[str]]) -> bool:
     return not left
 
 
-def ask(a: argparse.Namespace, messages: list[dict]) -> tuple[str, dict, float]:
+def ask(a: argparse.Namespace, messages: list[dict]) -> tuple[str, dict, float, float | None]:
+    """The answer, what it used, how long it took, and how sure the model was: the probability it gave to its answer as a whole."""
     body = {"model": a.model, "messages": messages, "max_tokens": 200}
     if a.effort:
         body = {"model": a.model, "messages": messages, "reasoning_effort": a.effort}
     else:
-        body |= {"temperature": 0, "chat_template_kwargs": {"enable_thinking": False}}
+        body |= {"temperature": 0, "logprobs": True, "chat_template_kwargs": {"enable_thinking": False}}
     headers = {"Content-Type": "application/json", "Authorization": f"Bearer {os.environ.get(a.key_env, 'none')}"}
     for attempt in range(6):
         began = time.monotonic()
@@ -144,7 +146,10 @@ def ask(a: argparse.Namespace, messages: list[dict]) -> tuple[str, dict, float]:
                 urllib.request.Request(f"{a.api_base}/chat/completions", json.dumps(body).encode(), headers), timeout=180
             ) as r:
                 got = json.loads(r.read())
-            return got["choices"][0]["message"]["content"] or "", got.get("usage") or {}, time.monotonic() - began
+            choice = got["choices"][0]
+            words = (choice.get("logprobs") or {}).get("content")
+            sure = math.exp(sum(w["logprob"] for w in words)) if words else None
+            return choice["message"]["content"] or "", got.get("usage") or {}, time.monotonic() - began, sure
         except OSError as e:
             if attempt == 5:
                 raise
@@ -190,7 +195,7 @@ def score(a: argparse.Namespace) -> None:
     with concurrent.futures.ThreadPoolExecutor(a.parallel) as pool:
         answers = list(pool.map(lambda p: ask(a, p[2]), points))
     results = []
-    for (chat, i, _, right), (answer, _, seconds) in zip(points, answers, strict=True):
+    for (chat, i, _, right), (answer, _, seconds, sure) in zip(points, answers, strict=True):
         (action, values), (theirs, details) = read(right), read(answer)
         same, both = judge((action, values), (theirs, details))
         results.append(
@@ -202,10 +207,11 @@ def score(a: argparse.Namespace) -> None:
                 "action": same,
                 "both": both,
                 "seconds": round(seconds, 3),
+                "sure": sure,
             }
         )
-    used = {k: sum(u.get(k) or 0 for _, u, _ in answers) for k in ("prompt_tokens", "completion_tokens")}
-    used["cached_tokens"] = sum((u.get("prompt_tokens_details") or {}).get("cached_tokens") or 0 for _, u, _ in answers)
+    used = {k: sum(u.get(k) or 0 for _, u, *_ in answers) for k in ("prompt_tokens", "completion_tokens")}
+    used["cached_tokens"] = sum((u.get("prompt_tokens_details") or {}).get("cached_tokens") or 0 for _, u, *_ in answers)
     usd = price(a.model, used)
     facts = {
         "model": a.name or a.model,

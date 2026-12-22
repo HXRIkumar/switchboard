@@ -124,8 +124,31 @@ Action and details, compared on the same chats:
 
 It runs on a MacBook without a network: 1.3 GB, and under a second for most answers. Every model gets the same rulebook, and
 GPT-6 Luna also gets 12 worked examples. What the small one has on top is what no rulebook says: how this shop's people do it.
+It does not take many chats to learn that. With 500 it already draws level with GPT-6 Luna.
 
-How I trained it, what did not work first, and what the numbers do not show:
+<!-- ALONELINE:START -->
+It also knows when it is unsure. With a cut-off that I set on other chats, it does 66% of the actions alone, and 94% of those are right. A person looks at the rest.
+<!-- ALONELINE:END -->
+
+**It also works inside the full system.** With an untrained 4B model acting and GPT-6 Luna only reviewing risky steps, Switchboard
+solves as much of the benchmark as with GPT-6 Luna doing everything:
+
+<!-- SYSTEM:START -->
+95 test tasks that both have done. Ranges are 95% intervals.
+
+| Who acts | GPT-6 Luna | **4B, untrained** |
+| --- | ---: | ---: |
+| Solved | 83.9% (78% to 89%) | **89.5% (84% to 94%)** |
+| Turns written by the 4B | | 97.5% |
+| GPT-6 Luna, per conversation | $0.0027 | $0.0010 |
+| GPU, per conversation, when it is busy | | $0.0013 |
+| **Together** | $0.0027 | **$0.0023** (-16%) |
+
+The difference in solved tasks is +5.5 points (-0.3 to +11.3).
+<!-- SYSTEM:END -->
+
+Not everything worked. Training that 4B on whole conversations made it worse, by 11.5 points on the benchmark. How I trained the models,
+why I think that happened, and what the numbers do not show:
 **[How I trained a small model to do support work](docs/TRAINING.md)**.
 
 ## How it works
