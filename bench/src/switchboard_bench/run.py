@@ -50,6 +50,10 @@ def run_one(a: argparse.Namespace) -> None:
     from switchboard_bench.meter import Meter
 
     customer.install()
+    if a.self_contained and a.split in ("train", "invented"):
+        from switchboard_bench.practice import mend_shop
+
+        mend_shop()
     llm_utils.completion = Meter(WORK / "spend.jsonl", a.cap, a.name).wrap(llm_utils.completion)
 
     def args(effort: str) -> dict:
