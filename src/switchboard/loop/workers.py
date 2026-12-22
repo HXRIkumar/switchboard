@@ -140,12 +140,14 @@ def why_grade(event: dict, share: float) -> str | None:
 def grader(model: Any, share: float) -> Handler:
     from switchboard.evals.run import judge_claims
 
+    runner = asyncio.Runner()  # one event loop for all messages: the model client keeps its connections in the first one it sees
+
     def grade(conn: psycopg.Connection, _topic: str, event: dict) -> None:
         reason = why_grade(event, share)
         if reason is None or conn.execute("SELECT 1 FROM verdicts WHERE turn_id = %s", (event["id"],)).fetchone():
             return
         record = SimpleNamespace(passages=event["passages"], tool_calls=event["tool_calls"], reply=event["reply"])
-        claims = asyncio.run(judge_claims([record], SimpleNamespace(say=[event["message"]]), model))
+        claims = runner.run(judge_claims([record], SimpleNamespace(say=[event["message"]]), model))
         wrong = [c for c in claims if not c["supported"]]
         conn.execute(
             "INSERT INTO verdicts (turn_id, reason, claims, supported) VALUES (%s, %s, %s, %s) ON CONFLICT DO NOTHING",
