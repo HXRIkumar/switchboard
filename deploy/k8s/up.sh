@@ -21,5 +21,5 @@ done
 k apply --server-side -f "https://github.com/kedacore/keda/releases/download/v$KEDA/keda-$KEDA-core.yaml" >/dev/null
 k wait --for=condition=Established crd/scaledobjects.keda.sh --timeout=60s >/dev/null
 k apply -k deploy/k8s
-k -n keda rollout status deploy/keda-operator --timeout=300s
+for d in keda-operator keda-metrics-apiserver; do k -n keda rollout status "deploy/$d" --timeout=300s; done
 for d in redis loop-db kafka conduit models meter; do k -n switchboard rollout status "deploy/$d" --timeout=300s; done

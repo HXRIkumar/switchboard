@@ -135,7 +135,7 @@ export OPENAI_API_KEY=...                              # about half a cent per c
 uv run python -m switchboard_bench.run --name mine --agent switchboard --split dev --trials 2
 
 make loop-up && make loop-chaos                        # Kafka and PostgreSQL, then kill the workers at random
-make k8s-up && make k8s-load && make k8s-kill          # needs Docker with about 4 GB, k3d and kubectl
+make k8s-up && make k8s-load && make k8s-kill          # five minutes to set up; needs Docker with about 4 GB, k3d, kubectl
 ```
 
 </details>
@@ -208,6 +208,8 @@ It answered 95% of the 40 questions the policies cover, and declined 100% of the
   person may simply deserve one, and a real policy should say so.
 - **The cluster's model servers are stand-ins.** They stream at a fixed pace. The numbers are about the
   platform, not about a GPU.
+- **A model server that crashes loses the answers it is writing.** 24 of 9,408 requests failed when three
+  were killed, exactly the 8 that each was working on.
 - **One machine.** Everything except the model ran on a laptop.
 - **No person has checked the store's judge.** Another model agreed with 97% of 58 of its verdicts.
 
