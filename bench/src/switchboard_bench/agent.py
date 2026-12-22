@@ -9,7 +9,7 @@ the customer, and has the right arguments. A rejected call goes back to the mode
 from __future__ import annotations
 
 import json
-from typing import Any, Literal
+from typing import Any, Literal, NamedTuple
 
 from pydantic import BaseModel
 from tau2.agent.llm_agent import LLMAgent
@@ -101,8 +101,21 @@ def transcript(messages: list[Any]) -> str:
 CARRY_ON = "Do not transfer. Write a message that takes the customer through the next step named above."
 
 
+class Models(NamedTuple):
+    """Which model does what. By default one model does everything."""
+
+    review: str
+    review_args: dict[str, Any]
+    second_try: str  # takes over a step after a call was held back
+    second_try_args: dict[str, Any]
+
+
 class GuardedAgent(LLMAgent):
     _refused_transfers = 0  # an agent object serves one conversation
+
+    def __init__(self, *args: Any, models: Models | None = None, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        self.models = models or Models(self.llm, self.llm_args, self.llm, self.llm_args)
 
     @property
     def system_prompt(self) -> str:
@@ -112,8 +125,9 @@ class GuardedAgent(LLMAgent):
         state.messages.extend(message.tool_messages if isinstance(message, MultiToolMessage) else [message])
         spent, events, notes = [], [], []
         for attempt in range(MAX_REVISIONS + 1):
+            model, args = (self.models.second_try, self.models.second_try_args) if attempt else (self.llm, self.llm_args)
             draft = generate(
-                model=self.llm, tools=self.tools, messages=state.system_messages + state.messages + notes, call_name="agent_response", **self.llm_args
+                model=model, tools=self.tools, messages=state.system_messages + state.messages + notes, call_name="agent_response", **args
             )
             spent.append(draft)
             problem, source = self._problem(draft, state.messages, spent)
@@ -130,7 +144,7 @@ class GuardedAgent(LLMAgent):
             # The model insists on giving up while there is something left to try. Without tools it has to go on.
             self._refused_transfers += 1
             state_of_play = [*state.system_messages, *state.messages, notes[-1], SystemMessage(role="system", content=CARRY_ON)]
-            draft = generate(model=self.llm, messages=state_of_play, call_name="agent_response", **self.llm_args)
+            draft = generate(model=self.models.second_try, messages=state_of_play, call_name="agent_response", **self.models.second_try_args)
             spent.append(draft)
             problem = None
         # The conversation is charged for everything it took, not only for the message that was sent.
@@ -162,7 +176,7 @@ class GuardedAgent(LLMAgent):
     def _review(self, call, history: list[Any], spent: list[Any]) -> str | None:
         tools = "\n".join(f"- {t.name}: {t.openai_schema['function']['description']}" for t in self.tools)
         reply = generate(
-            model=self.llm,
+            model=self.models.review,
             messages=[
                 SystemMessage(
                     role="system", content=(TRANSFER_REVIEW if call.name == TRANSFER else REVIEW).format(policy=self.domain_policy, tools=tools)
@@ -170,7 +184,7 @@ class GuardedAgent(LLMAgent):
                 UserMessage(role="user", content=f"{transcript(history)}\n\nPROPOSED ACTION: {call.name}({json.dumps(call.arguments)})"),
             ],
             call_name="action_review",
-            **self.llm_args | ({"reasoning_effort": "medium"} if "reasoning_effort" in self.llm_args else {}),
+            **self.models.review_args | ({"reasoning_effort": "medium"} if "reasoning_effort" in self.models.review_args else {}),
         )
         spent.append(reply)
         try:
@@ -187,11 +201,11 @@ class PromptOnlyAgent(GuardedAgent):
         return None, ""
 
 
-def register() -> None:
+def register(models: Models | None = None) -> None:
     for name, agent in {"switchboard": GuardedAgent, "prompt_only": PromptOnlyAgent}.items():
         if registry.get_agent_factory(name) is None:
 
             def create(tools, domain_policy, agent=agent, **kwargs):
-                return agent(tools=tools, domain_policy=domain_policy, llm=kwargs["llm"], llm_args=kwargs.get("llm_args"))
+                return agent(tools=tools, domain_policy=domain_policy, llm=kwargs["llm"], llm_args=kwargs.get("llm_args"), models=models)
 
             registry.register_agent_factory(create, name)
