@@ -764,8 +764,8 @@ paired difference, not with the simulated values in section 4.
 
 ## 13. Unverified or uncertain
 
-- The round-one JSON notes were not present at the path given for this task; this document was
-  written against the summary in `PROGRESS.md` instead, so some overlap with round one is possible.
+- This document was written against a summary of round one, kept in `PROGRESS.md` at the time,
+  not the round-one notes themselves, so some overlap with round one is possible.
 - All "simulated" numbers rest on an assumed difficulty mix. They need recomputing from observed
   per-task pass rates.
 - Langfuse API shapes were read from the documentation on 2026-12-19 and not executed. The

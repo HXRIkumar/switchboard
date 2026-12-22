@@ -5,8 +5,8 @@ Research date: 2026-12-19. Scope: what Intercom (Fin), Sierra, Decagon, Zendesk,
 the numbers they report, how they roll out, what has gone wrong in public, and what that means
 for Switchboard's metrics, README and operating model.
 
-Method note: the earlier research notes (`round1-*.json`) were not present at the path given
-for this task, so this document builds on the summary in `PROGRESS.md` instead. Vendor pages
+Method note: this document builds on a summary of the first research round, kept in `PROGRESS.md`
+at the time, not on the round-one notes themselves. Vendor pages
 were read on the research date; every figure below is the vendor's own claim unless marked
 otherwise. No vendor publishes its measurement method in enough detail to reproduce a number.
 

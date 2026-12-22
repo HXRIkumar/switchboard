@@ -609,7 +609,7 @@
  "test": {
   "GPT-6 Luna": {
    "run": "test-prompt",
-   "commit": "deeed9a60c211f7491f25bdb80858f263770c166",
+   "commit": "e4e94e9390a0dfe7a20b6f1f14b136624078ee1c",
    "tasks": 100,
    "attempts": {
     "2": 100
@@ -639,7 +639,7 @@
   },
   "2B, untrained": {
    "run": "test-2b-base",
-   "commit": "c99d687725d584260cd7d5c69d477a83318f3e89",
+   "commit": "a0b52ed7662e0cc7b340fe59e97d5a31a8652b6e",
    "tasks": 100,
    "attempts": {
     "2": 95,
@@ -672,7 +672,7 @@
   },
   "2B, trained": {
    "run": "test-2b-trained",
-   "commit": "c99d687725d584260cd7d5c69d477a83318f3e89",
+   "commit": "a0b52ed7662e0cc7b340fe59e97d5a31a8652b6e",
    "tasks": 100,
    "attempts": {
     "2": 100
@@ -714,7 +714,7 @@
   },
   "4B, untrained": {
    "run": "test-4b-base",
-   "commit": "9de51973b1e9f3ee7b594d2f280eb3a901c747df",
+   "commit": "ff8b936e032c113047c43f8ee73048ad8f5d01ea",
    "tasks": 100,
    "attempts": {
     "4": 100
@@ -761,7 +761,7 @@
   },
   "4B, trained": {
    "run": "test-4b-trained",
-   "commit": "c99d687725d584260cd7d5c69d477a83318f3e89",
+   "commit": "a0b52ed7662e0cc7b340fe59e97d5a31a8652b6e",
    "tasks": 100,
    "attempts": {
     "2": 100
