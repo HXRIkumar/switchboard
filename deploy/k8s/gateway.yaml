@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: conduit }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: conduit } }
+  strategy: { rollingUpdate: { maxUnavailable: 0, maxSurge: 1 } }
+  template:
+    metadata: { labels: { app: conduit } }
+    spec:
+      # A gateway that is told to stop serves for 10 more seconds while it sends its clients to the
+      # other one, and then finishes what it is streaming.
+      terminationGracePeriodSeconds: 90
+      topologySpreadConstraints:
+        - { maxSkew: 1, topologyKey: kubernetes.io/hostname, whenUnsatisfiable: ScheduleAnyway, labelSelector: { matchLabels: { app: conduit } } }
+      securityContext: { runAsNonRoot: true, seccompProfile: { type: RuntimeDefault } }
+      containers:
+        - name: conduit
+          image: conduit:dev
+          ports: [{ name: http, containerPort: 8080 }]
+          volumeMounts: [{ name: config, mountPath: /etc/conduit }]
+          readinessProbe: { httpGet: { path: /healthz, port: http }, periodSeconds: 2 }
+          livenessProbe: { httpGet: { path: /healthz, port: http }, periodSeconds: 10, failureThreshold: 6 }
+          resources: { requests: { cpu: 100m, memory: 32Mi }, limits: { memory: 256Mi } }
+          securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: { drop: [ALL] } }
+      volumes:
+        - { name: config, configMap: { name: conduit } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: conduit }
+spec:
+  selector: { app: conduit }
+  ports: [{ name: http, port: 8080 }]
+---
+# Draining a node takes one gateway at a time.
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata: { name: conduit }
+spec:
+  minAvailable: 1
+  selector: { matchLabels: { app: conduit } }
