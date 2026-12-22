@@ -178,3 +178,9 @@ a small model can learn when there is something to learn, and what it learns fro
 
 The attempts and GPT-6 Luna's smaller share of the chats follow from the budget, not from a result. There is one version of the
 trained 4B. If it does worse than the untrained one on the development tasks, it is not published, and the number is still reported.
+
+**Changed while the tests ran.** The trained 2B gets 2 attempts on τ²-bench, not 4. The money goes to the full system with a small
+model in it, on the same 100 test tasks with 2 attempts each: the 4B acts, the checks and GPT-6 Luna's review decide about risky
+steps, and GPT-6 Luna takes over a step that was held back. That was a target of the plan and had no run. It uses the trained 4B, or
+the untrained one if that is better on the development tasks. When I decided this, the trained 2B had solved 61 of its first 86
+attempts and the untrained one 63 of 82, and neither the trained 4B nor the full system had started.
