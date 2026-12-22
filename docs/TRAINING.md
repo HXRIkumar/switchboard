@@ -14,9 +14,35 @@ that person did something in the system, the model reads the chat so far and has
 details. Every model gets the same rulebook and the same question.
 
 <!-- CHATS:START -->
+1,004 chats nobody trained on, 3,608 actions. Ranges are 95% intervals.
+
+| | Right action | Right action and details |
+| --- | ---: | ---: |
+| 2B untrained | 34.6% (33% to 36%) | 14.3% (13% to 15%) |
+| 4B untrained | 62.3% (60% to 64%) | 44.4% (43% to 46%) |
+| GPT-6 Luna, on 300 of the chats | 79.1% (76% to 82%) | 64.3% (61% to 68%) |
+| GPT-6 Luna, 12 examples, on 600 of the chats | 80.0% (77% to 83%) | 72.0% (69% to 75%) |
+| **2B trained** | **87.6% (86% to 89%)** | **83.3% (81% to 85%)** |
+| 2B trained, 1.3 GB on a MacBook, on 300 of the chats | 89.6% (87% to 92%) | 84.5% (81% to 88%) |
+
+Action and details, compared on the same chats:
+
+- 2B trained against 2B untrained: +69.0 points (+67.0 to +70.9)
+- 2B trained against GPT-6 Luna, 12 examples: +12.2 points (+10.5 to +13.9). If small slips in spelling and punctuation are forgiven: +12.3 points (+10.6 to +13.9)
+- 2B trained, 1.3 GB on a MacBook against 2B trained: -0.1 points (-0.9 to +0.7)
 <!-- CHATS:END -->
 
-GPT-6 Luna is also shown 12 past chats with the right answers, because that is what anyone would try before training a model.
+"12 examples" means that GPT-6 Luna is also shown 12 past chats with the right answers, and may think longer. Anyone would try
+that before training a model, and it was its best setting on the 200 chats I develop on.
+
+**It is not the answer format.** 12% of the untrained 2B's answers could not be read at all. Among the ones that could, it was
+right 16% of the time.
+
+**It is not memory.** 58 of the test chats share more than a fifth of their text with a training chat, because agents have stock
+sentences. Without those 58, the trained 2B is at 83.4% and GPT-6 Luna at 72.4%.
+
+**It runs on a laptop.** Compressed to 1.3 GB, and on a MacBook with an M4, it gave the same quality. Half of its answers took
+less than 0.85 seconds, and 95% less than 1.8.
 
 ### 2. A hard exam
 
@@ -28,17 +54,20 @@ policy, and each one is tried out once in the real environment before I use it. 
 no model has learned from a conversation with one of them.
 
 <!-- EXAM:START -->
+*Still running. The numbers follow.*
 <!-- EXAM:END -->
 
 There was a first exam, and I used its results to decide how to go on. That makes it a poor final test, so I made a second one
 from another seed, which every model took once. For completeness, this is the first:
 
 <!-- FIRSTEXAM:START -->
+*Still running. The numbers follow.*
 <!-- FIRSTEXAM:END -->
 
 ### 3. The public benchmark
 
 <!-- SMALLTEST:START -->
+*Still running. The numbers follow.*
 <!-- SMALLTEST:END -->
 
 ## What did not work

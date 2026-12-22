@@ -38,6 +38,9 @@ NAMES = {
 }
 
 
+ONE_STEP = {"2B trained": "2B untrained", "2B trained, 1.3 GB on a MacBook": "2B trained"}  # what the training did, and what the compression did
+
+
 def runs(names: list[str]) -> dict:
     """pass^k with intervals for every run, and its difference to the untrained model of the same size and to the first run."""
     held = {n: load(n, [d for d in DOMAINS if (DATA / "simulations" / save_name(n, d) / "results.json").exists()]) for n in names}
@@ -88,6 +91,14 @@ def main() -> None:
     result = json.loads(path.read_text()) if path.exists() else {}
     if a.chats:
         result["chats"] = compare(a.chats)
+        by_model = {json.loads(f.read_text())["model"]: f for f in a.chats}
+        for name, before in ONE_STEP.items():
+            if name in by_model and before in by_model:
+                gaps = compare([by_model[before], by_model[name]])[name]
+                own = result["chats"][name]
+                larger = {k: v for k, v in own.items() if " minus " in k and name == "2B trained"}
+                step = {k: v for k, v in gaps.items() if " minus " in k}
+                result["chats"][name] = {**{k: v for k, v in own.items() if " minus " not in k}, **step, **larger}
     if a.curve:
         result["curve"] = curve(a.curve, a.rival)
     if a.exam:
