@@ -1,8 +1,8 @@
 .DEFAULT_GOAL := help
-.PHONY: help install check test api web demo eval-live eval-replay eval-retrieval loadtest loop-up loop-chaos
+.PHONY: help install check test api web demo eval-live eval-replay eval-retrieval loadtest loop-up loop-chaos k8s-up k8s-load k8s-kill k8s-down
 
 help: ## List the targets
-	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "%-16s %s\n", $$1, $$2}'
+	@grep -E '^[a-z0-9-]+:.*##' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "%-16s %s\n", $$1, $$2}'
 
 install: ## Install Python and web dependencies
 	uv sync
@@ -43,3 +43,15 @@ loop-up: ## Start Kafka and PostgreSQL for the feedback loop
 
 loop-chaos: ## Kill the loop's workers at random and check that nothing is lost or counted twice
 	uv run --extra loop python scripts/loop_chaos.py
+
+k8s-up: ## Create a small Kubernetes cluster (k3d) and deploy everything to it
+	deploy/k8s/up.sh
+
+k8s-load: ## Load test the cluster with 1, 8, 32 and 64 users
+	deploy/k8s/loadtest.sh load
+
+k8s-kill: ## Delete and kill pods under load, then check the bill
+	deploy/k8s/loadtest.sh kill --hard
+
+k8s-down: ## Delete the cluster
+	k3d cluster delete switchboard
