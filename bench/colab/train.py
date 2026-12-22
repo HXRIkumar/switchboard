@@ -27,15 +27,15 @@ TURN, END = "<|im_start|>assistant\n<think>\n\n</think>\n\n", "<|im_end|>\n"
 def encode(tokenizer, row: dict, max_len: int) -> dict | None:
     text = tokenizer.apply_chat_template(row["messages"], tools=row["tools"], tokenize=False, enable_thinking=False)
     # Tokenised in pieces that end where generation starts, so a token never spans context and answer.
-    ids, labels, at = [], [], 0
+    ids, labels, at, turn, guesses = [], [], 0, 0, row.get("guesses", [])  # guesses: turns to read but not to learn from, see sft.py
     while (start := text.find(TURN, at)) >= 0:
         start += len(TURN)
         end = text.index(END, start) + len(END)
-        for piece, learn in ((text[at:start], False), (text[start:end], True)):
+        for piece, learn in ((text[at:start], False), (text[start:end], turn not in guesses)):
             tokens = tokenizer(piece, add_special_tokens=False)["input_ids"]
             ids += tokens
             labels += tokens if learn else [-100] * len(tokens)
-        at = end
+        at, turn = end, turn + 1
     if not ids or len(ids) > max_len:
         return None
     return {"input_ids": ids, "labels": labels}
