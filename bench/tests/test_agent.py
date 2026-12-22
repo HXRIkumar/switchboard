@@ -9,7 +9,7 @@ os.environ.setdefault("TAU2_DATA_DIR", "/nonexistent")
 from tau2.data_model.message import AssistantMessage, ToolCall, UserMessage
 
 from switchboard_bench import agent as module
-from switchboard_bench.agent import TRANSFER, GuardedAgent, Models, PromptOnlyAgent
+from switchboard_bench.agent import TRANSFER, CoachedAgent, GuardedAgent, Models, PromptOnlyAgent
 
 
 def says(text):
@@ -95,3 +95,14 @@ def test_a_large_model_reviews_and_takes_over_a_step_that_was_held_back(converse
     _, _, requests = converse(script, models=Models("large", {"reasoning_effort": "low"}, "large", {}))
     assert [r["model"] for r in requests] == ["m", "large", "large"]
     assert requests[1]["reasoning_effort"] == "medium"
+
+
+def test_the_coached_agent_makes_only_the_changes_in_its_key(converse):
+    step = types.SimpleNamespace(name="cancel_order", arguments={"order_id": "W1000"}, requestor="assistant")
+    task = types.SimpleNamespace(evaluation_criteria=types.SimpleNamespace(actions=[step]))
+    reply, _, requests = converse([calls("cancel_order", order_id="W2000"), calls("cancel_order", order_id="W1000")], kind=CoachedAgent, task=task)
+    assert reply.tool_calls[0].arguments == {"order_id": "W1000"}
+    assert "W1000" in requests[1]["messages"][-1].content  # the note names what is still to do
+    assert "<answer_key>" in requests[0]["messages"][0].content
+    reply, _, _ = converse([calls(TRANSFER, summary="stuck"), says("Shall I cancel W1000?")], kind=CoachedAgent, task=task)
+    assert reply.content == "Shall I cancel W1000?"

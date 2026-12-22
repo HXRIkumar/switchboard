@@ -17,7 +17,7 @@ from tau2.data_model.message import AssistantMessage, MultiToolMessage, SystemMe
 from tau2.registry import registry
 from tau2.utils.llm_utils import extract_json_from_llm_response, generate
 
-from switchboard_bench.guard import is_guarded, repeats, unseen_identifiers
+from switchboard_bench.guard import is_guarded, repeats, same, unseen_identifiers
 
 MAX_REVISIONS = 2
 
@@ -211,7 +211,8 @@ Work properly all the same, as an example for a new colleague who does not have 
 - When a wish is about choosing between versions of a product or between flights, compare them openly in your message to the customer: what they have now, which ones fit the wish and which do not and why, what they cost, and which one it will be.
 - When a request is against the policy, say which rule forbids it, and offer what is allowed.
 - Put all details of a change to the customer and wait for their yes before you make it. If they change their mind before that, go along. The key already contains what they want in the end.
-- Do every change in the key and no other. After the last one, ask if there is anything else.
+- Do every change in the key and no other. Items of one order go into one call, because an order can only be changed once.
+- Keep your messages short: a few sentences, or a small list. After the last change, ask if there is anything else.
 - The customer knows nothing about this key. Never mention it, and never use anything from it that you have not looked up or heard in the conversation.
 </answer_key>"""
 
@@ -221,15 +222,41 @@ class CoachedAgent(PromptOnlyAgent):
 
     def __init__(self, *args: Any, task: Any, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)
-        steps = [a for a in (task.evaluation_criteria.actions or []) if is_guarded(a.name) and a.requestor == "assistant"]
-        listed = "\n".join(f"{i}. {a.name}({json.dumps(a.arguments)})" for i, a in enumerate(steps, 1))
-        self._changes = f"These are the only changes that are right, in the order in which the customer will ask for them:\n{listed}"
+        self._steps = steps = [
+            (a.name, a.arguments) for a in (task.evaluation_criteria.actions or []) if is_guarded(a.name) and a.requestor == "assistant"
+        ]
+        self._changes = f"These are the only changes that are right, in the order in which the customer will ask for them:\n{self._listed(steps)}"
         if not steps:
             self._changes = "No change is right here: the policy forbids what the customer asks for, or the customer does not want it in the end."
 
     @property
     def system_prompt(self) -> str:
         return super().system_prompt + COACH.format(changes=self._changes)
+
+    @staticmethod
+    def _listed(steps: list[tuple[str, dict]]) -> str:
+        return "\n".join(f"{i}. {name}({json.dumps(arguments)})" for i, (name, arguments) in enumerate(steps, 1))
+
+    def _problem(self, draft, history, spent) -> tuple[str | None, str]:
+        """Even with the key a model strays from it. A change that is not in the key is held back, so no example shows a wrong one."""
+        calls = [c for c in draft.tool_calls or [] if is_guarded(c.name)]
+        if not calls:
+            return None, ""
+        failed = {m.id for m in history if isinstance(m, ToolMessage) and m.error}
+        done = [c for m in history if isinstance(m, AssistantMessage) for c in m.tool_calls or [] if c.id not in failed]
+        left = [(n, a) for n, a in self._steps if not any(c.name == n and same(c.arguments, a) for c in done)]
+        if calls[0].name == TRANSFER:
+            return (
+                "Do not transfer. " + (f"Still to do:\n{self._listed(left)}" if left else "Everything is done, so ask if there is anything else.")
+            ), "key"
+        if len(calls) == 1 and any(calls[0].name == n and same(calls[0].arguments, a) for n, a in left):
+            return None, ""
+        todo = (
+            f"Right and still to do:\n{self._listed(left)}\nIf you have told the customer something else, correct that first."
+            if left
+            else "Nothing is left to change."
+        )
+        return f"This is not one of the right changes. {todo}", "key"
 
 
 def register(models: Models | None = None) -> None:
