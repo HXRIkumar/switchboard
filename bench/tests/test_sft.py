@@ -48,7 +48,7 @@ def test_the_student_sees_what_the_agent_saw():
 
 
 def talk(*messages):
-    return sim(reward=1.0, messages=[dict(role=r, content=c, tool_calls=t) for r, c, t in messages])
+    return sim(reward=1.0, messages=[{"role": r, "content": c, "tool_calls": t} for r, c, t in messages])
 
 
 def test_a_coached_agent_has_to_look_up_what_it_uses():
