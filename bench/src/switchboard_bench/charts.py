@@ -1,6 +1,7 @@
 """Draws the README's charts from a results file, as SVG for light and dark pages.
 
 uv run python -m switchboard_bench.charts test test-single test-guarded
+uv run python -m switchboard_bench.charts small
 """
 
 from __future__ import annotations
@@ -15,8 +16,8 @@ from switchboard_bench.failures import GROUPS
 from switchboard_bench.run import ROOT
 
 THEMES = {
-    "light": {"surface": "#ffffff", "ink": "#191919", "soft": "#666666", "grid": "#e6e6e6", "ours": "#257de0", "base": "#f47230"},
-    "dark": {"surface": "#0d1117", "ink": "#efefef", "soft": "#9c9c9c", "grid": "#2a2f36", "ours": "#338ced", "base": "#e76624"},
+    "light": {"surface": "#ffffff", "ink": "#191919", "soft": "#666666", "grid": "#e6e6e6", "ours": "#257de0", "base": "#f47230", "other": "#b9bec5"},
+    "dark": {"surface": "#0d1117", "ink": "#efefef", "soft": "#9c9c9c", "grid": "#2a2f36", "ours": "#338ced", "base": "#e76624", "other": "#4a525c"},
 }
 FONT = "font-family='-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif'"
 NAMES = {"ours": "Switchboard", "base": "Single agent"}
@@ -105,10 +106,72 @@ def reasons(runs: dict[str, dict], t: dict) -> str:
     return frame(800, height, "What went wrong when it went wrong", f"Failed conversations by cause, out of {total} for each agent.", t, body)
 
 
-def main(label: str, base: str, ours: str) -> None:
+def bars(chats: dict[str, dict], t: dict) -> str:
+    """How often each model does just what the human agent did. The trained ones stand out."""
+    models = sorted(chats, key=lambda m: chats[m]["both"][0])
+    left, right, top, row = 300, 700, 88, 40
+    height = top + row * len(models) + 14
+    body = [f"<line x1='{left}' x2='{left}' y1='{top - 6}' y2='{height - 14}' stroke='{t['grid']}'/>"]
+    for i, m in enumerate(models):
+        value, low, high = chats[m]["both"]
+        y, trained = top + i * row, " trained" in m
+        w, ends = (right - left) * value, [left + (right - left) * v for v in (low, high)]
+        body.append(text(left - 14, y + 18, m, t["ink"], 13, "end", 600 if trained else 400))
+        body.append(
+            f"<path d='M{left},{y + 2} h{w - 4:.1f} a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-{w - 4:.1f} z' fill='{t['ours'] if trained else t['other']}'/>"
+        )
+        body.append(
+            f"<path d='M{ends[0]:.1f},{y + 13} H{ends[1]:.1f} M{ends[0]:.1f},{y + 9} v8 M{ends[1]:.1f},{y + 9} v8' stroke='{t['ink']}' stroke-width='1.2' opacity='0.55'/>"
+        )
+        body.append(text(ends[1] + 10, y + 18, f"{value:.1%}", t["ink"], 13, weight=600))
+    most = max(m["chats"] for m in chats.values())
+    subtitle = f"Same action and same details as the human agent, in {most:,} real chats. Whiskers are 95% intervals."
+    return frame(800, height, "Doing what the human agent did next", subtitle, t, body)
+
+
+def curve(small: dict, t: dict) -> str:
+    """How many chats it takes, with the best untrained rival as the line to cross."""
+    points = [(int(n), v) for n, v in small["curve"]["models"].items()]
+    rival, bar = small["curve"]["rival"], small["curve"]["rival_score"]
+    left, right, top, bottom, width, height = 64, 700, 88, 316, 800, 372
+    x = {n: left + 36 + i * (right - left - 72) / (len(points) - 1) for i, (n, _) in enumerate(points)}
+
+    def y(v: float) -> float:
+        return bottom - v * (bottom - top)
+
+    body = []
+    for v in (0, 0.25, 0.5, 0.75, 1):
+        body.append(f"<line x1='{left}' x2='{right}' y1='{y(v):.1f}' y2='{y(v):.1f}' stroke='{t['grid']}'/>")
+        body.append(text(left - 10, y(v) + 4, f"{v:.0%}", t["soft"], 12, "end"))
+    body.append(f"<line x1='{left}' x2='{right}' y1='{y(bar):.1f}' y2='{y(bar):.1f}' stroke='{t['base']}' stroke-width='2' stroke-dasharray='6 5'/>")
+    body.append(text(right - 4, y(bar) + 18, f"{rival}: {bar:.1%}", t["soft"], 12, "end"))
+    band = " ".join(f"{x[n]:.1f},{y(v[2]):.1f}" for n, v in points) + " " + " ".join(f"{x[n]:.1f},{y(v[1]):.1f}" for n, v in reversed(points))
+    body.append(f"<polygon points='{band}' fill='{t['ours']}' opacity='0.12'/>")
+    line = " ".join(f"{x[n]:.1f},{y(v[0]):.1f}" for n, v in points)
+    body.append(f"<polyline points='{line}' fill='none' stroke='{t['ours']}' stroke-width='2' stroke-linejoin='round'/>")
+    for n, v in points:
+        body.append(f"<circle cx='{x[n]:.1f}' cy='{y(v[0]):.1f}' r='5' fill='{t['ours']}' stroke='{t['surface']}' stroke-width='2'/>")
+        steep = n == points[0][0]  # the line climbs away from the first point, so its number goes below
+        body.append(text(x[n], y(v[0]) + (24 if steep else -13), f"{v[0]:.1%}", t["ink"], 13, "middle", 600))
+        body.append(text(x[n], bottom + 22, f"{n:,}" if n else "untrained", t["soft"], 12, "middle"))
+    body.append(text((left + right) / 2, bottom + 44, "chats to learn from", t["soft"], 12, "middle"))
+    subtitle = (
+        f"The 2B on {small['curve']['chats']} development chats, after one pass over more and more training chats. The band is the 95% interval."
+    )
+    return frame(width, height, "How many chats does it take?", subtitle, t, body)
+
+
+def main(label: str, base: str = "", ours: str = "") -> None:
+    folder: Path = ROOT.parent / "docs" / "images"
+    if label == "small":
+        small = json.loads((ROOT / "results" / "small-model.json").read_text())
+        for mode, theme in THEMES.items():
+            (folder / f"chats-{mode}.svg").write_text(bars(small["chats"], theme))
+            if "curve" in small:
+                (folder / f"chats-curve-{mode}.svg").write_text(curve(small, theme))
+        return
     results = json.loads((ROOT / "results" / f"{label}.json").read_text())["runs"]
     runs = {"base": results[base], "ours": results[ours]}
-    folder: Path = ROOT.parent / "docs" / "images"
     for mode, theme in THEMES.items():
         for name, draw in {"consistency": consistency, "failures": reasons}.items():
             (folder / f"{label}-{name}-{mode}.svg").write_text(draw(runs, theme))
