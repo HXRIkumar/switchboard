@@ -346,5 +346,582 @@
     0.8323170731707317
    ]
   ]
+ },
+ "exam": {
+  "GPT-6 Luna": {
+   "run": "final-luna",
+   "commit": null,
+   "tasks": 100,
+   "attempts": {
+    "1": 100
+   },
+   "solved": {
+    "1": [
+     0.65,
+     0.55,
+     0.74
+    ]
+   },
+   "solved_by_domain": {
+    "retail": 0.5625,
+    "airline": 0.8055555555555556
+   },
+   "tool_calls": {
+    "calls": 944,
+    "valid": 944,
+    "problems": {}
+   }
+  },
+  "2B, untrained": {
+   "run": "final-2b",
+   "commit": null,
+   "tasks": 100,
+   "attempts": {
+    "1": 100
+   },
+   "solved": {
+    "1": [
+     0.43,
+     0.33,
+     0.53
+    ]
+   },
+   "solved_by_domain": {
+    "retail": 0.25,
+    "airline": 0.75
+   },
+   "tool_calls": {
+    "calls": 938,
+    "valid": 938,
+    "problems": {}
+   },
+   "minus GPT-6 Luna": [
+    -0.22,
+    -0.33,
+    -0.11
+   ]
+  },
+  "2B, trained": {
+   "run": "final-2b-trained",
+   "commit": null,
+   "tasks": 100,
+   "attempts": {
+    "1": 100
+   },
+   "solved": {
+    "1": [
+     0.52,
+     0.42,
+     0.62
+    ]
+   },
+   "solved_by_domain": {
+    "retail": 0.421875,
+    "airline": 0.6944444444444444
+   },
+   "tool_calls": {
+    "calls": 876,
+    "valid": 876,
+    "problems": {}
+   },
+   "minus 2B, untrained": [
+    0.09,
+    -0.02,
+    0.2
+   ],
+   "minus GPT-6 Luna": [
+    -0.13,
+    -0.25,
+    -0.009750000000003638
+   ]
+  },
+  "4B, untrained": {
+   "run": "final-4b",
+   "commit": null,
+   "tasks": 100,
+   "attempts": {
+    "2": 100
+   },
+   "solved": {
+    "1": [
+     0.595,
+     0.515,
+     0.675
+    ],
+    "2": [
+     0.45,
+     0.35,
+     0.55
+    ]
+   },
+   "solved_by_domain": {
+    "retail": 0.46875,
+    "airline": 0.8194444444444444
+   },
+   "tool_calls": {
+    "calls": 1697,
+    "valid": 1697,
+    "problems": {}
+   },
+   "minus GPT-6 Luna": [
+    -0.055,
+    -0.155,
+    0.045
+   ]
+  },
+  "4B, trained": {
+   "run": "final-4b-trained",
+   "commit": null,
+   "tasks": 100,
+   "attempts": {
+    "2": 100
+   },
+   "solved": {
+    "1": [
+     0.585,
+     0.505,
+     0.66
+    ],
+    "2": [
+     0.42,
+     0.32,
+     0.52
+    ]
+   },
+   "solved_by_domain": {
+    "retail": 0.5546875,
+    "airline": 0.6388888888888888
+   },
+   "tool_calls": {
+    "calls": 1642,
+    "valid": 1621,
+    "problems": {
+     "arguments: nonfree_baggages is missing": 21
+    }
+   },
+   "minus 4B, untrained": [
+    -0.01,
+    -0.095,
+    0.07
+   ],
+   "minus GPT-6 Luna": [
+    -0.065,
+    -0.165,
+    0.035124999999998185
+   ]
+  }
+ },
+ "first exam": {
+  "GPT-6 Luna": {
+   "run": "exam-luna",
+   "commit": null,
+   "tasks": 100,
+   "attempts": {
+    "1": 100
+   },
+   "solved": {
+    "1": [
+     0.67,
+     0.58,
+     0.76
+    ]
+   },
+   "solved_by_domain": {
+    "retail": 0.5625,
+    "airline": 0.8611111111111112
+   },
+   "tool_calls": {
+    "calls": 856,
+    "valid": 856,
+    "problems": {}
+   }
+  },
+  "2B, untrained": {
+   "run": "exam-2b",
+   "commit": null,
+   "tasks": 100,
+   "attempts": {
+    "2": 99,
+    "1": 1
+   },
+   "solved": {
+    "1": [
+     0.395,
+     0.31,
+     0.48
+    ]
+   },
+   "solved_by_domain": {
+    "retail": 0.390625,
+    "airline": 0.4027777777777778
+   },
+   "tool_calls": {
+    "calls": 1769,
+    "valid": 1769,
+    "problems": {}
+   },
+   "minus GPT-6 Luna": [
+    -0.275,
+    -0.3751249999999999,
+    -0.17
+   ]
+  },
+  "2B, trained": {
+   "run": "exam-2b-trained",
+   "commit": null,
+   "tasks": 100,
+   "attempts": {
+    "2": 100
+   },
+   "solved": {
+    "1": [
+     0.515,
+     0.435,
+     0.595
+    ],
+    "2": [
+     0.36,
+     0.27,
+     0.46
+    ]
+   },
+   "solved_by_domain": {
+    "retail": 0.484375,
+    "airline": 0.5694444444444444
+   },
+   "tool_calls": {
+    "calls": 1721,
+    "valid": 1721,
+    "problems": {}
+   },
+   "minus 2B, untrained": [
+    0.12,
+    0.035,
+    0.205
+   ],
+   "minus GPT-6 Luna": [
+    -0.155,
+    -0.26,
+    -0.05
+   ]
+  }
+ },
+ "test": {
+  "GPT-6 Luna": {
+   "run": "test-prompt",
+   "commit": "deeed9a60c211f7491f25bdb80858f263770c166",
+   "tasks": 100,
+   "attempts": {
+    "2": 100
+   },
+   "solved": {
+    "1": [
+     0.67,
+     0.59,
+     0.75
+    ],
+    "2": [
+     0.58,
+     0.49,
+     0.67
+    ]
+   },
+   "solved_by_domain": {
+    "retail": 0.8375,
+    "airline": 0.775,
+    "telecom": 0.45
+   },
+   "tool_calls": {
+    "calls": 1697,
+    "valid": 1697,
+    "problems": {}
+   }
+  },
+  "2B, untrained": {
+   "run": "test-2b-base",
+   "commit": "c99d687725d584260cd7d5c69d477a83318f3e89",
+   "tasks": 100,
+   "attempts": {
+    "2": 95,
+    "1": 5
+   },
+   "solved": {
+    "1": [
+     0.675,
+     0.595,
+     0.755
+    ]
+   },
+   "solved_by_domain": {
+    "retail": 0.5875,
+    "airline": 0.55,
+    "telecom": 0.825
+   },
+   "tool_calls": {
+    "calls": 1470,
+    "valid": 1464,
+    "problems": {
+     "unknown tool": 6
+    }
+   },
+   "minus GPT-6 Luna": [
+    0.005,
+    -0.1,
+    0.11
+   ]
+  },
+  "2B, trained": {
+   "run": "test-2b-trained",
+   "commit": "c99d687725d584260cd7d5c69d477a83318f3e89",
+   "tasks": 100,
+   "attempts": {
+    "2": 100
+   },
+   "solved": {
+    "1": [
+     0.715,
+     0.645,
+     0.785
+    ],
+    "2": [
+     0.56,
+     0.46,
+     0.65
+    ]
+   },
+   "solved_by_domain": {
+    "retail": 0.65,
+    "airline": 0.5,
+    "telecom": 0.8875
+   },
+   "tool_calls": {
+    "calls": 1392,
+    "valid": 1390,
+    "problems": {
+     "unknown tool": 2
+    }
+   },
+   "minus 2B, untrained": [
+    0.04,
+    -0.045,
+    0.125
+   ],
+   "minus GPT-6 Luna": [
+    0.045,
+    -0.065,
+    0.16
+   ]
+  },
+  "4B, untrained": {
+   "run": "test-4b-base",
+   "commit": "9de51973b1e9f3ee7b594d2f280eb3a901c747df",
+   "tasks": 100,
+   "attempts": {
+    "4": 100
+   },
+   "solved": {
+    "1": [
+     0.865,
+     0.815,
+     0.9125
+    ],
+    "2": [
+     0.7933333333333334,
+     0.725,
+     0.86
+    ],
+    "3": [
+     0.7475,
+     0.6675,
+     0.825
+    ],
+    "4": [
+     0.71,
+     0.62,
+     0.8
+    ]
+   },
+   "solved_by_domain": {
+    "retail": 0.8,
+    "airline": 0.825,
+    "telecom": 0.95
+   },
+   "tool_calls": {
+    "calls": 2831,
+    "valid": 2825,
+    "problems": {
+     "unknown tool": 6
+    }
+   },
+   "minus GPT-6 Luna": [
+    0.195,
+    0.1075,
+    0.2875
+   ]
+  },
+  "4B, trained": {
+   "run": "test-4b-trained",
+   "commit": "c99d687725d584260cd7d5c69d477a83318f3e89",
+   "tasks": 100,
+   "attempts": {
+    "2": 100
+   },
+   "solved": {
+    "1": [
+     0.75,
+     0.675,
+     0.82
+    ],
+    "2": [
+     0.64,
+     0.55,
+     0.73
+    ]
+   },
+   "solved_by_domain": {
+    "retail": 0.675,
+    "airline": 0.625,
+    "telecom": 0.8875
+   },
+   "tool_calls": {
+    "calls": 1352,
+    "valid": 1351,
+    "problems": {
+     "unknown tool": 1
+    }
+   },
+   "minus 4B, untrained": [
+    -0.115,
+    -0.175,
+    -0.0575
+   ],
+   "minus GPT-6 Luna": [
+    0.08,
+    -0.025,
+    0.185
+   ]
+  }
+ },
+ "system": {
+  "tasks": 95,
+  "gap": [
+   0.05526315789473684,
+   -0.002631578947368421,
+   0.11315789473684211
+  ],
+  "small": {
+   "conversations": 173,
+   "solved": [
+    0.8947368421052632,
+    0.8368421052631579,
+    0.9421052631578948
+   ],
+   "turns": 2340,
+   "sent_as_first_written": 2281,
+   "usd_large_model": 0.0009705078612716762
+  },
+  "large": {
+   "conversations": 380,
+   "solved": [
+    0.8394736842105263,
+    0.7842105263157895,
+    0.8894736842105263
+   ],
+   "turns": 4785,
+   "sent_as_first_written": 4485,
+   "usd_large_model": 0.002708063947368421
+  }
+ },
+ "load": {
+  "gpu": "A100 SXM4 80 GB",
+  "usd_per_hour": 2.204,
+  "chats": [
+   {
+    "users": 1,
+    "answers": 108,
+    "requests": 108,
+    "failed": 0,
+    "p50": 0.17,
+    "p95": 0.33,
+    "answers_per_second": 5.1
+   },
+   {
+    "users": 8,
+    "answers": 721,
+    "requests": 721,
+    "failed": 0,
+    "p50": 0.44,
+    "p95": 0.98,
+    "answers_per_second": 15.9
+   },
+   {
+    "users": 32,
+    "answers": 721,
+    "requests": 721,
+    "failed": 0,
+    "p50": 0.78,
+    "p95": 1.9,
+    "answers_per_second": 34.7
+   },
+   {
+    "users": 64,
+    "answers": 721,
+    "requests": 721,
+    "failed": 0,
+    "p50": 1.19,
+    "p95": 4.92,
+    "answers_per_second": 39.6
+   }
+  ],
+  "conversations": [
+   {
+    "users": 1,
+    "conversations": 2,
+    "answers": 28,
+    "failed": 0,
+    "seconds": 37.8,
+    "p50": 0.9,
+    "p95": 5.19,
+    "answers_per_second": 0.7,
+    "tokens_per_answer": 171.7,
+    "conversations_per_hour": 190
+   },
+   {
+    "users": 8,
+    "conversations": 16,
+    "answers": 223,
+    "failed": 0,
+    "seconds": 74.9,
+    "p50": 1.22,
+    "p95": 7.5,
+    "answers_per_second": 3.0,
+    "tokens_per_answer": 174.7,
+    "conversations_per_hour": 769
+   },
+   {
+    "users": 32,
+    "conversations": 64,
+    "answers": 915,
+    "failed": 0,
+    "seconds": 153.7,
+    "p50": 2.23,
+    "p95": 14.32,
+    "answers_per_second": 6.0,
+    "tokens_per_answer": 170.5,
+    "conversations_per_hour": 1499
+   },
+   {
+    "users": 64,
+    "conversations": 128,
+    "answers": 1810,
+    "failed": 0,
+    "seconds": 269.9,
+    "p50": 4.71,
+    "p95": 27.8,
+    "answers_per_second": 6.7,
+    "tokens_per_answer": 173.5,
+    "conversations_per_hour": 1707
+   }
+  ]
  }
 }

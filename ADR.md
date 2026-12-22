@@ -182,6 +182,10 @@ trained 4B. If it does worse than the untrained one on the development tasks, it
 The full system was started twice. The first start served the untrained 4B with the chat template of the trained one, against
 decision 7. I noticed after 14 conversations, 13 of them solved, set them aside and started again.
 
+**How it ended.** The budget ran out after 173 of the 200 conversations of the full system and 195 of the 200 of the untrained 2B.
+Five airline tasks were never tried by the full system, so it is compared on the other 95. The trained 4B did worse than the
+untrained one on the development tasks (71.2% against 78.1%), so the untrained one went into the system.
+
 **Added while the tests ran.** How sure the 2B is of an answer, taken as the probability it gave to the whole answer. The cut-off is
 the lowest one at which 95% of the answers above it were right on the development chats. It is then used unchanged on the 1,004
 test chats, to say how much the model could do alone and how often it would be right. The first pass had not recorded any

@@ -35,6 +35,10 @@ The goal, the targets and where each one stands are in [PLAN.md](PLAN.md). The d
   to the benchmark's limit of 15 minutes. I stopped the runs before one was cut off, and went on after the trainings.
 - **My first demo was unfair.** It showed two mistakes of GPT-6 Luna, and one of them it makes only at a weaker setting than the
   one I compare with. That one is gone.
+- **More teaching made a good model worse.** The 4B learned from practice conversations that always ended with a change, and made
+  more wrong changes afterwards. The untrained one stays.
+- **I closed the laptop and the tests stopped.** They ran on a rented GPU, but the program that asks the questions did not.
+  Conversations that were open at that moment were thrown away and held again.
 
 ## v1, finished on 2026-12-19
 

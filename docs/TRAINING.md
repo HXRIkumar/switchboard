@@ -77,33 +77,117 @@ policy, and each one is tried out once in the real environment before I use it. 
 no model has learned from a conversation with one of them.
 
 <!-- EXAM:START -->
-*Still running. The numbers follow.*
+100 invented tasks with two to four requests each, from customers that no training conversation had. Ranges are 95% intervals.
+
+| | Solved | Solved twice in a row | Retail | Airline | Valid tool calls |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2B, untrained | 43.0% (33% to 53%) | tried once | 25% | 75% | 100.0% |
+| 2B, trained | 52.0% (42% to 62%) | tried once | 42% | 69% | 100.0% |
+| 4B, trained | 58.5% (50% to 66%) | 42% (32% to 52%) | 55% | 64% | 98.7% |
+| 4B, untrained | 59.5% (52% to 68%) | 45% (35% to 55%) | 47% | 82% | 100.0% |
+| **GPT-6 Luna** | **65.0% (55% to 74%)** | **tried once** | **56%** | **81%** | **100.0%** |
+
+Compared task by task:
+
+- 2B, trained against 2B, untrained: +9.0 points (-2.0 to +20.0)
+- 2B, trained against GPT-6 Luna: -13.0 points (-25.0 to -1.0)
+- 4B, trained against 4B, untrained: -1.0 points (-9.5 to +7.0)
+- 4B, trained against GPT-6 Luna: -6.5 points (-16.5 to +3.5)
 <!-- EXAM:END -->
 
 There was a first exam, and I used its results to decide how to go on. That makes it a poor final test, so I made a second one
 from another seed, which every model took once. For completeness, this is the first:
 
 <!-- FIRSTEXAM:START -->
-*Still running. The numbers follow.*
+Another 100 tasks of the same kind, which I looked at while I was still changing the training. Ranges are 95% intervals.
+
+| | Solved | Solved twice in a row | Retail | Airline | Valid tool calls |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2B, untrained | 39.5% (31% to 48%) | not all tried twice | 39% | 40% | 100.0% |
+| 2B, trained | 51.5% (44% to 60%) | 36% (27% to 46%) | 48% | 57% | 100.0% |
+| **GPT-6 Luna** | **67.0% (58% to 76%)** | **tried once** | **56%** | **86%** | **100.0%** |
+
+Compared task by task:
+
+- 2B, trained against 2B, untrained: +12.0 points (+3.5 to +20.5)
+- 2B, trained against GPT-6 Luna: -15.5 points (-26.0 to -5.0)
 <!-- FIRSTEXAM:END -->
 
 ### 4. The public benchmark
 
 <!-- SMALLTEST:START -->
-*Still running. The numbers follow.*
+The 100 test tasks of τ²-bench, with the same instructions for every model. Ranges are 95% intervals.
+
+| | Solved | Solved twice in a row | Retail | Airline | Telecom | Valid tool calls |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GPT-6 Luna | 67.0% (59% to 75%) | 58% (49% to 67%) | 84% | 78% | 45% | 100.0% |
+| 2B, untrained | 67.5% (60% to 76%) | not all tried twice | 59% | 55% | 82% | 99.6% |
+| 2B, trained | 71.5% (64% to 78%) | 56% (46% to 65%) | 65% | 50% | 89% | 99.9% |
+| 4B, trained | 75.0% (68% to 82%) | 64% (55% to 73%) | 68% | 62% | 89% | 99.9% |
+| **4B, untrained** | **86.5% (82% to 91%)** | **79% (72% to 86%)** | **80%** | **82%** | **95%** | **99.8%** |
+
+Compared task by task:
+
+- 2B, trained against 2B, untrained: +4.0 points (-4.5 to +12.5)
+- 2B, trained against GPT-6 Luna: +4.5 points (-6.5 to +16.0)
+- 4B, trained against 4B, untrained: -11.5 points (-17.5 to -5.8)
+- 4B, trained against GPT-6 Luna: +8.0 points (-2.5 to +18.5)
 <!-- SMALLTEST:END -->
+
+The untrained 4B is the best of them. With the right instructions, it needs no training for this. GPT-6 Luna's weak spot is phone
+support, where it hands the customer to a person too early.
+
+### 5. The small model inside the full system
+
+Switchboard checks every risky step before it happens. Here the untrained 4B acts, GPT-6 Luna reviews the risky steps, and it takes
+over a step that was held back:
+
+<!-- SYSTEM:START -->
+95 test tasks that both have done. Ranges are 95% intervals.
+
+| Who acts | GPT-6 Luna | **4B, untrained** |
+| --- | ---: | ---: |
+| Solved | 83.9% (78% to 89%) | **89.5% (84% to 94%)** |
+| Turns written by the 4B | | 97.5% |
+| GPT-6 Luna, per conversation | $0.0027 | $0.0010 |
+| GPU, per conversation, when it is busy | | $0.0013 |
+| **Together** | $0.0027 | **$0.0023** (-16%) |
+
+The difference in solved tasks is +5.5 points (-0.3 to +11.3).
+<!-- SYSTEM:END -->
+
+The small model does the work without a loss that I can measure. Two things to know. It costs less only if the GPU is busy: this price
+assumes 64 conversations at a time, and I had aimed for 30% less, not this. And the 4B alone solves 87.6% of these tasks, so the checks
+add little to it (+1.8 points, -2.4 to +6.1). Five airline tasks are missing, because the budget ran out before their turn.
+
+### 6. Under load
+
+Both models behind the [gateway](https://github.com/HXRIkumar/LLM-Gateway), on one A100. The trained 2B chooses actions in chats. The
+4B holds recorded conversations again, turn by turn, with the policy and all tools. The users do not pause to think or type, so 64 of
+them stand for many more real ones:
+
+<!-- LOAD:START -->
+| Users at once | Actions a second | Time per action, half / 95% below | Conversations an hour | Time per turn, half / 95% below | Failed |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 5.1 | 0.17 / 0.33 s | 190 | 0.9 / 5.19 s | 0 of 136 |
+| 8 | 15.9 | 0.44 / 0.98 s | 769 | 1.22 / 7.5 s | 0 of 944 |
+| 32 | 34.7 | 0.78 / 1.9 s | 1,499 | 2.23 / 14.32 s | 0 of 1,636 |
+| 64 | 39.6 | 1.19 / 4.92 s | 1,707 | 4.71 / 27.8 s | 0 of 2,531 |
+<!-- LOAD:END -->
+
+With 64 long conversations at once nothing fails, but one turn in twenty takes 28 seconds or more. For a live chat I would stay below 32.
 
 ## What did not work
 
 **Teaching whole conversations to a model that was already good.** The trained 4B is worse than the untrained one on the public
-benchmark, by 11.5 points (6.0 to 17.8), and no better on the exam. It gave up less often, which was the aim. But it made a wrong
+benchmark, by 11.5 points (5.8 to 17.5), and no better on the exam. It gave up less often, which was the aim. But it made a wrong
 change in 16% of the conversations instead of 6%, and where handing over to a person was right, it did so in 20 of 30 cases instead
 of 50 of 60. The likely reason is what I gave it to practise on: none of its 321 shop conversations ended without a change or with a
 hand-over. It learned that there is always something to change. I have not tested this explanation, which would take the same
 training with such conversations added. The model is not published.
 
 For the 2B, the same kind of training gave +12.0 points on the first exam (3.5 to 20.5) and +9.0 on the final one (-2.0 to 20.0),
-so on the final exam alone it is not proven. It did not carry over to the public benchmark.
+so on the final exam alone it is not proven. On the public benchmark it was +4.0 (-4.5 to 12.5), which is not proven either.
 
 **Copying a teacher that was no better.** My first teacher was Qwen3.5-9B. It solved 72% of its practice tasks. I trained the 4B
 on what it got right, and on the 40 development tasks nothing changed: 78.1% before, 79.2% after. When I measured the untrained
