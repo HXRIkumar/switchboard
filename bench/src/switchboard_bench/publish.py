@@ -17,6 +17,17 @@ from switchboard_bench.report import attempts, load
 from switchboard_bench.run import DATA, ROOT, WORK
 from switchboard_bench.splits import DOMAINS
 from switchboard_bench.stats import interval, paired_difference, pass_hat_k
+from switchboard_bench.validity import problem
+
+
+def valid_calls(rows: list[dict]) -> dict:
+    """Tool calls that name a real tool with arguments that match its schema."""
+    from tau2.registry import registry
+
+    tools = {d: {t.name: t.openai_schema["function"]["parameters"] for t in registry.get_env_constructor(d)().get_tools()} for d in DOMAINS}
+    calls = [(s["domain"], c) for s in rows for m in s["messages"] if m["role"] == "assistant" for c in m.get("tool_calls") or []]
+    broken = Counter(p for d, c in calls if (p := problem(c, tools[d])))
+    return {"calls": len(calls), "valid": len(calls) - sum(broken.values()), "problems": dict(broken.most_common(10))}
 
 
 def percentile(values: list[float], p: float) -> float:
@@ -53,6 +64,7 @@ def measure(name: str) -> dict:
         "pass_hat_by_domain": {d: scores({t: a for t, a in by_task.items() if t.startswith(f"{d}/")}) for d in DOMAINS},
         "failures": {d: dict(c) for d, c in failures.items()},
         "calls_held_back": dict(held),
+        "tool_calls": valid_calls(rows),
         "attempts": by_task,
     }
 

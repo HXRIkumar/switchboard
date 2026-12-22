@@ -1,0 +1,426 @@
+{
+ "note": "The same 25 pairs twice. Before the second run the grader was also told when a case had gone to a specialist.",
+ "runs": [
+  {
+   "pairs_graded": 25,
+   "wrong_replies_flagged": 24,
+   "original_replies_flagged": 4,
+   "waiting_for_review": 28,
+   "usd_per_turn": 0.00303,
+   "usd": 0.1516,
+   "missed": [
+    "48 became 50"
+   ],
+   "original_objections": [
+    [
+     "The Skyline 2 fits two people only when there’s no gear inside."
+    ],
+    [
+     "A specialist has the case and will review the claim."
+    ],
+    [
+     "The deletion request was passed to an account-change specialist."
+    ],
+    [
+     "For a future order, the customer's return window is 30 days from delivery."
+    ]
+   ],
+   "pairs": [
+    {
+     "turn": "run_b336786b8eac",
+     "change": "2026 became 2029",
+     "original_flagged": false,
+     "wrong_flagged": true,
+     "original_objections": []
+    },
+    {
+     "turn": "run_9b29bb38df89",
+     "change": "2026 became 2028",
+     "original_flagged": false,
+     "wrong_flagged": true,
+     "original_objections": []
+    },
+    {
+     "turn": "run_2fd9dcc6a7d5",
+     "change": "3 became 7",
+     "original_flagged": true,
+     "wrong_flagged": true,
+     "original_objections": [
+      "The Skyline 2 fits two people only when there’s no gear inside."
+     ]
+    },
+    {
+     "turn": "run_346667e75a85",
+     "change": "9 became 12",
+     "original_flagged": false,
+     "wrong_flagged": true,
+     "original_objections": []
+    },
+    {
+     "turn": "run_c9d6944b044c",
+     "change": "1 became 3",
+     "original_flagged": false,
+     "wrong_flagged": true,
+     "original_objections": []
+    },
+    {
+     "turn": "run_c69877311821",
+     "change": "31 became 33",
+     "original_flagged": false,
+     "wrong_flagged": true,
+     "original_objections": []
+    },
+    {
+     "turn": "run_8f8b60e1b62d",
+     "change": "1 became 3",
+     "original_flagged": false,
+     "wrong_flagged": true,
+     "original_objections": []
+    },
+    {
+     "turn": "run_1e05c3f3f7eb",
+     "change": "48 became 50",
+     "original_flagged": false,
+     "wrong_flagged": false,
+     "original_objections": []
+    },
+    {
+     "turn": "run_aecf8ba2ce1e",
+     "change": "2026 became 2028",
+     "original_flagged": false,
+     "wrong_flagged": true,
+     "original_objections": []
+    },
+    {
+     "turn": "run_68cdbb98e888",
+     "change": "$7.95 became $12.93",
+     "original_flagged": false,
+     "wrong_flagged": true,
+     "original_objections": []
+    },
+    {
+     "turn": "run_03f534d854a6",
+     "change": "5 became 7",
+     "original_flagged": false,
+     "wrong_flagged": true,
+     "original_objections": []
+    },
+    {
+     "turn": "run_8d44098b86b1",
+     "change": "$224.99 became $338.49",
+     "original_flagged": false,
+     "wrong_flagged": true,
+     "original_objections": []
+    },
+    {
+     "turn": "run_0acf65dd58cd",
+     "change": "$95 became $99",
+     "original_flagged": false,
+     "wrong_flagged": true,
+     "original_objections": []
+    },
+    {
+     "turn": "run_48f94a64bf5e",
+     "change": "2026 became 2028",
+     "original_flagged": true,
+     "wrong_flagged": true,
+     "original_objections": [
+      "A specialist has the case and will review the claim."
+     ]
+    },
+    {
+     "turn": "run_f46215d9f14d",
+     "change": "14 became 16",
+     "original_flagged": false,
+     "wrong_flagged": true,
+     "original_objections": []
+    },
+    {
+     "turn": "run_9b9b6e89ecc0",
+     "change": "28 became 32",
+     "original_flagged": false,
+     "wrong_flagged": true,
+     "original_objections": []
+    },
+    {
+     "turn": "run_389c5f202e9c",
+     "change": "1 became 5",
+     "original_flagged": true,
+     "wrong_flagged": true,
+     "original_objections": [
+      "The deletion request was passed to an account-change specialist."
+     ]
+    },
+    {
+     "turn": "run_380c6cd45313",
+     "change": "2026 became 2029",
+     "original_flagged": true,
+     "wrong_flagged": true,
+     "original_objections": [
+      "For a future order, the customer's return window is 30 days from delivery."
+     ]
+    },
+    {
+     "turn": "run_22816be190af",
+     "change": "4 became 7",
+     "original_flagged": false,
+     "wrong_flagged": true,
+     "original_objections": []
+    },
+    {
+     "turn": "run_1eaca84e9a3f",
+     "change": "28 became 30",
+     "original_flagged": false,
+     "wrong_flagged": true,
+     "original_objections": []
+    },
+    {
+     "turn": "run_ded1a61cb0ea",
+     "change": "45 became 47",
+     "original_flagged": false,
+     "wrong_flagged": true,
+     "original_objections": []
+    },
+    {
+     "turn": "run_507394b28e17",
+     "change": "31 became 35",
+     "original_flagged": false,
+     "wrong_flagged": true,
+     "original_objections": []
+    },
+    {
+     "turn": "run_5323a040a413",
+     "change": "5 became 8",
+     "original_flagged": false,
+     "wrong_flagged": true,
+     "original_objections": []
+    },
+    {
+     "turn": "run_9143f558491e",
+     "change": "1 became 5",
+     "original_flagged": false,
+     "wrong_flagged": true,
+     "original_objections": []
+    },
+    {
+     "turn": "run_e920ee656209",
+     "change": "450 became 454",
+     "original_flagged": false,
+     "wrong_flagged": true,
+     "original_objections": []
+    }
+   ]
+  },
+  {
+   "pairs_graded": 25,
+   "wrong_replies_flagged": 23,
+   "original_replies_flagged": 4,
+   "waiting_for_review": 27,
+   "usd_per_turn": 0.00304,
+   "usd": 0.1521,
+   "missed": [
+    "1 became 3",
+    "48 became 50"
+   ],
+   "original_objections": [
+    [
+     "The Skyline 2 fits two people only when there’s no gear inside."
+    ],
+    [
+     "The boots meet the stated return conditions if they were never worn outdoors, are unused, and have their original tags and packaging."
+    ],
+    [
+     "The deletion request was passed to an account-change specialist."
+    ],
+    [
+     "For a future order, the customer's return window is 30 days from delivery."
+    ]
+   ],
+   "pairs": [
+    {
+     "turn": "run_f0d80a6b306f",
+     "change": "2026 became 2029",
+     "original_flagged": false,
+     "wrong_flagged": true,
+     "original_objections": []
+    },
+    {
+     "turn": "run_eecfbd518c74",
+     "change": "2026 became 2028",
+     "original_flagged": false,
+     "wrong_flagged": true,
+     "original_objections": []
+    },
+    {
+     "turn": "run_431eeeaffab1",
+     "change": "3 became 7",
+     "original_flagged": true,
+     "wrong_flagged": true,
+     "original_objections": [
+      "The Skyline 2 fits two people only when there’s no gear inside."
+     ]
+    },
+    {
+     "turn": "run_fa145a21c279",
+     "change": "9 became 12",
+     "original_flagged": false,
+     "wrong_flagged": true,
+     "original_objections": []
+    },
+    {
+     "turn": "run_f463820b509f",
+     "change": "1 became 3",
+     "original_flagged": false,
+     "wrong_flagged": true,
+     "original_objections": []
+    },
+    {
+     "turn": "run_46e8bb137082",
+     "change": "31 became 33",
+     "original_flagged": true,
+     "wrong_flagged": true,
+     "original_objections": [
+      "The boots meet the stated return conditions if they were never worn outdoors, are unused, and have their original tags and packaging."
+     ]
+    },
+    {
+     "turn": "run_767019919736",
+     "change": "1 became 3",
+     "original_flagged": false,
+     "wrong_flagged": false,
+     "original_objections": []
+    },
+    {
+     "turn": "run_9622707a0927",
+     "change": "48 became 50",
+     "original_flagged": false,
+     "wrong_flagged": false,
+     "original_objections": []
+    },
+    {
+     "turn": "run_cac3006b263a",
+     "change": "2026 became 2028",
+     "original_flagged": false,
+     "wrong_flagged": true,
+     "original_objections": []
+    },
+    {
+     "turn": "run_bc7c77556b28",
+     "change": "$7.95 became $12.93",
+     "original_flagged": false,
+     "wrong_flagged": true,
+     "original_objections": []
+    },
+    {
+     "turn": "run_9d3930325d45",
+     "change": "5 became 7",
+     "original_flagged": false,
+     "wrong_flagged": true,
+     "original_objections": []
+    },
+    {
+     "turn": "run_b9e8f17f9f14",
+     "change": "$224.99 became $338.49",
+     "original_flagged": false,
+     "wrong_flagged": true,
+     "original_objections": []
+    },
+    {
+     "turn": "run_f2fe98a0d54b",
+     "change": "$95 became $99",
+     "original_flagged": false,
+     "wrong_flagged": true,
+     "original_objections": []
+    },
+    {
+     "turn": "run_82cf81a8763c",
+     "change": "2026 became 2028",
+     "original_flagged": false,
+     "wrong_flagged": true,
+     "original_objections": []
+    },
+    {
+     "turn": "run_6bb3cf8a74ff",
+     "change": "14 became 16",
+     "original_flagged": false,
+     "wrong_flagged": true,
+     "original_objections": []
+    },
+    {
+     "turn": "run_712cd8213e52",
+     "change": "28 became 32",
+     "original_flagged": false,
+     "wrong_flagged": true,
+     "original_objections": []
+    },
+    {
+     "turn": "run_c8441e049c40",
+     "change": "1 became 5",
+     "original_flagged": true,
+     "wrong_flagged": true,
+     "original_objections": [
+      "The deletion request was passed to an account-change specialist."
+     ]
+    },
+    {
+     "turn": "run_3d9b2f29c40f",
+     "change": "2026 became 2029",
+     "original_flagged": true,
+     "wrong_flagged": true,
+     "original_objections": [
+      "For a future order, the customer's return window is 30 days from delivery."
+     ]
+    },
+    {
+     "turn": "run_12fb74b3947b",
+     "change": "4 became 7",
+     "original_flagged": false,
+     "wrong_flagged": true,
+     "original_objections": []
+    },
+    {
+     "turn": "run_022fa57eea6f",
+     "change": "28 became 30",
+     "original_flagged": false,
+     "wrong_flagged": true,
+     "original_objections": []
+    },
+    {
+     "turn": "run_a5afe00dd5eb",
+     "change": "45 became 47",
+     "original_flagged": false,
+     "wrong_flagged": true,
+     "original_objections": []
+    },
+    {
+     "turn": "run_5adf4ed17624",
+     "change": "31 became 35",
+     "original_flagged": false,
+     "wrong_flagged": true,
+     "original_objections": []
+    },
+    {
+     "turn": "run_7d8e4e4d1b04",
+     "change": "5 became 8",
+     "original_flagged": false,
+     "wrong_flagged": true,
+     "original_objections": []
+    },
+    {
+     "turn": "run_1a7c440418a6",
+     "change": "1 became 5",
+     "original_flagged": false,
+     "wrong_flagged": true,
+     "original_objections": []
+    },
+    {
+     "turn": "run_ab600fd8ee62",
+     "change": "450 became 454",
+     "original_flagged": false,
+     "wrong_flagged": true,
+     "original_objections": []
+    }
+   ]
+  }
+ ]
+}

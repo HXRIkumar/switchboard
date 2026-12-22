@@ -135,6 +135,12 @@ flowchart LR
 `make loop-chaos` kills the workers at random and checks the books. In one run 15 kills caused 400
 repeated messages, and all 3,000 turns were in the database once with the right total.
 
+**Does the grader notice a wrong reply?** `scripts/loop_grading.py` takes recorded replies, changes one
+number in a copy, and sends both through Kafka. On 25 pairs, graded twice, it flagged 47 of 50 wrong
+replies and 8 of 50 good ones, at $0.003 per reply. That is good enough to choose what a person looks at,
+and not good enough to block a reply by itself. A changed number is also an easy error to see; a wrong
+promise in the right words would be harder. ([data](results/live-grading.json))
+
 ## When things go wrong
 
 | What happens | What the customer sees |
