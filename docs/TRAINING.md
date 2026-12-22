@@ -1,0 +1,87 @@
+# How I trained a small model to do support work
+
+I wanted to know how small a model can be and still do the job of a support agent. So I took Qwen3.5-2B, which is small
+enough to run on a laptop, and taught it two things: to work in a shop's system the way its human agents do, and to handle
+whole conversations with tools. This page shows what came out, how I did it, and what did not work first.
+
+## Results
+
+### 1. Real chats between people
+
+[ABCD](https://github.com/asappresearch/abcd) is a set of 10,042 support chats. One person plays a customer of a clothes shop.
+Another one, trained on the shop's rulebook, helps them and works in the shop's system at the same time. At each point where
+that person did something in the system, the model reads the chat so far and has to choose the same action, with the same
+details. Every model gets the same rulebook and the same question.
+
+<!-- CHATS:START -->
+<!-- CHATS:END -->
+
+GPT-6 Luna is also shown 12 past chats with the right answers, because that is what anyone would try before training a model.
+
+### 2. A hard exam
+
+τ²-bench has only 57 shop tasks and 24 airline tasks to practise on, and a good model already solves most of them. So I wrote
+a [generator](../bench/src/switchboard_bench/invent.py) that makes harder ones from the shop's and the airline's own records:
+two to four requests from one customer, a second choice if the first is sold out, a price limit, a change of mind after the
+agent has listed the details, a refund to the wrong card, a claim that is not true. What the right result is follows from the
+policy, and each one is tried out once in the real environment before I use it. Every fifth customer is kept for the exam, and
+no model has learned from a conversation with one of them.
+
+<!-- EXAM:START -->
+<!-- EXAM:END -->
+
+### 3. The public benchmark
+
+<!-- SMALLTEST:START -->
+<!-- SMALLTEST:END -->
+
+## What did not work
+
+**Copying a teacher that was no better.** My first teacher was Qwen3.5-9B. It solved 72% of its practice tasks. I trained the 4B
+on what it got right, and on the 40 development tasks nothing changed: 78.1% before, 79.2% after. When I measured the untrained
+4B on the test tasks, I saw why. It was already at 86.5%.
+
+**Reinforcement learning on a model that already knew the job.** Next I let the 4B try each practice task several times and
+learn from its better attempts (GRPO, [rl.py](../bench/colab/rl.py)). One round used 304 conversations. After every step I
+checked whether what it learned from some tasks helped on tasks it had not learned from yet. It did not: the measure stayed
+around zero for all 16 steps. I stopped there, because more rounds would have cost hours of GPU time without a sign of life.
+
+Two things from that attempt stayed. Credit goes to
+[single changes](../bench/src/switchboard_bench/practice.py), not to whole conversations: if an agent gets the first request
+right and the second one wrong, only the second part is marked down. And there is a repaired shop for practice, see below.
+
+**A smaller model, just because it is small.** Qwen reports 48.8% for the 2B on this benchmark. With my instructions it solved
+67.7% of the development tasks untrained. So the size alone did not make room for a big step. A harder test did.
+
+## What worked
+
+**Learning from the people who do the job.** 4,000 of the ABCD chats, one pass, 20 minutes on one A100. A rulebook says what is allowed.
+The chats show what the shop's people really do, in which order, and how they write it down. That is something no prompt told
+the other models.
+
+**A teacher that knows the answers.** For every invented task I know the right result. So I give a larger open model
+(Qwen3.6-35B-A3B) that result and ask it to get there properly: identify the customer, look everything up, compare the options
+openly, wait for a yes. At first it still got a quarter of the tasks wrong, because it did not always stick to the answer. Now
+[code holds back](../bench/src/switchboard_bench/agent.py) every change that is not in the answer, and it solves about nine of ten.
+What the student learns from is only what was solved, never mentions the answer, and never uses a number before it was looked up.
+
+## What I found on the way
+
+- **The benchmark has a bug.** When several items of an order are swapped in one call, its shop gives all of them the price and
+  the options of the last one. A right answer, listed in another order, counts as wrong. I found it because an invented task
+  was never solved although the agent did everything right. Practice uses a repaired shop. The tests do not, so that every
+  model is measured the same way. It can touch 2 of the 100 test tasks.
+- **A clock can look like a bad model.** One evening the untrained model fell from 85% to 60% in practice. It was no worse. The GPU
+  was so busy that conversations ran into the 15-minute limit and counted as failures.
+- **More at once can be slower.** With 110 conversations at a time the model server ran out of memory for what it had read before,
+  read everything again, and worked at half the speed that it had with 80.
+- **A training that runs without a GPU looks like one that runs.** It printed a warning and carried on, on the processor. Now it refuses to start.
+
+## Limits
+
+- The people in the ABCD chats were paid to play customers. The words are theirs, the problems were given to them.
+- Part of what the model learned there is one company's habits. It would have to learn another company's from that company's chats.
+- The exam is made by the same generator as most of the practice, with other customers and orders. It shows that the model
+  handles this kind of work, not every kind.
+- The public benchmark's simulated customer is `gpt-6-luna` with [two extra sentences](../bench/src/switchboard_bench/customer.py)
+  in its instructions, so these numbers cannot be put next to the public leaderboard.

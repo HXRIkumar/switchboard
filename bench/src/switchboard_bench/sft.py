@@ -11,14 +11,19 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 from collections import Counter
 from pathlib import Path
 
+from switchboard_bench.guard import is_guarded, unseen_identifiers
+from switchboard_bench.invent import for_exam
 from switchboard_bench.report import load
-from switchboard_bench.run import DATA
+from switchboard_bench.run import DATA, save_name
 from switchboard_bench.splits import DOMAINS, task_ids
 
 MAX_PER_TASK = 4  # so that easy tasks, which are solved every time, do not crowd out the others
+USER_ID = re.compile(r"\b[a-z]+_[a-z]+_\d{3,5}\b")  # as in mei_davis_8935
+GIVEN_AWAY = re.compile(r"answer.key|\bthe key\b|new colleague", re.IGNORECASE)  # a coached agent that talks about what it was told
 
 
 def name(sim: dict) -> str:
@@ -40,16 +45,35 @@ def example(sim: dict, system_prompt: str, tools: list[dict]) -> dict:
     return {"id": name(sim), "domain": sim["domain"], "tools": tools, "messages": messages}
 
 
+def honest(sim: dict) -> bool:
+    """The agent never mentions the answers it was given, and never uses an identifier before it was looked up or said."""
+    seen: list[str] = []
+    for m in sim["messages"]:
+        if m["role"] == "assistant":
+            if GIVEN_AWAY.search(m.get("content") or ""):
+                return False
+            if any(unseen_identifiers(c["arguments"], seen) for c in m.get("tool_calls") or [] if is_guarded(c["name"])):
+                return False
+        elif m.get("content"):
+            seen.append(m["content"])
+    return True
+
+
+def customers(sim: dict) -> set[str]:
+    """Whose records the conversation was about."""
+    return set(USER_ID.findall(json.dumps(sim["messages"])))
+
+
 def select(sims: list[dict], allowed: dict[str, set[str]]) -> list[dict]:
     """Solved conversations on training tasks, at most a few per task, in an order fixed by a hash."""
     taken: Counter = Counter()
     chosen = []
     for s in sorted(sims, key=lambda s: hashlib.sha256(name(s).encode()).hexdigest()):
         key = (s["domain"], str(s["task_id"]))
-        if key[1] not in allowed[key[0]]:
+        if key[1] not in allowed[key[0]] and not key[1].startswith("new-"):  # those are invented, see invent.py
             raise ValueError(f"{key} is not a training task")
         solved = ((s.get("reward_info") or {}).get("reward") or 0) >= 1
-        if solved and taken[key] < MAX_PER_TASK:
+        if solved and taken[key] < MAX_PER_TASK and honest(s) and not any(map(for_exam, customers(s))):
             taken[key] += 1
             chosen.append(s)
     return chosen
@@ -64,7 +88,8 @@ def main() -> None:
     p.add_argument("runs", nargs="+")
     p.add_argument("--out", type=Path, required=True)
     a = p.parse_args()
-    sims = [{**s, "run": run} for run in a.runs for s in load(run)]
+    there = {run: [d for d in DOMAINS if (DATA / "simulations" / save_name(run, d) / "results.json").exists()] for run in a.runs}
+    sims = [{**s, "run": run} for run in a.runs for s in load(run, there[run])]
     chosen = select(sims, {d: set(task_ids(DATA, d, "train")) for d in DOMAINS})
     environments = {d: registry.get_env_constructor(d)() for d in DOMAINS}
     prompts = {d: INSTRUCTIONS.format(policy=e.get_policy()) for d, e in environments.items()}
