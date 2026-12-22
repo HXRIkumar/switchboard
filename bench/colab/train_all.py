@@ -17,7 +17,7 @@ for share in {shares}; do
   name=$(python -c "print(round(100 * $share))")
   [ -f adapter-$name/final/run.json ] && continue
   date +"share $share starts, %T"
-  python train.py --data sft.jsonl --share $share --epochs {epochs} --out /content/adapter-$name || {{ echo "share $share FAILED"; continue; }}
+  python train.py --data sft.jsonl --share $share --epochs {epochs} --accumulate 4 --out /content/adapter-$name || {{ echo "share $share FAILED"; continue; }}
   tar czf adapter-$name.tgz adapter-$name/final
   date +"share $share finished, %T"
 done
