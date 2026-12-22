@@ -35,6 +35,38 @@ def attempts(rows: list[dict]) -> dict[str, list[bool]]:
     return dict(out)
 
 
+def tools_of(domains: Iterable[str]) -> dict[str, dict]:
+    from tau2.registry import registry
+
+    return {d: {t.name: t.params for t in registry.get_env_constructor(d)().get_tools()} for d in domains}
+
+
+def valid_calls(rows: list[dict], tools: dict[str, dict]) -> tuple[int, int]:
+    """How many tool calls name a real tool and give it every detail in the right type, and how many there are.
+
+    A call that the shop turns down, such as one for an order that does not exist, is still a valid call.
+    """
+    from pydantic import ValidationError
+
+    good = total = 0
+    for r in rows:
+        for m in r["messages"]:
+            if m["role"] != "assistant":
+                continue
+            total += "<tool_call" in (m.get("content") or "")  # so garbled that it was taken for text
+            for call in m.get("tool_calls") or []:
+                total += 1
+                details = tools[r["domain"]].get(call["name"])
+                if details is None or set(call["arguments"]) - set(details.model_fields):
+                    continue
+                try:
+                    details.model_validate_json(json.dumps(call["arguments"]), strict=True)
+                    good += 1
+                except ValidationError:
+                    pass
+    return good, total
+
+
 def main(names: list[str]) -> None:
     runs = {n: load(n) for n in names}
     spend = defaultdict(float)
