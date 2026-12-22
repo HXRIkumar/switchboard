@@ -9,7 +9,7 @@ os.environ.setdefault("TAU2_DATA_DIR", "/nonexistent")
 from tau2.data_model.message import AssistantMessage, ToolCall, UserMessage
 
 from switchboard_bench import agent as module
-from switchboard_bench.agent import TRANSFER, GuardedAgent, PromptOnlyAgent
+from switchboard_bench.agent import TRANSFER, GuardedAgent, Models, PromptOnlyAgent
 
 
 def says(text):
@@ -31,7 +31,7 @@ def verdict(kind, problem=""):
 
 @pytest.fixture
 def converse(monkeypatch):
-    def run(script, customer="cancel W1000, yes please", kind=GuardedAgent):
+    def run(script, customer="cancel W1000, yes please", kind=GuardedAgent, **options):
         requests = []
 
         def generate(**kwargs):
@@ -40,7 +40,7 @@ def converse(monkeypatch):
 
         monkeypatch.setattr(module, "generate", generate)
         tool = types.SimpleNamespace(name="cancel", openai_schema={"function": {"description": "d"}})
-        agent = kind(tools=[tool], domain_policy="p", llm="m", llm_args={})
+        agent = kind(tools=[tool], domain_policy="p", llm="m", llm_args={}, **options)
         reply, state = agent.generate_next_message(UserMessage(role="user", content=customer), agent.get_init_state())
         assert not script, "the agent asked for less than the test expected"
         return reply, state, requests
@@ -88,3 +88,10 @@ def test_the_prompt_only_agent_has_the_same_instructions_and_no_checks(converse)
     reply, _, requests = converse([calls("cancel", order_id="W9999")], kind=PromptOnlyAgent)
     assert reply.tool_calls[0].name == "cancel"
     assert requests[0]["messages"][0].content == GuardedAgent(tools=[], domain_policy="p", llm="m", llm_args={}).system_prompt
+
+
+def test_a_large_model_reviews_and_takes_over_a_step_that_was_held_back(converse):
+    script = [calls("cancel", order_id="W1000"), verdict("reject", "not confirmed"), says("Shall I cancel W1000?")]
+    _, _, requests = converse(script, models=Models("large", {"reasoning_effort": "low"}, "large", {}))
+    assert [r["model"] for r in requests] == ["m", "large", "large"]
+    assert requests[1]["reasoning_effort"] == "medium"

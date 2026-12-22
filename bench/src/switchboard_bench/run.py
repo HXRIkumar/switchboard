@@ -44,10 +44,9 @@ def run_one(a: argparse.Namespace) -> None:
     from tau2.run import run_domain
 
     from switchboard_bench import customer
-    from switchboard_bench.agent import register
+    from switchboard_bench.agent import Models, register
     from switchboard_bench.meter import Meter
 
-    register()
     customer.install()
     llm_utils.completion = Meter(WORK / "spend.jsonl", a.cap, a.name).wrap(llm_utils.completion)
 
@@ -67,6 +66,8 @@ def run_one(a: argparse.Namespace) -> None:
         user_args, a.user_model = served(False), a.model
         nl.DEFAULT_LLM_NL_ASSERTIONS, nl.DEFAULT_LLM_NL_ASSERTIONS_ARGS = a.model, {**served(True), "max_tokens": 8192}
         scoring = {"communicate_scoring": {"scorer": "substring"}}
+    # Small model first: the served model acts, the large one reviews, and takes over a step that was held back.
+    register(Models(LUNA, args(a.effort), LUNA, args(a.effort)) if a.large_review else None)
     ids = task_ids(DATA, a.domain, a.split)
     run_domain(
         TextRunConfig(
@@ -102,6 +103,7 @@ def main() -> None:
     p.add_argument("--model", default=LUNA)
     p.add_argument("--api-base", default="", help="an OpenAI-compatible server, for models we serve")
     p.add_argument("--thinking", action="store_true", help="let a served model think before each step")
+    p.add_argument("--large-review", action="store_true", help="the large model reviews the served one, and takes over a step that was held back")
     p.add_argument("--self-contained", action="store_true", help="the served model also plays the customer and grades")
     p.add_argument("--user-model", default=LUNA)
     p.add_argument("--user-effort", default="medium", help="at low effort the simulated customer often strays from its script")
@@ -110,6 +112,8 @@ def main() -> None:
     a = p.parse_args()
     if a.self_contained and (not a.api_base or a.split == "test"):
         p.error("--self-contained is for making training data with a served model, never for the test split")
+    if a.large_review and not a.api_base:
+        p.error("--large-review needs a served model to review")
     if a.domain != "all":
         return run_one(a)
     WORK.mkdir(exist_ok=True)
