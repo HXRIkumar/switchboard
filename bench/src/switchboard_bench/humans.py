@@ -2,7 +2,8 @@
 
     make chats                                                                 fetches the chats (ABCD, MIT licence)
     uv run python -m switchboard_bench.humans prepare --out .work/chats         writes train.jsonl and test.jsonl
-    uv run python -m switchboard_bench.humans score .work/chats/test.jsonl --api-base http://localhost:8000/v1 --model served
+    uv run python -m switchboard_bench.humans score .work/chats/test.jsonl --api-base http://localhost:8000/v1 --model served --out a.json
+    uv run python -m switchboard_bench.humans compare a.json b.json
 
 ABCD (https://github.com/asappresearch/abcd) holds 10,042 chats in which one person plays a customer of a clothes shop, and another,
 trained on the shop's rulebook, helps them and works in the shop's system at the same time. At each point where the person
@@ -21,7 +22,10 @@ import random
 import re
 import time
 import urllib.request
+from collections import defaultdict
 from pathlib import Path
+
+from switchboard_bench.meter import PRICES
 
 ROOT = Path(__file__).resolve().parents[2]
 CHATS = ROOT / ".work" / "abcd"
@@ -115,6 +119,14 @@ def ask(a: argparse.Namespace, messages: list[dict]) -> tuple[str, dict]:
     raise AssertionError
 
 
+def price(model: str, usage: dict[str, int]) -> float:
+    """USD at list prices, or nothing for a model we serve ourselves."""
+    if model not in PRICES:
+        return 0.0
+    fresh, cached, output = PRICES[model]
+    return ((usage["prompt_tokens"] - usage["cached_tokens"]) * fresh + usage["cached_tokens"] * cached + usage["completion_tokens"] * output) / 1e6
+
+
 def score(a: argparse.Namespace) -> None:
     rows = [json.loads(line) for line in a.file.open()][: a.limit]
     points = [(r["id"], i, r["messages"][:i], r["messages"][i]["content"]) for r in rows for i in range(2, len(r["messages"]), 2)]
@@ -123,30 +135,63 @@ def score(a: argparse.Namespace) -> None:
     results = []
     for (chat, i, _, right), (answer, _) in zip(points, answers, strict=True):
         (action, values), (theirs, details) = read(right), read(answer)
+        same = action == theirs
         results.append(
-            {
-                "chat": chat,
-                "step": i // 2,
-                "right": [action, values],
-                "answer": [theirs, details],
-                "action": action == theirs,
-                "both": action == theirs and values == details,
-            }
+            {"chat": chat, "step": i // 2, "right": [action, values], "answer": [theirs, details], "action": same, "both": same and values == details}
         )
-    n = len(results)
     used = {k: sum(u.get(k) or 0 for _, u in answers) for k in ("prompt_tokens", "completion_tokens")}
-    cached = sum(((u.get("prompt_tokens_details") or {}).get("cached_tokens")) or 0 for _, u in answers)
+    used["cached_tokens"] = sum((u.get("prompt_tokens_details") or {}).get("cached_tokens") or 0 for _, u in answers)
+    usd = price(a.model, used)
     facts = {
         "model": a.name or a.model,
         "chats": len(rows),
-        "points": n,
-        "action": sum(r["action"] for r in results) / n,
-        "both": sum(r["both"] for r in results) / n,
+        "points": len(results),
+        "unreadable": sum(not r["answer"][0] for r in results),
+        **used,
+        "usd": round(usd, 4),
     }
-    facts |= {"unreadable": sum(not r["answer"][0] for r in results), **used, "cached_tokens": cached}
-    print(json.dumps(facts))
+    if usd:
+        with (ROOT / ".work" / "spend.jsonl").open("a") as f:
+            f.write(
+                json.dumps({"t": int(time.time()), "run": f"chats-{a.name or a.model}", "model": a.model, "usd": usd, "tokens": sum(used.values())})
+                + "\n"
+            )
     if a.out:
         a.out.write_text(json.dumps({**facts, "results": results}))
+    print(json.dumps({**facts, **{k: round(sum(r[k] for r in results) / len(results), 4) for k in ("action", "both")}}))
+
+
+def share(chats: dict[str, list[bool]], names: list[str]) -> float:
+    picked = [x for n in names for x in chats[n]]
+    return sum(picked) / len(picked)
+
+
+def compare(files: list[Path], draws: int = 5000) -> dict:
+    """Shares with 95% intervals, and each model against the first one on the chats that both answered. Whole chats are drawn,
+    because the actions in one chat are not independent of each other."""
+    runs = {}
+    for f in files:
+        got = json.loads(f.read_text())
+        runs[got["model"]] = {k: defaultdict(list) for k in ("action", "both")}
+        for r in got["results"]:
+            for k in ("action", "both"):
+                runs[got["model"]][k][r["chat"]].append(r[k])
+    first, out = next(iter(runs)), {}
+    for name, run in runs.items():
+        out[name] = {"chats": len(run["both"]), "actions": sum(map(len, run["both"].values()))}
+        for k in ("action", "both"):
+            rng, names = random.Random(0), sorted(run[k])
+            sample = sorted(share(run[k], rng.choices(names, k=len(names))) for _ in range(draws))
+            out[name][k] = [share(run[k], names), sample[int(0.025 * draws)], sample[int(0.975 * draws)]]
+            if name != first:
+                both, base = sorted(set(run[k]) & set(runs[first][k])), runs[first][k]
+                rng, gaps = random.Random(0), []
+                for _ in range(draws):
+                    drawn = rng.choices(both, k=len(both))
+                    gaps.append(share(run[k], drawn) - share(base, drawn))
+                gaps.sort()
+                out[name][f"{k} minus {first}"] = [share(run[k], both) - share(base, both), gaps[int(0.025 * draws)], gaps[int(0.975 * draws)]]
+    return out
 
 
 def main() -> None:
@@ -166,11 +211,19 @@ def main() -> None:
     q.add_argument("--limit", type=int)
     q.add_argument("--parallel", type=int, default=48)
     q.add_argument("--out", type=Path)
+    q = sub.add_parser("compare")
+    q.add_argument("files", type=Path, nargs="+", help="what score wrote with --out. The first model is the one to beat")
     a = p.parse_args()
     if a.what == "prepare":
         prepare(a.chats, a.out, a.train)
-    else:
+    elif a.what == "score":
         score(a)
+    else:
+        for name, r in compare(a.files).items():
+            print(f"{name}: {r['chats']} chats, {r['actions']} actions")
+            for k, v in r.items():
+                if isinstance(v, list):
+                    print("   {:<34} {:+.1%} ({:+.1%} to {:+.1%})".format(k, *v))
 
 
 if __name__ == "__main__":
