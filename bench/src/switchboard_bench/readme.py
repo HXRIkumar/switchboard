@@ -110,8 +110,14 @@ def agents(group: dict, about: str) -> str:
     best = max(group, key=lambda m: group[m]["solved"]["1"][0])
     for name, m in sorted(group.items(), key=lambda x: x[1]["solved"]["1"][0]):
         twice = share(m["solved"]["2"], 0) if "2" in m["solved"] else "tried once"
-        good, calls = m["valid_calls"]
-        cells = [name, share(m["solved"]["1"]), twice, *(f"{m['solved_by_domain'][d]:.0%}" for d in domains), f"{good / calls:.1%}"]
+        calls = m["tool_calls"]
+        cells = [
+            name,
+            share(m["solved"]["1"]),
+            twice,
+            *(f"{m['solved_by_domain'][d]:.0%}" for d in domains),
+            f"{calls['valid'] / calls['calls']:.1%}",
+        ]
         rows.append("| " + " | ".join(f"**{c}**" if name == best else c for c in cells) + " |")
     gaps = {n: {k.removeprefix("minus "): v for k, v in m.items() if k.startswith("minus ")} for n, m in group.items() if n.endswith(", trained")}
     if gaps:
