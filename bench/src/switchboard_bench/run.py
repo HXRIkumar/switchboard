@@ -84,12 +84,15 @@ def run_one(a: argparse.Namespace) -> None:
     if a.split == "invented":
         from tau2.data_model.tasks import Task
 
-        invented = [Task.model_validate(t) for t in json.loads(a.invented.read_text())]
+        every = [t for f in a.invented for t in json.loads(f.read_text())]
+        invented = [Task.model_validate(t) for t in every if t["user_scenario"]["instructions"]["domain"] == a.domain]
         task_set, split = "invented", None
         registry.register_tasks(lambda task_split_name=None: invented, task_set)
         ids = [t.id for t in invented]
     else:
         ids = task_ids(DATA, a.domain, a.split)
+    if not ids:
+        return
     if a.tasks:
         wanted = set(json.loads(a.tasks.read_text()).get(a.domain, []))
         if unknown := wanted - set(ids):
@@ -125,9 +128,7 @@ def main() -> None:
     p.add_argument("--name", required=True)
     p.add_argument("--agent", choices=["llm_agent", "switchboard", "prompt_only"], required=True)
     p.add_argument("--split", choices=["dev", "train", "test", "invented"], required=True)
-    p.add_argument(
-        "--invented", type=Path, default=WORK / "invented-retail.json", help="tasks made by switchboard_bench.invent, for --split invented"
-    )
+    p.add_argument("--invented", type=Path, nargs="+", default=[WORK / "invented-retail.json"], help="files made by switchboard_bench.invent")
     p.add_argument("--domain", choices=[*DOMAINS, "all"], default="all")
     p.add_argument("--trials", type=int, default=1)
     p.add_argument("--limit", type=int, default=0, help="first N tasks of each domain")
@@ -162,7 +163,7 @@ def main() -> None:
     if a.split == "test":
         (WORK / f"{a.name}.commit").write_text(frozen_commit())
     children = []
-    for d in ("retail",) if a.split == "invented" else DOMAINS:
+    for d in DOMAINS:
         log = (WORK / f"{save_name(a.name, d)}.log").open("w")
         cmd = [sys.executable, "-W", "ignore", "-m", "switchboard_bench.run", *sys.argv[1:], "--domain", d]
         children.append((d, subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT)))

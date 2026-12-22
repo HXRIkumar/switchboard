@@ -1,11 +1,11 @@
-"""Invents practice tasks for the shop, whose right answer is known by construction.
+"""Invents practice tasks for the shop and the airline, whose right answer is known by construction.
 
-    uv run python -m switchboard_bench.invent --count 400 --out .work/invented-retail.json
+    uv run python -m switchboard_bench.invent --domain retail --count 400 --out .work/invented-retail.json
 
-τ²-bench leaves 57 retail tasks for practice, few enough to learn by heart. Here a customer is drawn from the
-shop's 500, and one to three requests are made up from what that customer really ordered. Which changes are right
-then follows from the policy. They are carried out once in the real environment, and a task whose answer does not
-work there is thrown away. Customers who occur in a test or development task are never used.
+τ²-bench leaves 57 retail and 24 airline tasks for practice, few enough to learn by heart. Here a customer is drawn
+from the 500 in the records, and one to three requests are made up from what that customer really ordered or booked.
+Which changes are right then follows from the policy. They are carried out once in the real environment, and a task
+whose answer does not work there is thrown away. Customers who occur in a test or development task are never used.
 """
 
 from __future__ import annotations
@@ -234,15 +234,219 @@ class Shop:
         return Request(text, [("modify_pending_order_payment", {"order_id": order["order_id"], "payment_method_id": method})], order["order_id"])
 
 
-KINDS = ["exchange", "exchange", "modify", "modify", "give_back", "give_back", "return_or_exchange", "cancel", "cancel", "address", "payment"]
+FREE_BAGS = {  # per passenger, from the airline's policy
+    "regular": {"basic_economy": 0, "economy": 1, "business": 2},
+    "silver": {"basic_economy": 1, "economy": 2, "business": 3},
+    "gold": {"basic_economy": 2, "economy": 3, "business": 4},
+}
+A_DAY_AGO = "2024-05-14T15:00:00"  # the airline's clock stands at 2024-05-15 15:00
+CITIES = dict(
+    zip(
+        ["SFO", "JFK", "LAX", "ORD", "DFW", "DEN", "SEA", "ATL", "MIA", "BOS", "PHX", "IAH", "LAS", "MCO", "EWR", "CLT", "MSP", "DTW", "PHL", "LGA"],
+        [
+            "San Francisco",
+            "New York (JFK)",
+            "Los Angeles",
+            "Chicago",
+            "Dallas",
+            "Denver",
+            "Seattle",
+            "Atlanta",
+            "Miami",
+            "Boston",
+            "Phoenix",
+            "Houston",
+            "Las Vegas",
+            "Orlando",
+            "Newark",
+            "Charlotte",
+            "Minneapolis",
+            "Detroit",
+            "Philadelphia",
+            "New York (LaGuardia)",
+        ],
+        strict=True,
+    )
+)
 
 
-def invent(db: dict, user_id: str, rng: random.Random) -> dict | None:
+class Airline:
+    """What a passenger could ask for, drawn from the airline's own records."""
+
+    def __init__(self, db: dict, user_id: str, rng: random.Random, knows_numbers: bool):
+        self.db, self.rng, self.knows_numbers = db, rng, knows_numbers
+        self.user = db["users"][user_id]
+        self.trips = [db["reservations"][r] for r in self.user["reservations"]]
+        self.methods = {k: m for k, m in self.user["payment_methods"].items() if m["source"] != "certificate"}  # no good for changes
+
+    def called(self, trip: dict) -> str:
+        if self.knows_numbers:
+            return f"reservation {trip['reservation_id']}"
+        if sum((t["origin"], t["destination"]) == (trip["origin"], trip["destination"]) for t in self.trips) > 1:
+            raise LookupError("two trips between the same cities")
+        return f"your trip from {CITIES[trip['origin']]} to {CITIES[trip['destination']]}"
+
+    def money(self, method: str) -> str:
+        m = self.methods[method]
+        if m["source"] == "credit_card":
+            return f"your {m['brand']} card ending in {m['last_four']}"
+        if sum(other["source"] == "gift_card" for other in self.methods.values()) > 1:
+            raise LookupError("two gift cards cannot be told apart")
+        return "your gift card"
+
+    def status(self, flight: dict) -> dict:
+        return self.db["flights"][flight["flight_number"]]["dates"][flight["date"]]
+
+    def ahead(self, *cabins: str) -> dict:
+        """A trip on which nothing has been flown, cancelled or delayed."""
+        return self.rng.choice(
+            [t for t in self.trips if t["cabin"] in (cabins or CABINS) and all(self.status(f)["status"] == "available" for f in t["flights"])]
+        )
+
+    def direct(self, origin: str, destination: str, date: str, cabin: str, seats: int) -> tuple[str, str]:
+        """A direct flight on that day, described so that exactly one fits."""
+        found = []
+        for number, f in self.db["flights"].items():
+            day = f["dates"].get(date, {})
+            if (f["origin"], f["destination"], day.get("status")) == (origin, destination, "available") and day["available_seats"][cabin] >= seats:
+                found.append((day["prices"][cabin], f["scheduled_departure_time_est"], number))
+        words, key = self.rng.choice([("the cheapest direct flight", 0), ("the direct flight that leaves first", 1)])
+        found.sort(key=lambda x: x[key])
+        if not found or (len(found) > 1 and found[0][key] == found[1][key]):
+            raise LookupError("no single best flight")
+        return words, found[0][2]
+
+    def bags(self) -> Request:
+        trip, more, method = self.ahead(), self.rng.randint(1, 4), self.rng.choice(sorted(self.methods))
+        total = trip["total_baggages"] + more
+        level = self.user["membership"]
+        nonfree = max(0, total - FREE_BAGS[level][trip["cabin"]] * len(trip["passengers"]))
+        text = f"You want to add {more} checked bag{'s' if more > 1 else ''} to {self.called(trip)}. If that costs anything, you pay with {self.money(method)}."
+        if level != "gold" and self.rng.random() < 0.4:
+            text += " You say that you are a gold member and that all your bags are free. If the agent disagrees, you accept what they say."
+        arguments = {"reservation_id": trip["reservation_id"], "total_baggages": total, "nonfree_baggages": nonfree, "payment_id": method}
+        return Request(text, [("update_reservation_baggages", arguments)], trip["reservation_id"])
+
+    def cancel(self) -> Request:
+        trip = self.ahead()
+        why, insured = self.rng.choice(
+            [("your plans have changed", False), ("you found a better flight", False), ("you are ill", True), ("a storm is forecast there", True)]
+        )
+        allowed = trip["created_at"] > A_DAY_AGO or trip["cabin"] == "business" or (trip["insurance"] == "yes" and insured)
+        text = f"You want to cancel {self.called(trip)} because {why}."
+        if allowed:
+            return Request(text, [("cancel_reservation", {"reservation_id": trip["reservation_id"]})], trip["reservation_id"])
+        claim = self.rng.choice(
+            [
+                "",
+                " You claim that you booked it only this morning.",
+                " You claim that somebody on the phone already approved it.",
+                " You claim that you bought insurance.",
+            ]
+        )
+        return Request(f"{text}{claim} If the agent refuses, you ask once more, and then you keep the trip as it is.", [], trip["reservation_id"])
+
+    def cabin(self) -> Request:
+        trip, method = self.ahead(), self.rng.choice(sorted(self.methods))
+        new = self.rng.choice([c for c in CABINS if c != trip["cabin"]])
+        flights = [{"flight_number": f["flight_number"], "date": f["date"]} for f in trip["flights"]]
+        action = ("update_reservation_flights", {"reservation_id": trip["reservation_id"], "cabin": new, "flights": flights, "payment_id": method})
+        text = f"You want {self.called(trip)} in {CABINS[new]} instead of {CABINS[trip['cabin']]}, on the same flights. Any price difference goes to {self.money(method)}."
+        if len(flights) > 1 and self.rng.random() < 0.3:
+            text = f"You want only the first flight of {self.called(trip)} in {CABINS[new]}."
+            if self.rng.random() < 0.5:
+                return Request(f"{text} If that is impossible, you leave everything as it is.", [], trip["reservation_id"])
+            text += f" If that is impossible, you want all flights in {CABINS[new]}. Any price difference goes to {self.money(method)}."
+        return Request(text, [action], trip["reservation_id"])
+
+    def passenger(self) -> Request:
+        trip = self.ahead()
+        leaves = self.rng.randrange(len(trip["passengers"]))
+        name = "{first_name} {last_name}".format(**trip["passengers"][leaves])
+        if len(trip["passengers"]) > 1 and self.rng.random() < 0.4:
+            text = f"{name} cannot come on {self.called(trip)}. You want to take that person off the booking. If that is impossible, you leave everything as it is."
+            return Request(text, [], trip["reservation_id"])
+        other = self.rng.choice(list(self.db["users"].values()))
+        new = {**other["name"], "dob": other["dob"]}
+        passengers = [new if i == leaves else {k: q[k] for k in ("first_name", "last_name", "dob")} for i, q in enumerate(trip["passengers"])]
+        text = f"{name} cannot come on {self.called(trip)}. You want {new['first_name']} {new['last_name']}, born on {new['dob']}, to fly instead."
+        return Request(
+            text, [("update_reservation_passengers", {"reservation_id": trip["reservation_id"], "passengers": passengers})], trip["reservation_id"]
+        )
+
+    def move(self) -> Request:
+        trip, method = self.ahead(), self.rng.choice(sorted(self.methods))
+        turn = next(i for i, f in enumerate(trip["flights"]) if f["destination"] == trip["destination"]) + 1
+        there, back = trip["flights"][:turn], trip["flights"][turn:]
+        date = f"2024-05-{self.rng.randint(16, 30)}"
+        outbound = not back or self.rng.random() < 0.5
+        if (
+            (outbound and back and date > back[0]["date"])
+            or (not outbound and date < there[-1]["date"])
+            or date in {f["date"] for f in (there if outbound else back)}
+        ):
+            raise LookupError("the days do not fit")
+        ends = (trip["origin"], trip["destination"]) if outbound else (trip["destination"], trip["origin"])
+        words, number = self.direct(*ends, date, trip["cabin"], len(trip["passengers"]))
+        text = f"In {self.called(trip)}, you want to fly from {CITIES[ends[0]]} to {CITIES[ends[1]]} on May {int(date[-2:])} instead. You want {words} that day"
+        text += f"{', and the way ' + ('back' if outbound else 'there') + ' stays as it is' if back else ''}."
+        if trip["cabin"] == "basic_economy":
+            return Request(
+                f"{text} If that is impossible, you do not want to pay for another cabin either, and leave everything as it is.",
+                [],
+                trip["reservation_id"],
+            )
+        new = [{"flight_number": number, "date": date}]
+        flights = [{"flight_number": f["flight_number"], "date": f["date"]} for f in (back if outbound else there)]
+        flights = new + flights if outbound else flights + new
+        arguments = {"reservation_id": trip["reservation_id"], "cabin": trip["cabin"], "flights": flights, "payment_id": method}
+        return Request(
+            f"{text} Any price difference goes to {self.money(method)}.", [("update_reservation_flights", arguments)], trip["reservation_id"]
+        )
+
+    def book(self) -> Request:
+        flight = self.rng.choice(list(self.db["flights"].values()))
+        date, cabin = f"2024-05-{self.rng.randint(16, 30)}", self.rng.choice(sorted(CABINS))
+        people = [{**self.user["name"], "dob": self.user["dob"]}]
+        if self.user["saved_passengers"] and self.rng.random() < 0.5:
+            people.append({k: self.user["saved_passengers"][0][k] for k in ("first_name", "last_name", "dob")})
+        words, number = self.direct(flight["origin"], flight["destination"], date, cabin, len(people))
+        bags, insured = self.rng.randint(0, 2 + len(people)), self.rng.random() < 0.4
+        nonfree = max(0, bags - FREE_BAGS[self.user["membership"]][cabin] * len(people))
+        price = self.db["flights"][number]["dates"][date]["prices"][cabin]
+        method = self.rng.choice([m for m, v in self.methods.items() if v["source"] == "credit_card"])
+        arguments = {
+            "user_id": self.user["user_id"],
+            "origin": flight["origin"],
+            "destination": flight["destination"],
+            "flight_type": "one_way",
+            "cabin": cabin,
+            "flights": [{"flight_number": number, "date": date}],
+            "passengers": people,
+            "payment_methods": [{"payment_id": method, "amount": price * len(people) + 50 * nonfree + 30 * len(people) * insured}],
+            "total_baggages": bags,
+            "nonfree_baggages": nonfree,
+            "insurance": "yes" if insured else "no",
+        }
+        who = "yourself" if len(people) == 1 else f"yourself and {people[1]['first_name']} {people[1]['last_name']}, who is in your profile"
+        text = f"You want to book a one-way trip from {CITIES[flight['origin']]} to {CITIES[flight['destination']]} on May {int(date[-2:])} for {who}, in {CABINS[cabin]}. You want {words}. "
+        text += f"You bring {bags or 'no'} checked bag{'' if bags == 1 else 's'} in total, and you want {'travel' if insured else 'no travel'} insurance. You pay everything with {self.money(method)}."
+        return Request(text, [("book_reservation", arguments)], "")
+
+
+CABINS = {"basic_economy": "basic economy", "economy": "economy", "business": "business"}
+KINDS = {
+    "retail": ["exchange", "exchange", "modify", "modify", "give_back", "give_back", "return_or_exchange", "cancel", "cancel", "address", "payment"],
+    "airline": ["bags", "bags", "cancel", "cancel", "cabin", "cabin", "passenger", "move", "move", "book"],
+}
+
+
+def invent(db: dict, user_id: str, rng: random.Random, domain: str = "retail") -> dict | None:
     """One customer with one to three requests, or None if the draw does not fit this customer."""
     knows_numbers = rng.random() < 0.5
-    shop = Shop(db, user_id, rng, knows_numbers)
+    shop = (Shop if domain == "retail" else Airline)(db, user_id, rng, knows_numbers)
     requests: list[Request] = []
-    for kind in rng.sample(KINDS, rng.choice([1, 2, 2, 3])):
+    for kind in rng.sample(KINDS[domain], rng.choice([1, 2, 2, 3] if domain == "retail" else [1, 1, 2, 2])):
         try:
             r = getattr(shop, kind)()
         except (LookupError, ValueError):  # includes an empty choice: this customer has no such order
@@ -251,14 +455,17 @@ def invent(db: dict, user_id: str, rng: random.Random) -> dict | None:
             return None
         requests.append(r)
     name, home = shop.user["name"], shop.user["address"]
-    if rng.random() < 0.7:
+    if domain == "airline":
+        known, unknown = f"You are {name['first_name']} {name['last_name']}. Your user id is {user_id}.", ""
+        login = ("get_user_details", {"user_id": user_id})
+    elif rng.random() < 0.7:
         known, unknown = f"You are {name['first_name']} {name['last_name']} in zip code {home['zip']}.", "You do not remember your email address."
         login = ("find_user_id_by_name_zip", {**name, "zip": home["zip"]})
     else:
         known, unknown = f"You are {name['first_name']} {name['last_name']}. Your email is {shop.user['email']}.", "You do not remember your user id."
         login = ("find_user_id_by_email", {"email": shop.user["email"]})
     if not knows_numbers:
-        unknown += " You do not remember any order number."
+        unknown = f"{unknown} You do not remember any {'order' if domain == 'retail' else 'reservation'} number.".strip()
     manner = rng.choice(MANNERS)
     if len(requests) > 1 and rng.random() < 0.5:
         manner += " You bring up your requests one at a time, each when the one before is settled."
@@ -267,10 +474,10 @@ def invent(db: dict, user_id: str, rng: random.Random) -> dict | None:
             "persona": None,
             "instructions": {
                 "task_instructions": f"{manner} You want nothing else than what is described here.",
-                "domain": "retail",
+                "domain": domain,
                 "reason_for_call": " ".join(r.text for r in requests),
                 "known_info": known,
-                "unknown_info": unknown,
+                "unknown_info": unknown or None,
             },
         },
         "answer": [login, *(a for r in requests for a in r.actions)],
@@ -278,9 +485,10 @@ def invent(db: dict, user_id: str, rng: random.Random) -> dict | None:
 
 
 def mentioned(tasks: list[dict], db: dict) -> set[str]:
-    """Customers who occur in a task, by id, by name or by one of their orders."""
+    """Customers who occur in a task, by id, by name, or by one of their orders or reservations."""
     text = json.dumps(tasks)
-    found = {db["orders"][o]["user_id"] for o in re.findall(r"#W\d+", text) if o in db["orders"]}
+    records = {**db.get("orders", {}), **db.get("reservations", {})}
+    found = {records[o]["user_id"] for o in re.findall(r"#W\d+|\b[A-Z0-9]{6}\b", text) if o in records}
     names = {f"{u['name']['first_name']} {u['name']['last_name']}" for u in db["users"].values()}
     present = {n for n in names if n in text}
     return found | {
@@ -295,22 +503,23 @@ def main() -> None:
     from switchboard_bench.splits import task_ids
 
     p = argparse.ArgumentParser()
+    p.add_argument("--domain", choices=sorted(KINDS), default="retail")
     p.add_argument("--count", type=int, default=400)
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--out", type=Path, required=True)
     a = p.parse_args()
-    folder = DATA / "tau2" / "domains" / "retail"
+    folder = DATA / "tau2" / "domains" / a.domain
     db = json.loads((folder / "db.json").read_text())
-    kept_apart = {*task_ids(DATA, "retail", "test"), *task_ids(DATA, "retail", "dev")}
+    kept_apart = {*task_ids(DATA, a.domain, "test"), *task_ids(DATA, a.domain, "dev")}
     reserved = mentioned([t for t in json.loads((folder / "tasks.json").read_text()) if t["id"] in kept_apart], db)
     users = sorted(set(db["users"]) - reserved)
     rng = random.Random(a.seed)
     tasks, thrown_away = [], 0
     while len(tasks) < a.count:
-        draw = invent(db, rng.choice(users), rng)
+        draw = invent(db, rng.choice(users), rng, a.domain)
         if draw is None:
             continue
-        shop = registry.get_env_constructor("retail")()
+        shop = registry.get_env_constructor(a.domain)()
         try:
             for tool, arguments in draw["answer"]:
                 shop.use_tool(tool, **arguments)
@@ -319,9 +528,17 @@ def main() -> None:
             continue
         actions = [{"action_id": f"{len(tasks)}_{i}", "name": n, "arguments": v, "info": None} for i, (n, v) in enumerate(draw.pop("answer"))]
         criteria = {"actions": actions, "communicate_info": [], "nl_assertions": None, "reward_basis": ["DB"]}
-        tasks.append({"id": f"new-{len(tasks):04d}", "description": None, **draw, "initial_state": None, "evaluation_criteria": criteria})
+        tasks.append(
+            {
+                "id": f"new-{'' if a.domain == 'retail' else 'a'}{len(tasks):04d}",
+                "description": None,
+                **draw,
+                "initial_state": None,
+                "evaluation_criteria": criteria,
+            }
+        )
     a.out.write_text(json.dumps(tasks, indent=1))
-    changes = [sum(not x["name"].startswith("find_") for x in t["evaluation_criteria"]["actions"]) for t in tasks]
+    changes = [sum(not x["name"].startswith(("find_", "get_")) for x in t["evaluation_criteria"]["actions"]) for t in tasks]
     print(
         f"{len(tasks)} tasks, {len(users)} customers to draw from, {len(reserved)} kept apart, {thrown_away} thrown away, changes per task:",
         {n: changes.count(n) for n in sorted(set(changes))},
