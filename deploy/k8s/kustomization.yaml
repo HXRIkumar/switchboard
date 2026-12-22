@@ -1,0 +1,8 @@
+# kubectl apply -k deploy/k8s. The whole system on one small cluster, for tests and demos.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: switchboard
+resources: [namespace.yaml, stores.yaml, gateway.yaml, models.yaml, loop.yaml]
+configMapGenerator:
+  - name: conduit
+    files: [conduit.yaml]
