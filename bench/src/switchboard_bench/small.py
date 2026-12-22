@@ -14,7 +14,8 @@ from collections import Counter
 from pathlib import Path
 
 from switchboard_bench.humans import compare
-from switchboard_bench.report import attempts, load, tools_of, valid_calls
+from switchboard_bench.publish import valid_calls
+from switchboard_bench.report import attempts, load
 from switchboard_bench.run import DATA, ROOT, WORK, save_name
 from switchboard_bench.splits import DOMAINS
 from switchboard_bench.stats import interval, paired_difference, pass_hat_k
@@ -57,7 +58,7 @@ def runs(names: list[str]) -> dict:
             "attempts": dict(Counter(map(len, tasks.values()))),
             "solved": {str(k): [pass_hat_k(tasks, k), *interval(tasks, k)] for k in range(1, least + 1)},
             "solved_by_domain": {d: pass_hat_k(a, 1) for d, a in by_domain.items() if a},
-            "valid_calls": valid_calls(held[n], tools_of(d for d, a in by_domain.items() if a)),
+            "tool_calls": valid_calls(held[n]),
         }
         for other in dict.fromkeys([n.replace("-trained", ""), n.replace("-trained", "-base"), names[0]]):
             if other != n and other in tried:
