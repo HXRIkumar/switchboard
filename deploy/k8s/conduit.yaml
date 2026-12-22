@@ -1,0 +1,14 @@
+listen: ":8080"
+drain_delay: 10s
+redis_url: redis://redis:6379/0
+kafka_brokers: kafka:9092
+upstreams:
+  models: { base_url: http://models:8000/v1, header_timeout: 60s, balance: true }
+models:
+  support:
+    targets:
+      - { upstream: models, model: served, input_price: 0.10, cached_price: 0.01, output_price: 0.50 }
+breaker: { failures: 20, cooldown: 5s }
+tenants:
+  # The key is ck-load-test. It opens nothing but this test cluster.
+  - { name: load-test, key_sha256: "3a57a5b842c6dde0ee11f9d12ed4a7f98ba460568d25a6b2a3be59fc4c3a105b", budget_usd: 100 }

@@ -1,0 +1,54 @@
+# Stands in for vLLM, which needs a GPU. Each pod works on 8 answers at a time and lets the rest wait.
+# It invents its answers. To use a real server, replace the container and keep everything else.
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: models }
+spec:
+  selector: { matchLabels: { app: models } }
+  template:
+    metadata: { labels: { app: models } }
+    spec:
+      terminationGracePeriodSeconds: 90
+      securityContext: { runAsNonRoot: true, seccompProfile: { type: RuntimeDefault } }
+      containers:
+        - name: model
+          image: conduit:dev
+          command: [/loadgen, -serve, ":8000", -slots, "8"]
+          ports: [{ name: http, containerPort: 8000 }]
+          readinessProbe: { httpGet: { path: /healthz, port: http }, periodSeconds: 2 }
+          lifecycle: { preStop: { sleep: { seconds: 5 } } } # the gateways look the servers up every 2 seconds
+          resources: { requests: { cpu: 50m, memory: 16Mi }, limits: { memory: 128Mi } }
+          securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: { drop: [ALL] } }
+---
+# Headless: the name answers with the address of every ready pod, and the gateway picks the least busy.
+apiVersion: v1
+kind: Service
+metadata: { name: models }
+spec:
+  clusterIP: None
+  selector: { app: models }
+  ports: [{ name: http, port: 8000 }]
+---
+# One model server for every 8 requests the gateways have open, waiting ones included. CPU would say
+# nothing here: a model server is as busy with 8 answers as with 80 in its queue.
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata: { name: models }
+spec:
+  scaleTargetRef: { name: models }
+  minReplicaCount: 1
+  maxReplicaCount: 8
+  advanced:
+    horizontalPodAutoscalerConfig:
+      behavior:
+        scaleUp: { stabilizationWindowSeconds: 0, policies: [{ type: Percent, value: 700, periodSeconds: 15 }] }
+        scaleDown: { stabilizationWindowSeconds: 60 }
+  triggers:
+    - type: metrics-api
+      metadata:
+        targetValue: "8"
+        format: prometheus
+        url: http://conduit.switchboard.svc:8080/metrics # with .svc: KEDA reads the port as part of a shorter name
+        valueLocation: conduit_requests_in_flight{model="support"}
+        aggregateFromKubeServiceEndpoints: "true" # each gateway knows only its own requests
+        aggregationType: sum

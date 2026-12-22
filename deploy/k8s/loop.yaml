@@ -1,0 +1,20 @@
+# Two meters share the topic's partitions. When one dies, the other takes over its part.
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: meter }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: meter } }
+  template:
+    metadata: { labels: { app: meter } }
+    spec:
+      securityContext: { runAsNonRoot: true, runAsUser: 1000, seccompProfile: { type: RuntimeDefault } }
+      containers:
+        - name: meter
+          image: switchboard:dev
+          command: [python, -m, switchboard.loop, meter]
+          env:
+            - { name: SWITCHBOARD_KAFKA_BROKERS, value: "kafka:9092" }
+            - { name: SWITCHBOARD_LOOP_DATABASE_URL, value: "postgresql://loop:loop@loop-db/loop" }
+          resources: { requests: { cpu: 50m, memory: 64Mi }, limits: { memory: 256Mi } }
+          securityContext: { allowPrivilegeEscalation: false, capabilities: { drop: [ALL] } }
