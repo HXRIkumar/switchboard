@@ -86,7 +86,10 @@ def chats(small: dict) -> str:
         rows.append("| " + " | ".join(f"**{c}**" if name == best else c for c in cells) + " |")
     for k, v in r[best].items():
         if k.startswith("both minus "):
-            rows += ["", f"Compared on the same chats, {best} against {k.removeprefix('both minus ')}: {points(v)}."]
+            rival = k.removeprefix("both minus ")
+            rows += ["", f"Compared on the same chats, {best} against {rival}: {points(v)}."]
+            near = r[best][f"close minus {rival}"]
+            rows += [f"If small differences in spelling and punctuation count as right, the gap is {points(near)}."]
     return "\n".join(rows)
 
 

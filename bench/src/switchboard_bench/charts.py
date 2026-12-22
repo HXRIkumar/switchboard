@@ -124,8 +124,9 @@ def bars(chats: dict[str, dict], t: dict) -> str:
             f"<path d='M{ends[0]:.1f},{y + 13} H{ends[1]:.1f} M{ends[0]:.1f},{y + 9} v8 M{ends[1]:.1f},{y + 9} v8' stroke='{t['ink']}' stroke-width='1.2' opacity='0.55'/>"
         )
         body.append(text(ends[1] + 10, y + 18, f"{value:.1%}", t["ink"], 13, weight=600))
-    most = max(m["chats"] for m in chats.values())
-    subtitle = f"Same action and same details as the human agent, in {most:,} real chats. Whiskers are 95% intervals."
+    fewest, most = min(m["chats"] for m in chats.values()), max(m["chats"] for m in chats.values())
+    number = f"{most:,}" if fewest == most else f"{fewest:,} to {most:,}"
+    subtitle = f"Same action and same details as the human agent, in {number} new chats. Whiskers are 95% intervals."
     return frame(800, height, "Doing what the human agent did next", subtitle, t, body)
 
 
