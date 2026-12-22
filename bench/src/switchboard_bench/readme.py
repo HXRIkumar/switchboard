@@ -79,17 +79,22 @@ def chats(small: dict) -> str:
         "| | Right action | Right action and details |",
         "| --- | ---: | ---: |",
     ]
-    best = max(r, key=lambda m: r[m]["both"][0])
+    best = max(r, key=lambda m: (r[m]["chats"] == most, r[m]["both"][0]))
     for name, m in sorted(r.items(), key=lambda x: x[1]["both"][0]):
         note = "" if m["chats"] == most else f", on {m['chats']} of the chats"
         cells = [name + note, share(m["action"]), share(m["both"])]
         rows.append("| " + " | ".join(f"**{c}**" if name == best else c for c in cells) + " |")
-    for k, v in r[best].items():
-        if k.startswith("both minus "):
-            rival = k.removeprefix("both minus ")
-            rows += ["", f"Compared on the same chats, {best} against {rival}: {points(v)}."]
-            near = r[best][f"close minus {rival}"]
-            rows += [f"If small differences in spelling and punctuation count as right, the gap is {points(near)}."]
+    return "\n".join([*rows, "", chat_gaps(small)])
+
+
+def chat_gaps(small: dict) -> str:
+    rows = ["Action and details, compared on the same chats:", ""]
+    for name, m in small["chats"].items():
+        for k, v in m.items():
+            if k.startswith("both minus ") and " trained" in name:
+                other = k.removeprefix("both minus ")
+                near = f". If small slips in spelling and punctuation are forgiven: {points(m[f'close minus {other}'])}" if "GPT" in other else ""
+                rows.append(f"- {name} against {other}: {points(v)}{near}")
     return "\n".join(rows)
 
 
@@ -119,7 +124,7 @@ def blocks() -> dict[str, str]:
     small = json.loads(SMALL.read_text()) if SMALL.exists() else {}
     made = {"BENCH": render(json.loads((ROOT / "results" / "test.json").read_text()))}
     if "chats" in small:
-        made["CHATS"] = chats(small)
+        made |= {"CHATS": chats(small), "CHATGAPS": chat_gaps(small)}
     if "exam" in small:
         made["EXAM"] = agents(small["exam"], "100 invented tasks with two to four requests each, from customers that no training conversation had.")
     if "first exam" in small:
