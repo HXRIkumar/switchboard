@@ -142,3 +142,37 @@ attempt still earns up to 0.4 for the expected changes it did make, so that hard
 **Cost.** It needs far more GPU time than learning from a teacher, because every round starts with hundreds of new
 conversations. The signal is noisy, because a whole conversation shares one result, however small the mistake was.
 
+
+## 12. A smaller student, real chats, and a teacher with the answers
+
+Written when the development results were known, and before any trained model had taken a final test.
+
+**What changed.** One round of decision 11 (304 conversations, 16 steps) did not help on tasks the model had not learned
+from: the measure stayed around zero. The 4B also has little left to gain on this benchmark. So the question is now how much
+a small model can learn when there is something to learn, and what it learns from.
+
+**Chosen:**
+
+- **Real chats.** ABCD has 10,042 support chats between people. Qwen3.5-2B learns from 4,000 of its 8,034 training chats, in one
+  pass, to do what the human agent did next in the shop's system. An answer counts if the action and all its details are the
+  same. The order of the details does not count, and neither do FAQ look-ups, whose numbers are not in the rulebook. Both
+  rules were set on the development chats.
+- **A teacher with the answers.** For an invented task the right result is known. Qwen3.6-35B-A3B gets it, has to reach it
+  as the policy says, and code holds back what strays from it. After the first round the teacher also has to show how it chose:
+  in half of its choices it had named the right item with less than two others next to it, and nobody learns to choose from that.
+- **Two exams.** The first one was used to decide how to go on, so it is not a final test any more. The final one was
+  made with another seed, from customers that no training conversation has, and shares no task with the first. Its checksum was
+  fixed before a model saw it.
+
+**The final tests**, each run once:
+
+| | Who takes it | Attempts |
+| --- | --- | --- |
+| 1,004 ABCD test chats | 2B untrained and trained, 4B untrained. GPT-6 Luna on the first 600, with 12 examples and more thinking, its best setting on the development chats, and on the first 300 without examples | 1 |
+| Final exam, 100 tasks | GPT-6 Luna, 2B untrained and trained | 1 |
+| | 4B untrained and trained | 2 |
+| τ²-bench, 100 test tasks | 2B trained | 4 |
+| | 2B untrained, 4B trained | 2 |
+
+The attempts and GPT-6 Luna's smaller share of the chats follow from the budget, not from a result. There is one version of the
+trained 4B. If it does worse than the untrained one on the development tasks, it is not published, and the number is still reported.
