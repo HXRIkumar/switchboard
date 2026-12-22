@@ -100,7 +100,7 @@ def run_one(a: argparse.Namespace) -> None:
             llm_args_user=user_args,
             num_trials=a.trials,
             max_concurrency=a.concurrency,
-            timeout=900,
+            timeout=3600 if a.self_contained else 900,  # practice fills the GPU, so each conversation is slow
             save_to=save_name(a.name, a.domain),
             auto_resume=True,
             log_level="ERROR",
