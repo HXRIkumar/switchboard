@@ -92,6 +92,8 @@ def main() -> None:
     watched = {t for t in {e["task"] for e in data} if random.Random(t).random() < a.watch}
 
     cuda = torch.cuda.is_available()
+    if not cuda and a.base == BASE:
+        raise SystemExit("no GPU: on a processor this would take days")
     model = AutoModelForCausalLM.from_pretrained(a.base, dtype=torch.bfloat16, device_map={"": 0 if cuda else "cpu"}, attn_implementation="sdpa")
     model.config.use_cache = False
     model.enable_input_require_grads()
