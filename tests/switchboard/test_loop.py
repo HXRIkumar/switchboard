@@ -1,5 +1,6 @@
 """The feedback loop. Tests marked `loop` use a real Kafka and PostgreSQL."""
 
+import asyncio
 import json
 import os
 import uuid
@@ -56,6 +57,36 @@ def test_which_turns_are_graded():
     assert chosen == [i for i in range(5000) if workers.why_grade(event(i), 0.1)], "the same turns are chosen every time"
     assert workers.why_grade(event(1, revisions=1), 0) == "the reply had to be revised"
     assert workers.why_grade(event(1, status="failed"), 1) is None
+
+
+def test_every_message_is_graded_in_the_same_event_loop(monkeypatch):
+    """The model client is bound to the loop of its first call. With a new loop per message, only the first one worked."""
+    from switchboard.evals import run as evals
+
+    loops, evidence = [], []
+
+    async def judge_claims(records, case, judge):
+        loops.append(asyncio.get_running_loop())
+        evidence.append([c["tool"] for c in records[0].tool_calls])
+        return []
+
+    class NoDatabase:
+        def execute(self, *_):
+            return self
+
+        def fetchone(self):
+            return None
+
+    monkeypatch.setattr(evals, "judge_claims", judge_claims)
+    store = Store()
+    grade = workers.grader(None, share=1)
+    finished_run(store)
+    finished_run(store, escalation={"queue": "refunds"})
+    for run in store.unpublished():
+        grade(NoDatabase(), TURNS, turn_event(run))
+    assert len(loops) == 2
+    assert loops[0] is loops[1]
+    assert evidence == [[], ["hand_over"]], "the grader has to know that a person has the case"
 
 
 @pytest.fixture

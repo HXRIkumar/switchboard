@@ -76,3 +76,20 @@ runs that have not been published yet, and marks them after Kafka has confirmed.
 the turn. This way a crash can only cause a repeat, and readers drop repeats by the turn's id.
 
 **Cost.** Up to half a second of delay, and one more process.
+
+## 9. How the small model is judged
+
+Written before the model was trained.
+
+**Tuned against untuned:** each model works alone (`prompt_only`), with the same instructions, tools,
+sampling settings and customer, on the 100 test tasks with 4 attempts each. The checks are left out,
+because a reviewer would hide what the model itself can do.
+
+**Small model first:** the tuned model acts, the large model reviews its changes and hand-overs and takes
+over a step that was held back (`switchboard --large-review`). This is compared with the published run in
+which the large model does everything.
+
+**A valid tool call** names a tool that exists and has arguments that match its schema. It is counted over
+all tool calls of a run, by the same rules as the gateway's check.
+
+**Which model is published** is decided on the development tasks, not on the test tasks.
