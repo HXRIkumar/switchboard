@@ -100,6 +100,34 @@ The table also shows where the checks are not worth their price. In retail and a
 alone did as well, at less cost. The checks pay off where a problem takes many steps and an agent is
 tempted to stop. (Instructions only: 2 attempts per task instead of 4.)
 
+## A small model that learned the job
+
+Next I wanted to know how small a model can be and still do this work. I trained Qwen3.5-2B for 20 minutes on 4,000
+[support chats between two people](https://github.com/asappresearch/abcd): one plays the customer, the other works as the shop's
+agent. At each point where the agent did something in the shop's system, the model has to choose the same action, with the same
+details. This is how often it does, in chats it has never seen:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/chats-dark.svg">
+  <img src="docs/images/chats-light.svg" width="800" alt="How often each model does what the human agent did. The trained 2B model is ahead of GPT-6 Luna.">
+</picture>
+
+<!-- CHATGAPS:START -->
+Action and details, compared on the same chats:
+
+- 2B trained against 2B untrained: +69.0 points (+67.0 to +70.9)
+- 2B trained against GPT-6 Luna, 12 examples: +12.2 points (+10.5 to +13.9). If small slips in spelling and punctuation are forgiven: +12.3 points (+10.6 to +13.9)
+- 2B trained, 1.3 GB on a MacBook against 2B trained: -0.1 points (-0.9 to +0.7)
+<!-- CHATGAPS:END -->
+
+<img src="docs/images/assist.gif" width="880" alt="A support chat between two people. The customer adds a 99 dollar shirt to a 100 dollar refund. The small model, on a MacBook, suggests each action in the shop's system, and works out 199 dollars, as the human agent did.">
+
+It runs on a MacBook without a network: 1.3 GB, and under a second for most answers. Every model gets the same rulebook, and
+GPT-6 Luna also gets 12 worked examples. What the small one has on top is what no rulebook says: how this shop's people do it.
+
+How I trained it, what did not work first, and what the numbers do not show:
+**[How I trained a small model to do support work](docs/TRAINING.md)**.
+
 ## How it works
 
 <picture>
