@@ -88,21 +88,10 @@ plain agent. The customer changed between rounds, so compare within a row, not d
 
 ## How it works
 
-```mermaid
-flowchart LR
-  C([Customer]) <--> A[Agent]
-  A -- "wants to change something<br/>or hand over" --> G{Checks}
-  G -- "invented id, repeated change" --> A
-  G -- "policy says no,<br/>or a step is left" --> A
-  G -- fine --> T[Tools / a person]
-  A <--> CO[Conduit gateway<br/>Go]
-  CO <--> S[Small model<br/>vLLM] & L[Large model]
-  CO -- "one event per request" --> K{{Kafka}}
-  A -- "one event per turn" --> K
-  K --> M[Meter<br/>what it cost] --> P[(PostgreSQL)]
-  K --> J[Grader<br/>a sample] --> H[A person reviews] --> D[(Training data)]
-  D -.-> S
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/architecture-dark.svg">
+  <img src="docs/images/architecture-light.svg" width="880" alt="The agent's changes and hand-overs pass checks and are held back with a reason, or allowed. The Conduit gateway asks a small model first and a large one if that is not good enough. Requests and turns go through Kafka to a meter and a grader, and reviewed replies become training data.">
+</picture>
 
 | Part | What it does | The result to know |
 | --- | --- | --- |
