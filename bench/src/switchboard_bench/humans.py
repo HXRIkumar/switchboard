@@ -1,4 +1,4 @@
-"""Real support chats between people: does a model take the same actions as the human agent did?
+"""Support chats between two people, one of them playing the customer: does a model take the same actions as the human agent did?
 
     make chats                                                                 fetches the chats (ABCD, MIT licence)
     uv run python -m switchboard_bench.humans prepare --out .work/chats         writes train.jsonl and test.jsonl
@@ -23,6 +23,7 @@ import re
 import time
 import urllib.request
 from collections import defaultdict
+from difflib import SequenceMatcher
 from pathlib import Path
 
 from switchboard_bench.meter import PRICES
@@ -44,6 +45,7 @@ RULEBOOK. The actions that belong to each kind of problem, in their usual order:
 Take names, ids, emails, amounts and addresses from the chat, in lower case. Give only the details that the chat provides, in the order of the list. An action without details has an empty list.
 Answer with JSON only: {{"action": "<name>", "values": ["<detail>", ...]}}"""
 NOT_COUNTED = {"select-faq"}  # its details are numbers in a list of answers that the rulebook does not show, so nobody could know them
+MEASURES = ("action", "both", "close")  # the right action; and the same details; and details that are the same or nearly
 QUESTION = "\n\n[The agent now does something in the system. Which action, with which details?]"
 
 
@@ -104,6 +106,28 @@ def judge(right: tuple[str, list[str]], answer: tuple[str, list[str]]) -> tuple[
     does not count."""
     same = right[0] == answer[0]
     return same, same and (right[0] in NOT_COUNTED or sorted(right[1]) == sorted(answer[1]))
+
+
+def alike(a: str, b: str) -> bool:
+    """The same detail, written a little differently: other punctuation, 49 for 49.00, or a slip in a word. Digits have to be right."""
+    amounts = [re.fullmatch(r"\$?(\d{1,5}(?:\.\d{1,2})?)", x) for x in (a, b)]
+    if all(amounts):
+        return float(amounts[0][1]) == float(amounts[1][1])
+    x, y = (re.sub(r"[\W_]", "", x) for x in (a, b))
+    return x == y or (not re.search(r"\d", x + y) and SequenceMatcher(None, x, y).ratio() >= 0.85)
+
+
+def close(right: tuple[str, list[str]], answer: tuple[str, list[str]]) -> bool:
+    """The strict judge marks a model down for writing a name properly that the customer had misspelled. This one does not."""
+    if right[0] != answer[0] or right[0] in NOT_COUNTED:
+        return right[0] == answer[0]
+    left = list(answer[1])
+    for value in right[1]:
+        found = next((v for v in left if alike(value, v)), None)
+        if found is None:
+            return False
+        left.remove(found)
+    return not left
 
 
 def ask(a: argparse.Namespace, messages: list[dict]) -> tuple[str, dict, float]:
@@ -214,14 +238,14 @@ def compare(files: list[Path], draws: int = 5000) -> dict:
     runs = {}
     for f in files:
         got = json.loads(f.read_text())
-        runs[got["model"]] = {k: defaultdict(list) for k in ("action", "both")}
+        runs[got["model"]] = {k: defaultdict(list) for k in MEASURES}
         for r in got["results"]:
-            for k, good in zip(("action", "both"), judge(r["right"], r["answer"]), strict=True):
+            for k, good in zip(MEASURES, (*judge(r["right"], r["answer"]), close(r["right"], r["answer"])), strict=True):
                 runs[got["model"]][k][r["chat"]].append(good)
     first, out = next(iter(runs)), {}
     for name, run in runs.items():
         out[name] = {"chats": len(run["both"]), "actions": sum(map(len, run["both"].values()))}
-        for k in ("action", "both"):
+        for k in MEASURES:
             rng, names = random.Random(0), sorted(run[k])
             sample = sorted(share(run[k], rng.choices(names, k=len(names))) for _ in range(draws))
             out[name][k] = [share(run[k], names), sample[int(0.025 * draws)], sample[int(0.975 * draws)]]

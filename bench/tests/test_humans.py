@@ -1,6 +1,6 @@
 import json
 
-from switchboard_bench.humans import compare, conversation, judge, read, seen_before
+from switchboard_bench.humans import close, compare, conversation, judge, read, seen_before
 
 
 def test_a_chat_becomes_questions_with_the_agents_own_actions_as_answers():
@@ -33,6 +33,16 @@ def test_details_that_nobody_could_know_are_not_counted():
     assert judge(("offer-refund", ["40"]), ("offer-refund", ["14"])) == (True, False)
     assert judge(("offer-refund", ["40"]), ("send-link", ["40"])) == (False, False)
     assert judge(("verify-identity", ["ann", "15225"]), ("verify-identity", ["15225", "ann"])) == (True, True)  # no fixed order
+
+
+def test_the_forgiving_judge_forgives_spelling_but_not_numbers():
+    same = [("49.00", "49"), ("534 477 2478", "534-477-2478"), ("tommy hilfinger shirt", "tommy hilfiger shirt"), ("chole zhang", "chloe zhang")]
+    other = [("199", "100"), ("0514280290", "051480290"), ("nucnesksyq1", "nuceskysq1"), ("paypal", "credit card"), ("9", "9 days")]
+    assert all(close(("a", [x]), ("a", [y])) for x, y in same)
+    assert not any(close(("a", [x]), ("a", [y])) for x, y in other)
+    assert close(("a", ["ann", "1"]), ("a", ["1", "ann"]))
+    assert not close(("a", ["ann", "1"]), ("a", ["ann"]))
+    assert not close(("a", []), ("b", []))
 
 
 def test_models_are_compared_on_the_chats_both_answered(tmp_path):

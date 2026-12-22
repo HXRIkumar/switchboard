@@ -1,7 +1,7 @@
 import pytest
 
 from switchboard_bench.invent import for_exam
-from switchboard_bench.sft import MAX_PER_TASK, example, honest, select
+from switchboard_bench.sft import MAX_PER_TASK, example, guesses, honest, select
 
 
 def sim(task="1", trial=0, reward=1.0, messages=(), run="teacher"):
@@ -65,3 +65,20 @@ def test_conversations_with_exam_customers_are_left_out():
     assert 40 < sum(map(for_exam, ids)) < 120  # about every fifth
     assert select([talk(("tool", exam, None), ("assistant", "Done", None))], {"telecom": {"1"}}) == []
     assert len(select([talk(("tool", other, None), ("assistant", "Done", None))], {"telecom": {"1"}})) == 1
+
+
+def test_a_choice_that_comes_out_of_nowhere_is_not_learned_from():
+    def talk(shown):
+        return [
+            {"role": "system", "content": "RULES"},
+            {"role": "user", "content": "A cheaper kettle, please"},
+            {"role": "assistant", "content": "", "tool_calls": [{"function": {"name": "get_product", "arguments": {"product_id": "k"}}}]},
+            {"role": "tool", "content": '{"name": "Kettle", "variants": {"v1": {}, "v2": {}, "v3": {}, "v4": {}}}'},
+            {"role": "assistant", "content": shown},
+            {"role": "user", "content": "yes"},
+            {"role": "assistant", "content": "", "tool_calls": [{"function": {"name": "swap", "arguments": {"new_item_ids": ["v2"]}}}]},
+            {"role": "assistant", "content": "Done, you get v2."},
+        ]
+
+    assert guesses(talk("I can give you v2. Shall I?")) == [1]  # the agent's second message
+    assert guesses(talk("v1 is sold out and v3 costs more, so v2 is the one. Shall I?")) == []

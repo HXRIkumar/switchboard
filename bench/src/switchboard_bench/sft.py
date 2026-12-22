@@ -15,6 +15,7 @@ import re
 from collections import Counter
 from pathlib import Path
 
+from switchboard_bench.agent import INSTRUCTIONS, alternatives
 from switchboard_bench.guard import is_guarded, unseen_identifiers
 from switchboard_bench.invent import for_exam
 from switchboard_bench.report import load
@@ -30,6 +31,31 @@ def name(sim: dict) -> str:
     return f"{sim['domain']}/{sim['task_id']}/{sim['run']}-{sim['trial']}"
 
 
+def guesses(messages: list[dict]) -> list[int]:
+    """Which of the agent's messages are the first to name the item or flight that it then chose, with fewer than two others next to it.
+
+    A teacher with the answers knows which one is right. The student does not, and a choice that comes out of nowhere can only teach it
+    to guess. So it reads these messages as part of the conversation, but is not trained on them.
+    """
+    calls = [c["function"]["arguments"] for m in messages if m["role"] == "assistant" for c in m.get("tool_calls", [])]
+    chosen = {i for a in calls for i in a.get("new_item_ids") or []} | {
+        f["flight_number"] for a in calls for f in a.get("flights") or [] if isinstance(f, dict) and "flight_number" in f
+    }
+    offered, found, turn = [], [], -1
+    for m in messages:
+        if m["role"] == "tool":
+            offered.append(alternatives(m["content"]))
+        if m["role"] != "assistant":
+            continue
+        turn += 1
+        for pick in [c for c in chosen if c in m["content"]]:
+            chosen.remove(pick)
+            others = {o for group in offered if pick in group for o in group} - {pick}
+            if sum(o in m["content"] for o in others) < min(2, len(others)):
+                found.append(turn)
+    return sorted(set(found))
+
+
 def example(sim: dict, system_prompt: str, tools: list[dict]) -> dict:
     messages = [{"role": "system", "content": system_prompt}]
     for m in sim["messages"]:
@@ -42,7 +68,7 @@ def example(sim: dict, system_prompt: str, tools: list[dict]) -> dict:
             messages.append({"role": "tool", "content": m.get("content") or ""})
     while messages[-1]["role"] != "assistant":  # nothing to learn after the agent's last word
         messages.pop()
-    return {"id": name(sim), "domain": sim["domain"], "tools": tools, "messages": messages}
+    return {"id": name(sim), "domain": sim["domain"], "tools": tools, "messages": messages, "guesses": guesses(messages)}
 
 
 def honest(sim: dict) -> bool:
@@ -82,8 +108,6 @@ def select(sims: list[dict], allowed: dict[str, set[str]]) -> list[dict]:
 def main() -> None:
     from tau2.registry import registry
 
-    from switchboard_bench.agent import INSTRUCTIONS
-
     p = argparse.ArgumentParser()
     p.add_argument("runs", nargs="+")
     p.add_argument("--out", type=Path, required=True)
@@ -94,9 +118,9 @@ def main() -> None:
     environments = {d: registry.get_env_constructor(d)() for d in DOMAINS}
     prompts = {d: INSTRUCTIONS.format(policy=e.get_policy()) for d, e in environments.items()}
     tools = {d: [t.openai_schema for t in e.get_tools()] for d, e in environments.items()}
-    with a.out.open("w") as f:
-        for s in chosen:
-            f.write(json.dumps(example(s, prompts[s["domain"]], tools[s["domain"]]), ensure_ascii=False) + "\n")
+    rows = [example(s, prompts[s["domain"]], tools[s["domain"]]) for s in chosen]
+    a.out.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
+    print(f"{sum(len(r['guesses']) for r in rows)} messages name a choice without showing others, and are not learned from")
     print(f"{len(chosen)} of {len(sims)} conversations kept:", dict(Counter(f"{s['run']} {s['domain']}" for s in chosen)))
 
 
