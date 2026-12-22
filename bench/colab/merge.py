@@ -59,9 +59,10 @@ def main(adapter: Path, out: Path) -> None:
         save_file(tensors, out / shard.name, metadata={"format": "pt"})
     if changed != len(modules):
         raise ValueError(f"{changed} of {len(modules)} weights were changed")
-    for name in ("chat_template.jinja", "tokenizer_config.json"):  # the template the model was trained with
-        if (adapter / name).exists():
-            shutil.copy(adapter / name, out / name)
+    # Only the template differs from the base model's tokenizer. Its other settings are kept, because newer libraries write names
+    # into them that older ones do not know.
+    if (adapter / "chat_template.jinja").exists():
+        shutil.copy(adapter / "chat_template.jinja", out / "chat_template.jinja")
     print(f"DONE {changed} weights changed, saved to {out}")
 
 
