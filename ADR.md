@@ -131,6 +131,10 @@ attempt still earns up to 0.4 for the expected changes it did make, so that hard
 - **Invented tasks.** 57 retail tasks can be learned by heart. `invent.py` makes up new ones from the shop's own records,
   with an answer that follows from the policy and is tried out once in the real environment. Customers who occur in a
   test or development task are left out.
+- **A repaired shop.** τ²-bench's shop has a bug: when several items of an order are swapped in one call, all of them get
+  the price of the last one, so a right answer in another order counts as wrong. Practice uses a repaired shop
+  (`mend_shop`). The development and test runs do not, because every agent has been measured with the bug. It can
+  touch 2 of the 100 test tasks.
 - **Which version is published** is decided on the 40 development tasks: the highest pass^1 over all attempts, and the later
   round if two are equal. That version is run once on the test tasks, with 4 attempts each. The model trained on the teacher's
   conversations is run there as well, to show what each kind of training did.
