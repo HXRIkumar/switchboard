@@ -1,4 +1,4 @@
-// Turns gave-up.html into docs/images/gave-up.gif. From web/: node ../docs/demo/record.mjs
+// Turns a page of this folder into a GIF in docs/images. From web/: node ../docs/demo/record.mjs gave-up (or: assist)
 // Needs ffmpeg and the browser of the web app's tests (npx playwright install chromium).
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, rmSync } from "node:fs";
@@ -9,11 +9,11 @@ import { fileURLToPath } from "node:url";
 
 const { chromium } = createRequire(join(process.cwd(), "package.json"))("@playwright/test");
 const here = fileURLToPath(new URL(".", import.meta.url));
-const FPS = 12;
+const FPS = 12, name = process.argv[2] ?? "gave-up";
 const frames = mkdtempSync(join(tmpdir(), "demo-"));
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1120, height: 690 } });
-await page.goto(`file://${here}gave-up.html`);
+await page.goto(`file://${here}${name}.html`);
 const total = Math.round((await page.evaluate(() => window.length)) * FPS);
 for (let i = 0; i < total; i++) {
   await page.evaluate((t) => window.show(t), i / FPS);
@@ -21,5 +21,5 @@ for (let i = 0; i < total; i++) {
 }
 await browser.close();
 execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-framerate", String(FPS), "-i", join(frames, "%04d.png"),
-  "-vf", "split[a][b];[a]palettegen=max_colors=96:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle", "-loop", "0", join(here, "../images/gave-up.gif")]);
+  "-vf", "split[a][b];[a]palettegen=max_colors=96:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle", "-loop", "0", join(here, `../images/${name}.gif`)]);
 rmSync(frames, { recursive: true });
