@@ -94,6 +94,14 @@ right and the second one wrong, only the second part is marked down. And there i
 The chats show what the shop's people really do, in which order, and how they write it down. That is something no prompt told
 the other models.
 
+It does not take that many. The same training on 500 chats, an eighth of the work, draws level with GPT-6 Luna at its best, and
+1,000 are enough to pass it. Measured on the 200 chats I develop on:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/chats-curve-dark.svg">
+  <img src="images/chats-curve-light.svg" width="800" alt="The score of the 2B model by the number of chats it learned from: 13.9% untrained, 73.1% with 500, 79.3% with 1,000, 80.3% with 2,000 and 84.0% with 4,000. GPT-6 Luna is at 72.4%.">
+</picture>
+
 **A teacher that knows the answers.** For every invented task I know the right result. So I give a larger open model
 (Qwen3.6-35B-A3B) that result and ask it to get there properly: identify the customer, look everything up, compare the options
 openly, wait for a yes. At first it still got a quarter of the tasks wrong, because it did not always stick to the answer. Now
