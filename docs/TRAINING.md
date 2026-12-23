@@ -4,6 +4,9 @@ I wanted to know how small a model can be and still do the job of a support agen
 enough to run on a laptop, and taught it two things: to work in a shop's system the way its human agents do, and to handle
 whole conversations with tools. This page shows what came out, how I did it, and what did not work first.
 
+On Hugging Face: [the trained model](https://huggingface.co/HariXsumathi/switchboard-2b) and
+[the practice conversations and the exam](https://huggingface.co/datasets/HariXsumathi/switchboard-practice).
+
 ## Results
 
 ### 1. Chats between people
