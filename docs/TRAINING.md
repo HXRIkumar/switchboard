@@ -177,6 +177,30 @@ them stand for many more real ones:
 
 With 64 long conversations at once nothing fails, but one turn in twenty takes 28 seconds or more. For a live chat I would stay below 32.
 
+## The machine, the models and the runs
+
+Everything on this page, except the first teacher and the MacBook, ran on one rented machine on RunPod: an A100 SXM with 80 GB of GPU
+memory, 125 GB of RAM and 14 vCPUs. I had it for about 10 hours. Most of that went into practice conversations and tests, and 3 hours
+and 19 minutes into these eight training runs:
+
+| Model | Learned from | Texts | Minutes | What came of it |
+| --- | --- | ---: | ---: | --- |
+| 4B | The first teacher's conversations | 158 | 50 | No change |
+| 4B | Its own attempts, with reinforcement learning | 304 | 16 | No sign of learning, stopped |
+| **2B** | **Chats between people** | **4,000** | **20** | **The published model** |
+| 2B | Chats between people | 500, 1,000, 2,000 | 4, 9, 17 | How many chats it takes |
+| 2B | Practice conversations, first round | 697 | 35 | Published as an experiment |
+| 4B | Practice conversations, both rounds | 666 | 48 | Worse than before, not published |
+
+Several runs shared the GPU with other work, so they took longer than they would have alone.
+
+The larger models were used, not trained:
+
+- **Qwen3.6-35B-A3B** played the customer in practice and in the exams, and was the teacher with the answers.
+- **Qwen3.8-27B** was my first choice for both jobs. I ran it as the simulated customer for about a quarter of an hour. It was a third
+  as fast as the 35B, which computes with only a small part of its weights for each word, so I replaced it. Nothing that was made
+  with the 27B is in the training data or in any result here.
+
 ## What did not work
 
 **Teaching whole conversations to a model that was already good.** The trained 4B is worse than the untrained one on the public
@@ -207,7 +231,7 @@ right and the second one wrong, only the second part is marked down. And there i
 
 ## What worked
 
-**Learning from the people who do the job.** 4,000 of the ABCD chats, one pass, 20 minutes on one A100. A rulebook says what is allowed.
+**Learning from the people who do the job.** 4,000 of the ABCD chats, in one pass. A rulebook says what is allowed.
 The chats show what the shop's people really do, in which order, and how they write it down. That is something no prompt told
 the other models.
 
