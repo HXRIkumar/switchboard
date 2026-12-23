@@ -10,9 +10,11 @@ On 100 benchmark tasks it had not seen, it solved 83%, against 70% for a plain a
 ![Go](https://img.shields.io/badge/gateway-Go-00ADD8?logo=go&logoColor=white)
 ![Kafka](https://img.shields.io/badge/loop-Kafka-231F20?logo=apachekafka&logoColor=white)
 ![Kubernetes](https://img.shields.io/badge/runs_on-Kubernetes-326CE5?logo=kubernetes&logoColor=white)
+[![Model on Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20model-switchboard--2b-FFD21E)](https://huggingface.co/HariXsumathi/switchboard-2b)
+[![Data on Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20data-switchboard--practice-FFD21E)](https://huggingface.co/datasets/HariXsumathi/switchboard-practice)
 [![MIT licence](https://img.shields.io/badge/licence-MIT-2ea44f)](LICENSE)
 
-[Results](#results-on-a-public-benchmark) · [How it works](#how-it-works) · [Quick start](#quick-start) · [Limits](#limits-read-before-trusting-a-number) · [Not finished](#not-finished) · [Decisions](ADR.md)
+[Results](#results-on-a-public-benchmark) · [The small model](#a-small-model-that-learned-the-job) · [How it works](#how-it-works) · [Quick start](#quick-start) · [Limits](#limits-read-before-trusting-a-number) · [Not finished](#not-finished) · [Decisions](ADR.md)
 
 <img src="docs/images/gave-up.gif" width="880" alt="Two recorded conversations about slow mobile data. The single agent hands the customer to a person at 5.5 Mbps. Switchboard's hand-over is held back, it finds data saver and a VPN, and ends at 275 Mbps.">
 
@@ -110,11 +112,13 @@ attempts in that file, with `paired_difference` in [stats.py](bench/src/switchbo
 
 ## A small model that learned the job
 
-Next I wanted to know how small a model can be and still do this work. In about 10 hours on a rented A100
-I did eight training runs with a 2B and a 4B model. The best one is Qwen3.5-2B, trained on 4,000
-[support chats between two people](https://github.com/asappresearch/abcd): one plays the customer, the other works as the shop's
-agent. At each point where the agent did something in the shop's system, the model has to choose the same action, with the same
-details. This is how often it does, in chats it has never seen:
+Next I wanted to know how small a model can be and still do this work. I rented an NVIDIA A100 and did eight training runs with a
+2B and a 4B model. A 27B and a 35B model were used in the process. In all, the project took more than 6,300 simulated customer
+conversations, for practice and for tests, and more than 27,000 scored decisions in chats.
+
+The best result is Qwen3.5-2B, trained on 4,000 [support chats between two people](https://github.com/asappresearch/abcd): one
+plays the customer, the other works as the shop's agent. At each point where the agent did something in the shop's system, the
+model has to choose the same action, with the same details. This is how often it does, in chats it has never seen:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/chats-dark.svg">
@@ -158,11 +162,14 @@ The difference in solved tasks is +5.5 points (-0.3 to +11.3).
 
 The comparisons, the share it does alone and this table are generated from
 [bench/results/small-model.json](bench/results/small-model.json), and CI fails if they disagree. The other numbers here
-are in that file too, except the GPU hours and the speed on the MacBook, which are in [docs/TRAINING.md](docs/TRAINING.md).
+are in that file too, except the counts of runs and conversations and the speed on the MacBook, which are in [docs/TRAINING.md](docs/TRAINING.md).
 
 Not everything worked. Training that 4B on whole conversations made it worse, by 11.5 points on the benchmark. How I trained the models,
 why I think that happened, and what the numbers do not show:
 **[How I trained a small model to do support work](docs/TRAINING.md)**.
+
+On Hugging Face: **[the trained model](https://huggingface.co/HariXsumathi/switchboard-2b)**, also in a version for laptops, and
+[the practice conversations and the exam](https://huggingface.co/datasets/HariXsumathi/switchboard-practice).
 
 ## How it works
 

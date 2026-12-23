@@ -4,6 +4,9 @@ I wanted to know how small a model can be and still do the job of a support agen
 enough to run on a laptop, and taught it two things: to work in a shop's system the way its human agents do, and to handle
 whole conversations with tools. This page shows what came out, how I did it, and what did not work first.
 
+On Hugging Face: [the trained model](https://huggingface.co/HariXsumathi/switchboard-2b) and
+[the practice conversations and the exam](https://huggingface.co/datasets/HariXsumathi/switchboard-practice).
+
 ## Results
 
 ### 1. Chats between people
@@ -179,27 +182,21 @@ With 64 long conversations at once nothing fails, but one turn in twenty takes 2
 
 ## The machine, the models and the runs
 
-Everything on this page, except the first teacher and the MacBook, ran on one rented machine on RunPod: an A100 SXM with 80 GB of GPU
-memory, 125 GB of RAM and 14 vCPUs. I had it for about 10 hours. Most of that went into practice conversations and tests, and 3 hours
-and 19 minutes into these eight training runs:
+The training ran on a rented NVIDIA A100 SXM on RunPod, with 80 GB of GPU memory, 125 GB of RAM and 14 vCPUs. In all, with the runs of
+GPT-6 Luna and the first teacher, the project took more than 6,300 simulated customer conversations and more than 27,000 scored
+decisions in chats. These are the eight training runs:
 
-| Model | Learned from | Texts | Minutes | What came of it |
-| --- | --- | ---: | ---: | --- |
-| 4B | The first teacher's conversations | 158 | 50 | No change |
-| 4B | Its own attempts, with reinforcement learning | 304 | 16 | No sign of learning, stopped |
-| **2B** | **Chats between people** | **4,000** | **20** | **The published model** |
-| 2B | Chats between people | 500, 1,000, 2,000 | 4, 9, 17 | How many chats it takes |
-| 2B | Practice conversations, first round | 697 | 35 | Published as an experiment |
-| 4B | Practice conversations, both rounds | 666 | 48 | Worse than before, not published |
+| Model | Learned from | Texts | What came of it |
+| --- | --- | ---: | --- |
+| 4B | The first teacher's conversations | 158 | No change |
+| 4B | Its own attempts, with reinforcement learning | 304 | No sign of learning, stopped |
+| **2B** | **Chats between people** | **4,000** | **The published model** |
+| 2B | Chats between people | 500, 1,000, 2,000 | How many chats it takes |
+| 2B | Practice conversations, first round | 697 | Published as an experiment |
+| 4B | Practice conversations, both rounds | 666 | Worse than before, not published |
 
-Several runs shared the GPU with other work, so they took longer than they would have alone.
-
-The larger models were used, not trained:
-
-- **Qwen3.6-35B-A3B** played the customer in practice and in the exams, and was the teacher with the answers.
-- **Qwen3.8-27B** was my first choice for both jobs. I ran it as the simulated customer for about a quarter of an hour. It was a third
-  as fast as the 35B, which computes with only a small part of its weights for each word, so I replaced it. Nothing that was made
-  with the 27B is in the training data or in any result here.
+Two larger open models were used in the process. Qwen3.6-35B-A3B was the teacher with the answers and played the customer in practice
+and in the exams. Qwen3.8-27B played the customer in early trial runs.
 
 ## What did not work
 
