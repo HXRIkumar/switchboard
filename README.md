@@ -110,12 +110,13 @@ attempts in that file, with `paired_difference` in [stats.py](bench/src/switchbo
 
 ## A small model that learned the job
 
-Next I wanted to know how small a model can be and still do this work. On a rented NVIDIA A100 I
-did eight training runs with a 2B and a 4B model, held more than 6,300 simulated customer conversations for practice and tests, and
-scored more than 27,000 decisions in chats. Larger open models, a 27B and a 35B, were used in the process. The best result is
-Qwen3.5-2B, trained on 4,000 [support chats between two people](https://github.com/asappresearch/abcd): one plays the customer, the other works as the shop's
-agent. At each point where the agent did something in the shop's system, the model has to choose the same action, with the same
-details. This is how often it does, in chats it has never seen:
+Next I wanted to know how small a model can be and still do this work. I rented an NVIDIA A100 and did eight training runs with a
+2B and a 4B model. A 27B and a 35B model were used in the process. In all, the project took more than 6,300 simulated customer
+conversations, for practice and for tests, and more than 27,000 scored decisions in chats.
+
+The best result is Qwen3.5-2B, trained on 4,000 [support chats between two people](https://github.com/asappresearch/abcd): one
+plays the customer, the other works as the shop's agent. At each point where the agent did something in the shop's system, the
+model has to choose the same action, with the same details. This is how often it does, in chats it has never seen:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/chats-dark.svg">

@@ -179,9 +179,9 @@ With 64 long conversations at once nothing fails, but one turn in twenty takes 2
 
 ## The machine, the models and the runs
 
-Everything on this page, except the first teacher and the MacBook, ran on a rented NVIDIA A100 SXM on RunPod, with 80 GB of GPU memory,
-125 GB of RAM and 14 vCPUs. Along the way came more than 6,300 simulated customer conversations, for practice and for tests, more than
-27,000 scored decisions in chats, and eight training runs:
+The training ran on a rented NVIDIA A100 SXM on RunPod, with 80 GB of GPU memory, 125 GB of RAM and 14 vCPUs. In all, with the runs of
+GPT-6 Luna and the first teacher, the project took more than 6,300 simulated customer conversations and more than 27,000 scored
+decisions in chats. These are the eight training runs:
 
 | Model | Learned from | Texts | What came of it |
 | --- | --- | ---: | --- |
