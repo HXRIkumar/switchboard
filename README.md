@@ -110,7 +110,8 @@ attempts in that file, with `paired_difference` in [stats.py](bench/src/switchbo
 
 ## A small model that learned the job
 
-Next I wanted to know how small a model can be and still do this work. I trained Qwen3.5-2B for 20 minutes on 4,000
+Next I wanted to know how small a model can be and still do this work. In about 10 hours on a rented A100
+I did eight training runs with a 2B and a 4B model. The best one is Qwen3.5-2B, trained on 4,000
 [support chats between two people](https://github.com/asappresearch/abcd): one plays the customer, the other works as the shop's
 agent. At each point where the agent did something in the shop's system, the model has to choose the same action, with the same
 details. This is how often it does, in chats it has never seen:
@@ -157,7 +158,7 @@ The difference in solved tasks is +5.5 points (-0.3 to +11.3).
 
 The comparisons, the share it does alone and this table are generated from
 [bench/results/small-model.json](bench/results/small-model.json), and CI fails if they disagree. The other numbers here
-are in that file too, except the 20 minutes of training and the speed on the MacBook, which are in [docs/TRAINING.md](docs/TRAINING.md).
+are in that file too, except the GPU hours and the speed on the MacBook, which are in [docs/TRAINING.md](docs/TRAINING.md).
 
 Not everything worked. Training that 4B on whole conversations made it worse, by 11.5 points on the benchmark. How I trained the models,
 why I think that happened, and what the numbers do not show:
