@@ -1,4 +1,4 @@
-// Turns a page of this folder into a GIF in docs/images. From web/: node ../docs/demo/record.mjs gave-up (or: assist)
+// Turns a page of this folder into a GIF in docs/images. From web/: node ../docs/demo/record.mjs gave-up (or: hero, assist)
 // Needs ffmpeg and the browser of the web app's tests (npx playwright install chromium).
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, rmSync } from "node:fs";
@@ -9,14 +9,15 @@ import { fileURLToPath } from "node:url";
 
 const { chromium } = createRequire(join(process.cwd(), "package.json"))("@playwright/test");
 const here = fileURLToPath(new URL(".", import.meta.url));
-const FPS = 12, name = process.argv[2] ?? "gave-up";
+const FPS = 12, HOLD = 3, name = process.argv[2] ?? "gave-up";
 const frames = mkdtempSync(join(tmpdir(), "demo-"));
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1120, height: 690 } });
 await page.goto(`file://${here}${name}.html`);
-const total = Math.round((await page.evaluate(() => window.length)) * FPS);
+// The finished picture comes first, because some phones show only the first frame.
+const held = HOLD * FPS, total = held + Math.round((await page.evaluate(() => window.length)) * FPS);
 for (let i = 0; i < total; i++) {
-  await page.evaluate((t) => window.show(t), i / FPS);
+  await page.evaluate((t) => window.show(t), i < held ? 99 : (i - held) / FPS);
   await page.screenshot({ path: join(frames, `${String(i).padStart(4, "0")}.png`) });
 }
 await browser.close();
