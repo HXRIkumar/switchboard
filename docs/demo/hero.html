@@ -1,0 +1,55 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Same customer, same AI</title>
+<!-- The picture at the top of the README. It has big text because most people see it on a phone, and record.mjs
+     starts it with the finished picture, because some phones show only the first frame. The steps, speeds and the customer's words come from the two recorded conversations in gave-up.html. -->
+<style>
+  :root { --bg:#0c0f0e; --panel:#121716; --line:#ffffff1c; --ink:#eef3f1; --soft:#a9b6b1; --mint:#7fd8b4; --red:#ff8a7a; }
+  * { box-sizing:border-box; margin:0; }
+  body { width:1120px; height:690px; background:var(--bg); color:var(--ink); font:38px/1.25 -apple-system,"Segoe UI",Inter,Helvetica,sans-serif; padding:34px 36px; overflow:hidden; letter-spacing:-.6px; }
+  .say { background:#24302c; border-radius:26px 26px 26px 6px; padding:20px 30px; width:fit-content; font-weight:550; }
+  main { display:grid; grid-template-columns:1fr 1fr; gap:26px; margin-top:26px; }
+  section { background:var(--panel); border:2px solid var(--line); border-radius:26px; height:500px; padding:26px 30px; position:relative; }
+  #b { border-color:#7fd8b466; }
+  h2 { font-size:38px; font-weight:700; margin-bottom:16px; }
+  #a h2 { color:var(--soft); }
+  .step { font-size:36px; line-height:52px; color:var(--soft); white-space:nowrap; }
+  .step b { display:inline-block; width:46px; }
+  .yes b { color:var(--mint); } .no, .no b { color:var(--red); }
+  .speed { position:absolute; left:30px; bottom:92px; font-size:92px; line-height:1; font-weight:750; letter-spacing:-4px; font-variant-numeric:tabular-nums; }
+  .speed small { font-size:40px; font-weight:600; letter-spacing:-.6px; color:var(--soft); }
+  .end { position:absolute; left:30px; bottom:26px; font-size:42px; font-weight:750; }
+  #a .speed, #a .end { color:var(--red); } #b .speed, #b .end { color:var(--mint); }
+</style>
+<div class="say">“My mobile data keeps cutting out …”</div>
+<main>
+  <section id="a">
+    <h2>Ordinary AI agent</h2>
+    <div class="step yes" data-at="1"><b>✓</b>Turns roaming on</div>
+    <div class="step no" data-at="2.6"><b>✕</b>Passes them to a person</div>
+    <div class="speed"><span data-from="0" data-to="5.5" data-at="1.6">5.5</span> <small>Mbps</small></div>
+    <div class="end" data-at="3.4">Gave up</div>
+  </section>
+  <section id="b">
+    <h2>Switchboard</h2>
+    <div class="step yes" data-at="1"><b>✓</b>Turns roaming on</div>
+    <div class="step yes" data-at="4.4"><b>✓</b>Turns data saver off</div>
+    <div class="step yes" data-at="6.2"><b>✓</b>Turns the VPN off</div>
+    <div class="speed"><span id="fast">275</span> <small>Mbps</small></div>
+    <div class="end" data-at="7.6">Solved</div>
+  </section>
+</main>
+<script>
+  const ease = (p) => 1 - (1 - Math.min(1, Math.max(0, p))) ** 3;
+  const climb = (t, points) => points.reduce((v, [at, to]) => v + (to - v) * ease((t - at) / 0.9), 0);
+  window.show = (t) => {
+    for (const el of document.querySelectorAll(".step, .end")) el.style.opacity = ease((t - el.dataset.at) / 0.3);
+    document.querySelector("#a .speed span").textContent = climb(t, [[1.6, 5.5]]).toFixed(1);
+    // The recording has no speed for Switchboard before the data saver went off, so nothing is shown until then.
+    const fast = document.getElementById("fast"), v = climb(t, [[4.8, 27.5], [6.6, 275]]);
+    fast.parentElement.style.opacity = ease((t - 4.8) / 0.3);
+    fast.textContent = v >= 274.5 ? "275" : v.toFixed(v < 100 ? 1 : 0);
+  };
+  window.length = 9;
+  show(99);
+</script>

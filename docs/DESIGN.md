@@ -1,7 +1,6 @@
 # Design
 
-How Switchboard works and why it is built this way. Background reading is in
-[docs/research](research); this file records what was decided.
+How Switchboard works and why it is built this way.
 
 ## The job
 
